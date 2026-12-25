@@ -493,7 +493,7 @@ def compute_magnetic_shielding(spec):
         "mu_metal_clamshell": {
             "material": "Annealed Mu-Metal (80% Ni-Fe, mu_r=20000)",
             "thickness_mm": t_mm,
-            "outer_od_mm": 114.0,
+            "outer_od_mm": 152.4,
             "removable_for_bakeout": True,
             "S_ideal": round(S_ideal, 1),
             "S_practical_with_port_seam": round(S_practical, 1),
@@ -520,7 +520,7 @@ def compute_magnetic_shielding(spec):
             "full_shielded_deflection_12kV_um": round(deflection_um(B_lo_nextorr_full_mT, 12.0, 85.0), 2),
             "pass_below_0p05mT": B_lo_nextorr_full_mT < ms["target_axial_stray_field_mT"],
         },
-        "cl_yoke_mid_shielding": "50-Permalloy closed CL yoke (OD 114 mm, wall 11 mm) naturally provides >500x transverse shielding in z=207..277 mm.",
+        "cl_yoke_mid_shielding": "50-Permalloy closed CL yoke (OD 152.4 mm, wall 13 mm) naturally provides >600x transverse shielding in z=207..277 mm.",
     }
 
 

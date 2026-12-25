@@ -323,10 +323,10 @@ def solve_3node_multigas(spec, lower_pump_key="lower_nextorr_hv200", ap_d_mm=0.8
     q_ss = vac["ss316l_ep_outgassing_torr_L_s_cm2"]  # 1.0e-12 Torr*L/(s*cm^2)
     f_ss = vac["ss316l_species_fractions"]
 
-    # Surface areas [cm^2] (bare geometry * 1.4 internal hardware factor)
+    # Surface areas [cm^2] for CF100 ID 140 mm chamber (bare geometry * 1.4 internal hardware factor)
     A_tip_cav_cm2 = 220.0   # Suppressor + Mo Extractor + AIC + inner louver cage
-    A_upper_plenum_cm2 = 980.0  # Upper SS316L wall (ID 105, L 185) + outer louver + top flange
-    A_lower_cm2 = 620.0     # Lower SS316L wall (ID 105, L 85.6) + CL liner + bottom flange
+    A_upper_plenum_cm2 = 1280.0  # Upper SS316L wall (ID 140, L 187) + outer louver + top CF100 flange
+    A_lower_cm2 = 810.0     # Lower SS316L wall (ID 140, L 88) + CL liner + bottom CF100 flange
 
     # Extractor ESD gas load [Torr*L/s]
     I_ext_A = vac["extractor_esd"]["bombardment_current_uA"] * 1e-6
@@ -508,8 +508,8 @@ def export_molflow_xml(spec, filepath):
                 "desc": desc,
             })
 
-    # Coordinates in cm (MolFlow+ native unit = cm)
-    r_ch = 5.25   # 52.5 mm
+    # Coordinates in cm (MolFlow+ native unit = cm; CF100 ID 140 mm -> r = 7.00 cm)
+    r_ch = 7.00   # 70.0 mm
     r_lin = 0.80  # 8.0 mm CL liner
     r_ap = 0.04   # 0.40 mm aperture radius (Ø0.80 mm)
 

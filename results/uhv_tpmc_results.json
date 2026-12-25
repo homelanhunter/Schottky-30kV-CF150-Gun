@@ -61,38 +61,38 @@
     "C_louver_H2_Ls": 582.64,
     "C_aperture_N2_Ls": 0.027271,
     "C_aperture_H2_Ls": 0.10166,
-    "P_tip_cavity_torr": 1.414e-10,
-    "P_upper_plenum_torr": 1.371e-10,
-    "P_lower_chamber_torr": 6.059e-10,
-    "isolation_ratio_lower_to_tip": 4.29,
+    "P_tip_cavity_torr": 1.556e-10,
+    "P_upper_plenum_torr": 1.512e-10,
+    "P_lower_chamber_torr": 6.144e-10,
+    "isolation_ratio_lower_to_tip": 3.95,
     "species_tip_torr": {
-      "H2": 6.877e-11,
-      "H2O": 1.225e-11,
-      "N2": 3.816e-11,
-      "O2": 9.279e-12,
-      "Ar": 9.358e-12,
-      "He": 3.569e-12
+      "H2": 7.824e-11,
+      "H2O": 1.255e-11,
+      "N2": 3.967e-11,
+      "O2": 9.535e-12,
+      "Ar": 1.134e-11,
+      "He": 4.227e-12
     },
     "species_upper_torr": {
-      "H2": 6.746e-11,
-      "H2O": 1.17e-11,
-      "N2": 3.607e-11,
-      "O2": 8.912e-12,
-      "Ar": 9.35e-12,
-      "He": 3.566e-12
+      "H2": 7.693e-11,
+      "H2O": 1.2e-11,
+      "N2": 3.757e-11,
+      "O2": 9.168e-12,
+      "Ar": 1.134e-11,
+      "He": 4.224e-12
     },
     "species_lower_torr": {
-      "H2": 2.157e-10,
-      "H2O": 2.708e-10,
-      "N2": 6.535e-11,
-      "O2": 1.873e-11,
-      "Ar": 1.699e-11,
-      "He": 1.839e-11
+      "H2": 2.225e-10,
+      "H2O": 2.706e-10,
+      "N2": 6.653e-11,
+      "O2": 1.895e-11,
+      "Ar": 1.723e-11,
+      "He": 1.862e-11
     },
     "denka_spec_pass_lt_2e9": true,
     "ideal_tip_pass_lt_5e10": true,
     "neg_saturation_years": null,
-    "matrix_residual": 2.13e-15
+    "matrix_residual": 3.22e-15
   },
   "baseline_nextorr_hv200": {
     "lower_pump": "lower_nextorr_hv200",
@@ -103,38 +103,38 @@
     "C_louver_H2_Ls": 582.64,
     "C_aperture_N2_Ls": 0.027271,
     "C_aperture_H2_Ls": 0.10166,
-    "P_tip_cavity_torr": 1.41e-10,
-    "P_upper_plenum_torr": 1.367e-10,
-    "P_lower_chamber_torr": 1.938e-10,
-    "isolation_ratio_lower_to_tip": 1.37,
+    "P_tip_cavity_torr": 1.552e-10,
+    "P_upper_plenum_torr": 1.509e-10,
+    "P_lower_chamber_torr": 1.967e-10,
+    "isolation_ratio_lower_to_tip": 1.27,
     "species_tip_torr": {
-      "H2": 6.809e-11,
-      "H2O": 1.162e-11,
-      "N2": 3.808e-11,
-      "O2": 9.227e-12,
-      "Ar": 9.342e-12,
-      "He": 4.673e-12
+      "H2": 7.755e-11,
+      "H2O": 1.194e-11,
+      "N2": 3.958e-11,
+      "O2": 9.483e-12,
+      "Ar": 1.133e-11,
+      "He": 5.324e-12
     },
     "species_upper_torr": {
-      "H2": 6.679e-11,
-      "H2O": 1.107e-11,
-      "N2": 3.599e-11,
-      "O2": 8.86e-12,
-      "Ar": 9.333e-12,
-      "He": 4.671e-12
+      "H2": 7.625e-11,
+      "H2O": 1.139e-11,
+      "N2": 3.749e-11,
+      "O2": 9.116e-12,
+      "Ar": 1.132e-11,
+      "He": 5.321e-12
     },
     "species_lower_torr": {
-      "H2": 4.667e-11,
-      "H2O": 5.459e-11,
-      "N2": 2.341e-11,
-      "O2": 2.952e-12,
-      "Ar": 1.638e-11,
-      "He": 4.977e-11
+      "H2": 4.824e-11,
+      "H2O": 5.465e-11,
+      "N2": 2.387e-11,
+      "O2": 2.992e-12,
+      "Ar": 1.659e-11,
+      "He": 5.04e-11
     },
     "denka_spec_pass_lt_2e9": true,
     "ideal_tip_pass_lt_5e10": true,
-    "neg_saturation_years": 669.8,
-    "matrix_residual": 2.22e-15
+    "neg_saturation_years": 669.0,
+    "matrix_residual": 1.87e-15
   },
   "closed_cup_comparison": {
     "lower_pump": "lower_nextorr_hv200",
@@ -145,38 +145,38 @@
     "C_louver_H2_Ls": 2.31,
     "C_aperture_N2_Ls": 0.027271,
     "C_aperture_H2_Ls": 0.10166,
-    "P_tip_cavity_torr": 1.227e-09,
-    "P_upper_plenum_torr": 1.367e-10,
-    "P_lower_chamber_torr": 1.938e-10,
+    "P_tip_cavity_torr": 1.241e-09,
+    "P_upper_plenum_torr": 1.509e-10,
+    "P_lower_chamber_torr": 1.967e-10,
     "isolation_ratio_lower_to_tip": 0.16,
     "species_tip_torr": {
-      "H2": 3.958e-10,
-      "H2O": 1.501e-10,
-      "N2": 5.63e-10,
-      "O2": 1.015e-10,
-      "Ar": 1.145e-11,
-      "He": 5.341e-12
+      "H2": 4.053e-10,
+      "H2O": 1.504e-10,
+      "N2": 5.645e-10,
+      "O2": 1.017e-10,
+      "Ar": 1.344e-11,
+      "He": 5.992e-12
     },
     "species_upper_torr": {
-      "H2": 6.679e-11,
-      "H2O": 1.107e-11,
-      "N2": 3.599e-11,
-      "O2": 8.86e-12,
-      "Ar": 9.333e-12,
-      "He": 4.671e-12
+      "H2": 7.625e-11,
+      "H2O": 1.139e-11,
+      "N2": 3.749e-11,
+      "O2": 9.116e-12,
+      "Ar": 1.132e-11,
+      "He": 5.321e-12
     },
     "species_lower_torr": {
-      "H2": 4.667e-11,
-      "H2O": 5.459e-11,
-      "N2": 2.341e-11,
-      "O2": 2.952e-12,
-      "Ar": 1.638e-11,
-      "He": 4.977e-11
+      "H2": 4.824e-11,
+      "H2O": 5.465e-11,
+      "N2": 2.387e-11,
+      "O2": 2.992e-12,
+      "Ar": 1.659e-11,
+      "He": 5.04e-11
     },
     "denka_spec_pass_lt_2e9": true,
     "ideal_tip_pass_lt_5e10": false,
-    "neg_saturation_years": 669.8,
-    "matrix_residual": 1.95e-16
+    "neg_saturation_years": 669.0,
+    "matrix_residual": 1.92e-16
   },
   "aperture_sweep": {
     "lower_starcell_20": [
@@ -189,38 +189,38 @@
         "C_louver_H2_Ls": 582.64,
         "C_aperture_N2_Ls": 0.0021385,
         "C_aperture_H2_Ls": 0.0079716,
-        "P_tip_cavity_torr": 1.396e-10,
-        "P_upper_plenum_torr": 1.353e-10,
-        "P_lower_chamber_torr": 6.074e-10,
-        "isolation_ratio_lower_to_tip": 4.35,
+        "P_tip_cavity_torr": 1.539e-10,
+        "P_upper_plenum_torr": 1.495e-10,
+        "P_lower_chamber_torr": 6.158e-10,
+        "isolation_ratio_lower_to_tip": 4.0,
         "species_tip_torr": {
-          "H2": 6.836e-11,
-          "H2O": 1.157e-11,
-          "N2": 3.818e-11,
-          "O2": 9.268e-12,
-          "Ar": 9.139e-12,
-          "He": 3.082e-12
+          "H2": 7.784e-11,
+          "H2O": 1.189e-11,
+          "N2": 3.967e-11,
+          "O2": 9.522e-12,
+          "Ar": 1.119e-11,
+          "He": 3.763e-12
         },
         "species_upper_torr": {
-          "H2": 6.705e-11,
-          "H2O": 1.102e-11,
-          "N2": 3.609e-11,
-          "O2": 8.901e-12,
-          "Ar": 9.131e-12,
-          "He": 3.079e-12
+          "H2": 7.653e-11,
+          "H2O": 1.134e-11,
+          "N2": 3.758e-11,
+          "O2": 9.154e-12,
+          "Ar": 1.118e-11,
+          "He": 3.761e-12
         },
         "species_lower_torr": {
-          "H2": 2.162e-10,
-          "H2O": 2.714e-10,
-          "N2": 6.539e-11,
-          "O2": 1.875e-11,
-          "Ar": 1.703e-11,
-          "He": 1.866e-11
+          "H2": 2.23e-10,
+          "H2O": 2.712e-10,
+          "N2": 6.657e-11,
+          "O2": 1.897e-11,
+          "Ar": 1.725e-11,
+          "He": 1.889e-11
         },
         "denka_spec_pass_lt_2e9": true,
         "ideal_tip_pass_lt_5e10": true,
         "neg_saturation_years": null,
-        "matrix_residual": 1.66e-15
+        "matrix_residual": 1.5e-15
       },
       {
         "lower_pump": "lower_starcell_20",
@@ -231,38 +231,38 @@
         "C_louver_H2_Ls": 582.64,
         "C_aperture_N2_Ls": 0.0082533,
         "C_aperture_H2_Ls": 0.030766,
-        "P_tip_cavity_torr": 1.4e-10,
-        "P_upper_plenum_torr": 1.357e-10,
-        "P_lower_chamber_torr": 6.07e-10,
-        "isolation_ratio_lower_to_tip": 4.33,
+        "P_tip_cavity_torr": 1.543e-10,
+        "P_upper_plenum_torr": 1.5e-10,
+        "P_lower_chamber_torr": 6.155e-10,
+        "isolation_ratio_lower_to_tip": 3.99,
         "species_tip_torr": {
-          "H2": 6.846e-11,
-          "H2O": 1.174e-11,
-          "N2": 3.818e-11,
-          "O2": 9.271e-12,
-          "Ar": 9.194e-12,
-          "He": 3.205e-12
+          "H2": 7.794e-11,
+          "H2O": 1.205e-11,
+          "N2": 3.967e-11,
+          "O2": 9.525e-12,
+          "Ar": 1.123e-11,
+          "He": 3.88e-12
         },
         "species_upper_torr": {
-          "H2": 6.715e-11,
-          "H2O": 1.119e-11,
-          "N2": 3.609e-11,
-          "O2": 8.903e-12,
-          "Ar": 9.185e-12,
-          "He": 3.203e-12
+          "H2": 7.663e-11,
+          "H2O": 1.15e-11,
+          "N2": 3.758e-11,
+          "O2": 9.157e-12,
+          "Ar": 1.122e-11,
+          "He": 3.878e-12
         },
         "species_lower_torr": {
-          "H2": 2.161e-10,
-          "H2O": 2.712e-10,
-          "N2": 6.538e-11,
-          "O2": 1.875e-11,
-          "Ar": 1.702e-11,
-          "He": 1.859e-11
+          "H2": 2.229e-10,
+          "H2O": 2.71e-10,
+          "N2": 6.656e-11,
+          "O2": 1.896e-11,
+          "Ar": 1.725e-11,
+          "He": 1.882e-11
         },
         "denka_spec_pass_lt_2e9": true,
         "ideal_tip_pass_lt_5e10": true,
         "neg_saturation_years": null,
-        "matrix_residual": 2.91e-15
+        "matrix_residual": 1.98e-15
       },
       {
         "lower_pump": "lower_starcell_20",
@@ -273,38 +273,38 @@
         "C_louver_H2_Ls": 582.64,
         "C_aperture_N2_Ls": 0.01682,
         "C_aperture_H2_Ls": 0.062699,
-        "P_tip_cavity_torr": 1.407e-10,
-        "P_upper_plenum_torr": 1.363e-10,
-        "P_lower_chamber_torr": 6.065e-10,
-        "isolation_ratio_lower_to_tip": 4.31,
+        "P_tip_cavity_torr": 1.549e-10,
+        "P_upper_plenum_torr": 1.505e-10,
+        "P_lower_chamber_torr": 6.15e-10,
+        "isolation_ratio_lower_to_tip": 3.97,
         "species_tip_torr": {
-          "H2": 6.86e-11,
-          "H2O": 1.197e-11,
-          "N2": 3.817e-11,
-          "O2": 9.274e-12,
-          "Ar": 9.269e-12,
-          "He": 3.373e-12
+          "H2": 7.807e-11,
+          "H2O": 1.228e-11,
+          "N2": 3.967e-11,
+          "O2": 9.529e-12,
+          "Ar": 1.128e-11,
+          "He": 4.04e-12
         },
         "species_upper_torr": {
-          "H2": 6.729e-11,
-          "H2O": 1.142e-11,
-          "N2": 3.608e-11,
-          "O2": 8.907e-12,
-          "Ar": 9.26e-12,
-          "He": 3.37e-12
+          "H2": 7.677e-11,
+          "H2O": 1.173e-11,
+          "N2": 3.758e-11,
+          "O2": 9.162e-12,
+          "Ar": 1.127e-11,
+          "He": 4.037e-12
         },
         "species_lower_torr": {
-          "H2": 2.159e-10,
-          "H2O": 2.71e-10,
-          "N2": 6.537e-11,
-          "O2": 1.874e-11,
-          "Ar": 1.701e-11,
-          "He": 1.85e-11
+          "H2": 2.227e-10,
+          "H2O": 2.708e-10,
+          "N2": 6.655e-11,
+          "O2": 1.896e-11,
+          "Ar": 1.724e-11,
+          "He": 1.873e-11
         },
         "denka_spec_pass_lt_2e9": true,
         "ideal_tip_pass_lt_5e10": true,
         "neg_saturation_years": null,
-        "matrix_residual": 3.22e-15
+        "matrix_residual": 2.44e-15
       },
       {
         "lower_pump": "lower_starcell_20",
@@ -315,38 +315,38 @@
         "C_louver_H2_Ls": 582.64,
         "C_aperture_N2_Ls": 0.027271,
         "C_aperture_H2_Ls": 0.10166,
-        "P_tip_cavity_torr": 1.414e-10,
-        "P_upper_plenum_torr": 1.371e-10,
-        "P_lower_chamber_torr": 6.059e-10,
-        "isolation_ratio_lower_to_tip": 4.29,
+        "P_tip_cavity_torr": 1.556e-10,
+        "P_upper_plenum_torr": 1.512e-10,
+        "P_lower_chamber_torr": 6.144e-10,
+        "isolation_ratio_lower_to_tip": 3.95,
         "species_tip_torr": {
-          "H2": 6.877e-11,
-          "H2O": 1.225e-11,
-          "N2": 3.816e-11,
-          "O2": 9.279e-12,
-          "Ar": 9.358e-12,
-          "He": 3.569e-12
+          "H2": 7.824e-11,
+          "H2O": 1.255e-11,
+          "N2": 3.967e-11,
+          "O2": 9.535e-12,
+          "Ar": 1.134e-11,
+          "He": 4.227e-12
         },
         "species_upper_torr": {
-          "H2": 6.746e-11,
-          "H2O": 1.17e-11,
-          "N2": 3.607e-11,
-          "O2": 8.912e-12,
-          "Ar": 9.35e-12,
-          "He": 3.566e-12
+          "H2": 7.693e-11,
+          "H2O": 1.2e-11,
+          "N2": 3.757e-11,
+          "O2": 9.168e-12,
+          "Ar": 1.134e-11,
+          "He": 4.224e-12
         },
         "species_lower_torr": {
-          "H2": 2.157e-10,
-          "H2O": 2.708e-10,
-          "N2": 6.535e-11,
-          "O2": 1.873e-11,
-          "Ar": 1.699e-11,
-          "He": 1.839e-11
+          "H2": 2.225e-10,
+          "H2O": 2.706e-10,
+          "N2": 6.653e-11,
+          "O2": 1.895e-11,
+          "Ar": 1.723e-11,
+          "He": 1.862e-11
         },
         "denka_spec_pass_lt_2e9": true,
         "ideal_tip_pass_lt_5e10": true,
         "neg_saturation_years": null,
-        "matrix_residual": 2.13e-15
+        "matrix_residual": 3.22e-15
       },
       {
         "lower_pump": "lower_starcell_20",
@@ -357,38 +357,38 @@
         "C_louver_H2_Ls": 582.64,
         "C_aperture_N2_Ls": 0.047238,
         "C_aperture_H2_Ls": 0.17609,
-        "P_tip_cavity_torr": 1.428e-10,
-        "P_upper_plenum_torr": 1.384e-10,
-        "P_lower_chamber_torr": 6.047e-10,
-        "isolation_ratio_lower_to_tip": 4.24,
+        "P_tip_cavity_torr": 1.569e-10,
+        "P_upper_plenum_torr": 1.525e-10,
+        "P_lower_chamber_torr": 6.133e-10,
+        "isolation_ratio_lower_to_tip": 3.91,
         "species_tip_torr": {
-          "H2": 6.909e-11,
-          "H2O": 1.278e-11,
-          "N2": 3.815e-11,
-          "O2": 9.289e-12,
-          "Ar": 9.521e-12,
-          "He": 3.921e-12
+          "H2": 7.855e-11,
+          "H2O": 1.308e-11,
+          "N2": 3.966e-11,
+          "O2": 9.546e-12,
+          "Ar": 1.146e-11,
+          "He": 4.563e-12
         },
         "species_upper_torr": {
-          "H2": 6.779e-11,
-          "H2O": 1.223e-11,
-          "N2": 3.606e-11,
-          "O2": 8.921e-12,
-          "Ar": 9.513e-12,
-          "He": 3.919e-12
+          "H2": 7.724e-11,
+          "H2O": 1.252e-11,
+          "N2": 3.757e-11,
+          "O2": 9.179e-12,
+          "Ar": 1.145e-11,
+          "He": 4.56e-12
         },
         "species_lower_torr": {
-          "H2": 2.152e-10,
-          "H2O": 2.703e-10,
-          "N2": 6.532e-11,
-          "O2": 1.871e-11,
-          "Ar": 1.697e-11,
-          "He": 1.819e-11
+          "H2": 2.221e-10,
+          "H2O": 2.701e-10,
+          "N2": 6.65e-11,
+          "O2": 1.893e-11,
+          "Ar": 1.721e-11,
+          "He": 1.843e-11
         },
         "denka_spec_pass_lt_2e9": true,
         "ideal_tip_pass_lt_5e10": true,
         "neg_saturation_years": null,
-        "matrix_residual": 1.66e-15
+        "matrix_residual": 2.1e-15
       },
       {
         "lower_pump": "lower_starcell_20",
@@ -399,38 +399,38 @@
         "C_louver_H2_Ls": 582.64,
         "C_aperture_N2_Ls": 0.12383,
         "C_aperture_H2_Ls": 0.4616,
-        "P_tip_cavity_torr": 1.477e-10,
-        "P_upper_plenum_torr": 1.433e-10,
-        "P_lower_chamber_torr": 6.005e-10,
-        "isolation_ratio_lower_to_tip": 4.07,
+        "P_tip_cavity_torr": 1.615e-10,
+        "P_upper_plenum_torr": 1.572e-10,
+        "P_lower_chamber_torr": 6.091e-10,
+        "isolation_ratio_lower_to_tip": 3.77,
         "species_tip_torr": {
-          "H2": 7.033e-11,
-          "H2O": 1.476e-11,
-          "N2": 3.814e-11,
-          "O2": 9.328e-12,
-          "Ar": 1.007e-11,
-          "He": 5.051e-12
+          "H2": 7.974e-11,
+          "H2O": 1.503e-11,
+          "N2": 3.966e-11,
+          "O2": 9.59e-12,
+          "Ar": 1.187e-11,
+          "He": 5.643e-12
         },
         "species_upper_torr": {
-          "H2": 6.902e-11,
-          "H2O": 1.421e-11,
-          "N2": 3.605e-11,
-          "O2": 8.961e-12,
-          "Ar": 1.006e-11,
-          "He": 5.048e-12
+          "H2": 7.844e-11,
+          "H2O": 1.448e-11,
+          "N2": 3.757e-11,
+          "O2": 9.223e-12,
+          "Ar": 1.186e-11,
+          "He": 5.64e-12
         },
         "species_lower_torr": {
-          "H2": 2.137e-10,
-          "H2O": 2.686e-10,
-          "N2": 6.519e-11,
-          "O2": 1.863e-11,
-          "Ar": 1.687e-11,
-          "He": 1.755e-11
+          "H2": 2.206e-10,
+          "H2O": 2.684e-10,
+          "N2": 6.637e-11,
+          "O2": 1.885e-11,
+          "Ar": 1.714e-11,
+          "He": 1.782e-11
         },
         "denka_spec_pass_lt_2e9": true,
         "ideal_tip_pass_lt_5e10": true,
         "neg_saturation_years": null,
-        "matrix_residual": 2.04e-15
+        "matrix_residual": 5.12e-15
       },
       {
         "lower_pump": "lower_starcell_20",
@@ -441,38 +441,38 @@
         "C_louver_H2_Ls": 582.64,
         "C_aperture_N2_Ls": 0.23746,
         "C_aperture_H2_Ls": 0.88517,
-        "P_tip_cavity_torr": 1.542e-10,
-        "P_upper_plenum_torr": 1.499e-10,
-        "P_lower_chamber_torr": 5.947e-10,
-        "isolation_ratio_lower_to_tip": 3.86,
+        "P_tip_cavity_torr": 1.678e-10,
+        "P_upper_plenum_torr": 1.635e-10,
+        "P_lower_chamber_torr": 6.034e-10,
+        "isolation_ratio_lower_to_tip": 3.6,
         "species_tip_torr": {
-          "H2": 7.211e-11,
-          "H2O": 1.757e-11,
-          "N2": 3.815e-11,
-          "O2": 9.393e-12,
-          "Ar": 1.072e-11,
-          "He": 6.272e-12
+          "H2": 8.146e-11,
+          "H2O": 1.781e-11,
+          "N2": 3.97e-11,
+          "O2": 9.661e-12,
+          "Ar": 1.235e-11,
+          "He": 6.816e-12
         },
         "species_upper_torr": {
-          "H2": 7.08e-11,
-          "H2O": 1.702e-11,
-          "N2": 3.606e-11,
-          "O2": 9.026e-12,
-          "Ar": 1.071e-11,
-          "He": 6.269e-12
+          "H2": 8.016e-11,
+          "H2O": 1.726e-11,
+          "N2": 3.761e-11,
+          "O2": 9.293e-12,
+          "Ar": 1.234e-11,
+          "He": 6.813e-12
         },
         "species_lower_torr": {
-          "H2": 2.115e-10,
-          "H2O": 2.661e-10,
-          "N2": 6.499e-11,
-          "O2": 1.853e-11,
-          "Ar": 1.676e-11,
-          "He": 1.686e-11
+          "H2": 2.184e-10,
+          "H2O": 2.659e-10,
+          "N2": 6.618e-11,
+          "O2": 1.875e-11,
+          "Ar": 1.705e-11,
+          "He": 1.714e-11
         },
         "denka_spec_pass_lt_2e9": true,
         "ideal_tip_pass_lt_5e10": true,
         "neg_saturation_years": null,
-        "matrix_residual": 3.84e-15
+        "matrix_residual": 3.23e-15
       }
     ],
     "lower_nextorr_hv200": [
@@ -485,38 +485,38 @@
         "C_louver_H2_Ls": 582.64,
         "C_aperture_N2_Ls": 0.0021385,
         "C_aperture_H2_Ls": 0.0079716,
-        "P_tip_cavity_torr": 1.396e-10,
-        "P_upper_plenum_torr": 1.353e-10,
-        "P_lower_chamber_torr": 1.96e-10,
-        "isolation_ratio_lower_to_tip": 1.4,
+        "P_tip_cavity_torr": 1.539e-10,
+        "P_upper_plenum_torr": 1.495e-10,
+        "P_lower_chamber_torr": 1.99e-10,
+        "isolation_ratio_lower_to_tip": 1.29,
         "species_tip_torr": {
-          "H2": 6.83e-11,
-          "H2O": 1.152e-11,
-          "N2": 3.817e-11,
-          "O2": 9.264e-12,
-          "Ar": 9.138e-12,
-          "He": 3.177e-12
+          "H2": 7.779e-11,
+          "H2O": 1.184e-11,
+          "N2": 3.967e-11,
+          "O2": 9.517e-12,
+          "Ar": 1.118e-11,
+          "He": 3.858e-12
         },
         "species_upper_torr": {
-          "H2": 6.7e-11,
-          "H2O": 1.097e-11,
-          "N2": 3.608e-11,
-          "O2": 8.897e-12,
-          "Ar": 9.129e-12,
-          "He": 3.175e-12
+          "H2": 7.648e-11,
+          "H2O": 1.129e-11,
+          "N2": 3.757e-11,
+          "O2": 9.15e-12,
+          "Ar": 1.118e-11,
+          "He": 3.855e-12
         },
         "species_lower_torr": {
-          "H2": 4.665e-11,
-          "H2O": 5.461e-11,
-          "N2": 2.34e-11,
-          "O2": 2.949e-12,
-          "Ar": 1.638e-11,
-          "He": 5.203e-11
+          "H2": 4.822e-11,
+          "H2O": 5.468e-11,
+          "N2": 2.386e-11,
+          "O2": 2.989e-12,
+          "Ar": 1.658e-11,
+          "He": 5.264e-11
         },
         "denka_spec_pass_lt_2e9": true,
         "ideal_tip_pass_lt_5e10": true,
-        "neg_saturation_years": 669.5,
-        "matrix_residual": 2.73e-15
+        "neg_saturation_years": 668.7,
+        "matrix_residual": 1.48e-15
       },
       {
         "lower_pump": "lower_nextorr_hv200",
@@ -527,38 +527,38 @@
         "C_louver_H2_Ls": 582.64,
         "C_aperture_N2_Ls": 0.0082533,
         "C_aperture_H2_Ls": 0.030766,
-        "P_tip_cavity_torr": 1.4e-10,
-        "P_upper_plenum_torr": 1.356e-10,
-        "P_lower_chamber_torr": 1.954e-10,
-        "isolation_ratio_lower_to_tip": 1.4,
+        "P_tip_cavity_torr": 1.542e-10,
+        "P_upper_plenum_torr": 1.499e-10,
+        "P_lower_chamber_torr": 1.984e-10,
+        "isolation_ratio_lower_to_tip": 1.29,
         "species_tip_torr": {
-          "H2": 6.825e-11,
-          "H2O": 1.155e-11,
-          "N2": 3.815e-11,
-          "O2": 9.255e-12,
-          "Ar": 9.188e-12,
-          "He": 3.564e-12
+          "H2": 7.773e-11,
+          "H2O": 1.187e-11,
+          "N2": 3.964e-11,
+          "O2": 9.509e-12,
+          "Ar": 1.122e-11,
+          "He": 4.237e-12
         },
         "species_upper_torr": {
-          "H2": 6.695e-11,
-          "H2O": 1.1e-11,
-          "N2": 3.606e-11,
-          "O2": 8.887e-12,
-          "Ar": 9.18e-12,
-          "He": 3.562e-12
+          "H2": 7.642e-11,
+          "H2O": 1.131e-11,
+          "N2": 3.755e-11,
+          "O2": 9.141e-12,
+          "Ar": 1.121e-11,
+          "He": 4.234e-12
         },
         "species_lower_torr": {
-          "H2": 4.666e-11,
-          "H2O": 5.461e-11,
-          "N2": 2.34e-11,
-          "O2": 2.949e-12,
-          "Ar": 1.638e-11,
-          "He": 5.145e-11
+          "H2": 4.822e-11,
+          "H2O": 5.467e-11,
+          "N2": 2.386e-11,
+          "O2": 2.989e-12,
+          "Ar": 1.659e-11,
+          "He": 5.206e-11
         },
         "denka_spec_pass_lt_2e9": true,
         "ideal_tip_pass_lt_5e10": true,
-        "neg_saturation_years": 669.6,
-        "matrix_residual": 2.43e-15
+        "neg_saturation_years": 668.8,
+        "matrix_residual": 2.99e-15
       },
       {
         "lower_pump": "lower_nextorr_hv200",
@@ -569,38 +569,38 @@
         "C_louver_H2_Ls": 582.64,
         "C_aperture_N2_Ls": 0.01682,
         "C_aperture_H2_Ls": 0.062699,
-        "P_tip_cavity_torr": 1.405e-10,
-        "P_upper_plenum_torr": 1.361e-10,
-        "P_lower_chamber_torr": 1.947e-10,
-        "isolation_ratio_lower_to_tip": 1.39,
+        "P_tip_cavity_torr": 1.547e-10,
+        "P_upper_plenum_torr": 1.503e-10,
+        "P_lower_chamber_torr": 1.976e-10,
+        "isolation_ratio_lower_to_tip": 1.28,
         "species_tip_torr": {
-          "H2": 6.818e-11,
-          "H2O": 1.158e-11,
-          "N2": 3.812e-11,
-          "O2": 9.242e-12,
-          "Ar": 9.258e-12,
-          "He": 4.081e-12
+          "H2": 7.765e-11,
+          "H2O": 1.19e-11,
+          "N2": 3.961e-11,
+          "O2": 9.497e-12,
+          "Ar": 1.127e-11,
+          "He": 4.743e-12
         },
         "species_upper_torr": {
-          "H2": 6.687e-11,
-          "H2O": 1.103e-11,
-          "N2": 3.603e-11,
-          "O2": 8.875e-12,
-          "Ar": 9.25e-12,
-          "He": 4.078e-12
+          "H2": 7.634e-11,
+          "H2O": 1.135e-11,
+          "N2": 3.752e-11,
+          "O2": 9.13e-12,
+          "Ar": 1.126e-11,
+          "He": 4.74e-12
         },
         "species_lower_torr": {
-          "H2": 4.667e-11,
-          "H2O": 5.46e-11,
-          "N2": 2.34e-11,
-          "O2": 2.95e-12,
-          "Ar": 1.638e-11,
-          "He": 5.067e-11
+          "H2": 4.823e-11,
+          "H2O": 5.466e-11,
+          "N2": 2.387e-11,
+          "O2": 2.991e-12,
+          "Ar": 1.659e-11,
+          "He": 5.129e-11
         },
         "denka_spec_pass_lt_2e9": true,
         "ideal_tip_pass_lt_5e10": true,
-        "neg_saturation_years": 669.6,
-        "matrix_residual": 3.79e-15
+        "neg_saturation_years": 668.9,
+        "matrix_residual": 2.09e-15
       },
       {
         "lower_pump": "lower_nextorr_hv200",
@@ -611,38 +611,38 @@
         "C_louver_H2_Ls": 582.64,
         "C_aperture_N2_Ls": 0.027271,
         "C_aperture_H2_Ls": 0.10166,
-        "P_tip_cavity_torr": 1.41e-10,
-        "P_upper_plenum_torr": 1.367e-10,
-        "P_lower_chamber_torr": 1.938e-10,
-        "isolation_ratio_lower_to_tip": 1.37,
+        "P_tip_cavity_torr": 1.552e-10,
+        "P_upper_plenum_torr": 1.509e-10,
+        "P_lower_chamber_torr": 1.967e-10,
+        "isolation_ratio_lower_to_tip": 1.27,
         "species_tip_torr": {
-          "H2": 6.809e-11,
-          "H2O": 1.162e-11,
-          "N2": 3.808e-11,
-          "O2": 9.227e-12,
-          "Ar": 9.342e-12,
-          "He": 4.673e-12
+          "H2": 7.755e-11,
+          "H2O": 1.194e-11,
+          "N2": 3.958e-11,
+          "O2": 9.483e-12,
+          "Ar": 1.133e-11,
+          "He": 5.324e-12
         },
         "species_upper_torr": {
-          "H2": 6.679e-11,
-          "H2O": 1.107e-11,
-          "N2": 3.599e-11,
-          "O2": 8.86e-12,
-          "Ar": 9.333e-12,
-          "He": 4.671e-12
+          "H2": 7.625e-11,
+          "H2O": 1.139e-11,
+          "N2": 3.749e-11,
+          "O2": 9.116e-12,
+          "Ar": 1.132e-11,
+          "He": 5.321e-12
         },
         "species_lower_torr": {
-          "H2": 4.667e-11,
-          "H2O": 5.459e-11,
-          "N2": 2.341e-11,
-          "O2": 2.952e-12,
-          "Ar": 1.638e-11,
-          "He": 4.977e-11
+          "H2": 4.824e-11,
+          "H2O": 5.465e-11,
+          "N2": 2.387e-11,
+          "O2": 2.992e-12,
+          "Ar": 1.659e-11,
+          "He": 5.04e-11
         },
         "denka_spec_pass_lt_2e9": true,
         "ideal_tip_pass_lt_5e10": true,
-        "neg_saturation_years": 669.8,
-        "matrix_residual": 2.22e-15
+        "neg_saturation_years": 669.0,
+        "matrix_residual": 1.87e-15
       },
       {
         "lower_pump": "lower_nextorr_hv200",
@@ -653,38 +653,38 @@
         "C_louver_H2_Ls": 582.64,
         "C_aperture_N2_Ls": 0.047238,
         "C_aperture_H2_Ls": 0.17609,
-        "P_tip_cavity_torr": 1.421e-10,
-        "P_upper_plenum_torr": 1.377e-10,
-        "P_lower_chamber_torr": 1.922e-10,
-        "isolation_ratio_lower_to_tip": 1.35,
+        "P_tip_cavity_torr": 1.562e-10,
+        "P_upper_plenum_torr": 1.518e-10,
+        "P_lower_chamber_torr": 1.952e-10,
+        "isolation_ratio_lower_to_tip": 1.25,
         "species_tip_torr": {
-          "H2": 6.794e-11,
-          "H2O": 1.17e-11,
-          "N2": 3.801e-11,
-          "O2": 9.2e-12,
-          "Ar": 9.497e-12,
-          "He": 5.704e-12
+          "H2": 7.739e-11,
+          "H2O": 1.202e-11,
+          "N2": 3.952e-11,
+          "O2": 9.457e-12,
+          "Ar": 1.144e-11,
+          "He": 6.335e-12
         },
         "species_upper_torr": {
-          "H2": 6.664e-11,
-          "H2O": 1.115e-11,
-          "N2": 3.592e-11,
-          "O2": 8.833e-12,
-          "Ar": 9.488e-12,
-          "He": 5.701e-12
+          "H2": 7.608e-11,
+          "H2O": 1.147e-11,
+          "N2": 3.743e-11,
+          "O2": 9.09e-12,
+          "Ar": 1.143e-11,
+          "He": 6.333e-12
         },
         "species_lower_torr": {
-          "H2": 4.669e-11,
-          "H2O": 5.457e-11,
-          "N2": 2.342e-11,
-          "O2": 2.954e-12,
-          "Ar": 1.637e-11,
-          "He": 4.821e-11
+          "H2": 4.826e-11,
+          "H2O": 5.464e-11,
+          "N2": 2.388e-11,
+          "O2": 2.994e-12,
+          "Ar": 1.659e-11,
+          "He": 4.884e-11
         },
         "denka_spec_pass_lt_2e9": true,
         "ideal_tip_pass_lt_5e10": true,
-        "neg_saturation_years": 670.0,
-        "matrix_residual": 1.45e-15
+        "neg_saturation_years": 669.2,
+        "matrix_residual": 1.84e-15
       },
       {
         "lower_pump": "lower_nextorr_hv200",
@@ -695,38 +695,38 @@
         "C_louver_H2_Ls": 582.64,
         "C_aperture_N2_Ls": 0.12383,
         "C_aperture_H2_Ls": 0.4616,
-        "P_tip_cavity_torr": 1.451e-10,
-        "P_upper_plenum_torr": 1.408e-10,
-        "P_lower_chamber_torr": 1.876e-10,
-        "isolation_ratio_lower_to_tip": 1.29,
+        "P_tip_cavity_torr": 1.59e-10,
+        "P_upper_plenum_torr": 1.547e-10,
+        "P_lower_chamber_torr": 1.906e-10,
+        "isolation_ratio_lower_to_tip": 1.2,
         "species_tip_torr": {
-          "H2": 6.745e-11,
-          "H2O": 1.201e-11,
-          "N2": 3.779e-11,
-          "O2": 9.108e-12,
-          "Ar": 1.003e-11,
-          "He": 8.738e-12
+          "H2": 7.682e-11,
+          "H2O": 1.232e-11,
+          "N2": 3.931e-11,
+          "O2": 9.369e-12,
+          "Ar": 1.183e-11,
+          "He": 9.322e-12
         },
         "species_upper_torr": {
-          "H2": 6.614e-11,
-          "H2O": 1.146e-11,
-          "N2": 3.57e-11,
-          "O2": 8.741e-12,
-          "Ar": 1.002e-11,
-          "He": 8.735e-12
+          "H2": 7.552e-11,
+          "H2O": 1.177e-11,
+          "N2": 3.722e-11,
+          "O2": 9.002e-12,
+          "Ar": 1.182e-11,
+          "He": 9.319e-12
         },
         "species_lower_torr": {
-          "H2": 4.674e-11,
-          "H2O": 5.451e-11,
-          "N2": 2.345e-11,
-          "O2": 2.963e-12,
-          "Ar": 1.634e-11,
-          "He": 4.356e-11
+          "H2": 4.834e-11,
+          "H2O": 5.457e-11,
+          "N2": 2.392e-11,
+          "O2": 3.003e-12,
+          "Ar": 1.658e-11,
+          "He": 4.419e-11
         },
         "denka_spec_pass_lt_2e9": true,
         "ideal_tip_pass_lt_5e10": true,
-        "neg_saturation_years": 670.8,
-        "matrix_residual": 2.7e-15
+        "neg_saturation_years": 670.0,
+        "matrix_residual": 3.97e-15
       },
       {
         "lower_pump": "lower_nextorr_hv200",
@@ -737,48 +737,48 @@
         "C_louver_H2_Ls": 582.64,
         "C_aperture_N2_Ls": 0.23746,
         "C_aperture_H2_Ls": 0.88517,
-        "P_tip_cavity_torr": 1.482e-10,
-        "P_upper_plenum_torr": 1.439e-10,
-        "P_lower_chamber_torr": 1.831e-10,
-        "isolation_ratio_lower_to_tip": 1.24,
+        "P_tip_cavity_torr": 1.617e-10,
+        "P_upper_plenum_torr": 1.574e-10,
+        "P_lower_chamber_torr": 1.861e-10,
+        "isolation_ratio_lower_to_tip": 1.15,
         "species_tip_torr": {
-          "H2": 6.688e-11,
-          "H2O": 1.247e-11,
-          "N2": 3.755e-11,
-          "O2": 8.993e-12,
-          "Ar": 1.068e-11,
-          "He": 1.162e-11
+          "H2": 7.615e-11,
+          "H2O": 1.278e-11,
+          "N2": 3.908e-11,
+          "O2": 9.258e-12,
+          "Ar": 1.231e-11,
+          "He": 1.217e-11
         },
         "species_upper_torr": {
-          "H2": 6.557e-11,
-          "H2O": 1.192e-11,
-          "N2": 3.546e-11,
-          "O2": 8.626e-12,
-          "Ar": 1.067e-11,
-          "He": 1.162e-11
+          "H2": 7.484e-11,
+          "H2O": 1.223e-11,
+          "N2": 3.699e-11,
+          "O2": 8.891e-12,
+          "Ar": 1.23e-11,
+          "He": 1.217e-11
         },
         "species_lower_torr": {
-          "H2": 4.682e-11,
-          "H2O": 5.441e-11,
-          "N2": 2.349e-11,
-          "O2": 2.975e-12,
-          "Ar": 1.629e-11,
-          "He": 3.908e-11
+          "H2": 4.844e-11,
+          "H2O": 5.447e-11,
+          "N2": 2.396e-11,
+          "O2": 3.016e-12,
+          "Ar": 1.656e-11,
+          "He": 3.969e-11
         },
         "denka_spec_pass_lt_2e9": true,
         "ideal_tip_pass_lt_5e10": true,
-        "neg_saturation_years": 672.0,
-        "matrix_residual": 3.26e-15
+        "neg_saturation_years": 671.2,
+        "matrix_residual": 6.48e-15
       }
     ]
   },
   "verification_gates": {
-    "max_matrix_residual": 2.22e-15,
+    "max_matrix_residual": 3.22e-15,
     "matrix_residual_pass_lt_1e12": true,
     "louver_zero_direct_los": true,
     "tpmc_all_apertures_lt_2pct": true,
     "tip_pressure_denka_pass": true,
     "tip_pressure_ideal_lt_5e10": true
   },
-  "runtime_sec": 1.12
+  "runtime_sec": 1.13
 }

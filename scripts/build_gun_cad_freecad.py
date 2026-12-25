@@ -99,8 +99,8 @@ def make_bolt_ring(n_bolts, pcd_mm, z_head_top, head_d, head_h, shank_d, shank_l
     return Part.makeCompound(bolts)
 
 
-def make_side_cf35_port(z_center, angle_deg, r_chamber_wall=52.5, neck_len=37.0):
-    r_fl_start = r_chamber_wall + 2.5 + neck_len - 12.7
+def make_side_cf35_port(z_center, angle_deg, r_chamber_wall=70.0, neck_len=37.0):
+    r_fl_start = r_chamber_wall + 3.0 + neck_len - 12.7
     tube_len = r_fl_start - (r_chamber_wall - 1.0)
     axis_x = App.Vector(1, 0, 0)
     origin = App.Vector(r_chamber_wall - 1.0, 0, z_center)
@@ -254,56 +254,55 @@ def build_assembly():
     )
 
     # =========================================================================
-    # GROUP B: FLUSH OD 114.0 mm VACUUM CHAMBER, CF63 GASKETS & BOLTS (IRON GRAY)
+    # GROUP B: FLUSH OD 152.4 mm (6" CF100) VACUUM CHAMBER, CF100 GASKETS & BOLTS
     # =========================================================================
 
-    # B1. Top Flush CF63-OD Lid (z=0..19.8, OD 114.0, 8x M8 counterbored flush bolts, knife-edge groove) + Top TJ Cup
-    top_lid = make_cf_flange_counterbored(114.0, 31.0, 19.8, 0.0, 8, 92.1, 8.4, 13.5, 9.5, cbore_from_top=True)
+    # B1. Top Flush CF100 (6" OD = 152.4 mm) Lid (16x M8 counterbored flush bolts on PCD 130.2 mm) + Top TJ Cup
+    top_lid = make_cf_flange_counterbored(152.4, 31.0, 19.8, 0.0, 16, 130.2, 8.4, 13.5, 9.5, cbore_from_top=True)
     top_tj_cup = make_cyl(23.0, 18.5, 19.8, 39.5).fuse(make_cyl(23.0, 17.0, 19.8, 27.5))
     add_part(
-        "Top_Flush_CF63OD_Lid_and_TJCup",
+        "Top_Flush_CF100_Lid_and_TJCup",
         top_lid.fuse(top_tj_cup),
-        (0.40, 0.43, 0.48), "淺鐵灰 (齊平上蓋)",
-        "8×M8 沉頭內鎖螺栓對接上腔內法蘭領口；拆此 8 顆螺絲即可垂直吊出整組電子槍匣 (OD 56.8 < 孔徑 64 mm)",
+        (0.40, 0.43, 0.48), "淺鐵灰 (CF100齊平上蓋)",
+        "標準 6\" CF100 16×M8 沉頭內鎖上蓋 (OD 152.4 mm)；拆此 16 顆螺絲即可垂直吊出整組電子槍匣 (OD 56.8 < 孔徑 100 mm)",
         explode_vec=(0, 0, -135),
     )
 
-    # B2. Top & Bottom Standard CF63 OFHC Copper Gaskets (ID 63.5 / OD 82.0 / t 2.0 mm -> Copper Red!)
-    gask_top = make_cyl(41.0, 31.75, 18.8, 20.8)
-    gask_bot = make_cyl(41.0, 31.75, 364.2, 366.2)
+    # B2. Top & Bottom Standard CF100 OFHC Copper Gaskets (ID 101.6 / OD 119.9 / t 2.0 mm -> Copper Red!)
+    gask_top = make_cyl(59.95, 50.8, 18.8, 20.8)
+    gask_bot = make_cyl(59.95, 50.8, 364.2, 366.2)
     add_part(
-        "CF63_OFHC_Copper_Gaskets_TopBot",
+        "CF100_OFHC_Copper_Gaskets_TopBot",
         gask_top.fuse(gask_bot),
-        (0.86, 0.42, 0.24), "無氧銅紅 (CF63墊片)",
-        "標準市售 CF63 無氧銅刀口墊片 (ID 63.5 / OD 82.0 mm)，全金屬可 200°C 烘烤",
+        (0.86, 0.42, 0.24), "無氧銅紅 (CF100墊片)",
+        "標準市售 6\" CF100 無氧銅刀口墊片 (ID 101.6 / OD 119.9 mm)，全金屬可 200°C 烘烤",
         explode_vec=(0, 0, -65),
     )
 
-    # B3. Top & Bottom 8+8 Flush Counterbored M8 Socket-Head Cap Screws (Silver Steel)
-    bolts_top = make_bolt_ring(8, 92.1, 0.8, 13.0, 8.0, 8.0, 22.0, pointing_down=True)
-    bolts_bot = make_bolt_ring(8, 92.1, 384.2, 13.0, 8.0, 8.0, 22.0, pointing_down=False)
+    # B3. Top & Bottom 16+16 Flush Counterbored M8 Socket-Head Cap Screws (PCD 130.2 mm, Silver Steel)
+    bolts_top = make_bolt_ring(16, 130.2, 0.8, 13.0, 8.0, 8.0, 22.0, pointing_down=True)
+    bolts_bot = make_bolt_ring(16, 130.2, 384.2, 13.0, 8.0, 8.0, 22.0, pointing_down=False)
     add_part(
         "Flange_Flush_M8_SocketHead_Bolts",
         bolts_top.fuse(bolts_bot),
-        (0.84, 0.87, 0.90), "銀白不鏽鋼 (16×M8螺栓)",
-        "上/下各 8 顆鍍銀 M8 內六角螺栓，完全沉入法蘭平齊面內，側面零凸出",
+        (0.84, 0.87, 0.90), "銀白不鏽鋼 (32×M8螺栓)",
+        "上/下各 16 顆鍍銀 M8 內六角螺栓 (PCD 130.2 mm)，完全沉入法蘭平齊面內，側面零凸出",
         explode_vec=(0, 0, -175),
     )
 
-    # B4. Upper Chamber Monolithic SS316L Shell (ID 105 / OD 110 + Top Internal CF63 Collar ID 64 / OD 114, Iron Gray!)
-    # Internal top CF63 mating collar (z=19.8..34.0, ID 64.0 mm so OD 56.8 mm gun cartridge drops right in!)
-    up_top_collar = make_cf_flange_counterbored(114.0, 64.0, 14.2, 19.8, 8, 92.1, 6.8, 0.0, 0.0)
-    up_wall = make_cyl(55.0, 52.5, 34.0, 207.2)
-    # Internal Anode mounting ring ledge (z=189..198, r=44..52.5, 6x M3 tapped holes)
-    up_anode_ledge = make_cyl(52.5, 44.0, 189.0, 198.0)
-    up_step = make_cyl(55.0, 8.0, 203.2, 207.2)
-    bore_x = Part.makeCylinder(19.0, 140.0, App.Vector(-70.0, 0, 140.0), App.Vector(1, 0, 0))
+    # B4. Upper Chamber Monolithic SS316L Shell (ID 140 / OD 146 + Top Internal CF100 Collar ID 100 / OD 152.4, Iron Gray!)
+    up_top_collar = make_cf_flange_counterbored(152.4, 100.0, 14.2, 19.8, 16, 130.2, 6.8, 0.0, 0.0)
+    up_wall = make_cyl(73.0, 70.0, 34.0, 207.2)
+    # Internal Anode mounting ring ledge (z=189..198, r=58..70, 6x M3 tapped holes)
+    up_anode_ledge = make_cyl(70.0, 58.0, 189.0, 198.0)
+    up_step = make_cyl(73.0, 8.0, 203.2, 207.2)
+    bore_x = Part.makeCylinder(19.0, 180.0, App.Vector(-90.0, 0, 140.0), App.Vector(1, 0, 0))
     up_shell = up_top_collar.fuse(up_wall).fuse(up_anode_ledge).fuse(up_step).cut(bore_x)
     add_part(
         "Upper_Chamber_SS316L_Shell",
         up_shell,
-        (0.34, 0.37, 0.41), "鐵灰色 (上真空腔體)",
-        "一體車削+TIG焊 SS316L 電解拋光腔壁；頂部內縮 CF63 刀口領口 (Ø64 通孔) 供槍匣整體吊裝",
+        (0.34, 0.37, 0.41), "鐵灰色 (上真空腔體 ID140)",
+        "一體車削+TIG焊 SS316L 電解拋光腔壁 (ID 140 / OD 146)；頂部標準 CF100 刀口領口 (Ø100 通孔)",
         explode_vec=(0, 0, 0),
     )
 
@@ -318,17 +317,17 @@ def build_assembly():
         explode_vec=(0, 0, 0), is_port=True,
     )
 
-    # B6. Lower Chamber Monolithic SS316L Shell (with Bottom Internal CF63 Collar ID 64 / OD 114, Dark Iron Gray!)
-    lo_wall = make_cyl(55.0, 52.5, 277.2, 351.0)
-    lo_step = make_cyl(55.0, 8.0, 277.2, 281.2)
-    lo_bot_collar = make_cf_flange_counterbored(114.0, 64.0, 14.2, 351.0, 8, 92.1, 6.8, 0.0, 0.0)
-    bore_y = Part.makeCylinder(19.0, 140.0, App.Vector(0, -70.0, 320.0), App.Vector(0, 1, 0))
+    # B6. Lower Chamber Monolithic SS316L Shell (ID 140 / OD 146 + Bottom CF100 Collar ID 100 / OD 152.4, Dark Iron Gray!)
+    lo_wall = make_cyl(73.0, 70.0, 277.2, 351.0)
+    lo_step = make_cyl(73.0, 8.0, 277.2, 281.2)
+    lo_bot_collar = make_cf_flange_counterbored(152.4, 100.0, 14.2, 351.0, 16, 130.2, 6.8, 0.0, 0.0)
+    bore_y = Part.makeCylinder(19.0, 180.0, App.Vector(0, -90.0, 320.0), App.Vector(0, 1, 0))
     lo_shell = lo_wall.fuse(lo_step).fuse(lo_bot_collar).cut(bore_y)
     add_part(
         "Lower_Chamber_SS316L_Shell",
         lo_shell,
-        (0.29, 0.32, 0.36), "深鐵灰 (下真空腔體)",
-        "與中段襯管滿焊成一體真空腔，底部內縮 CF63 刀口領口以 8×M8 螺栓封接下蓋",
+        (0.29, 0.32, 0.36), "深鐵灰 (下真空腔體 ID140)",
+        "與中段襯管滿焊成一體真空腔 (ID 140 / OD 146)，底部標準 CF100 刀口領口以 16×M8 螺栓封接下蓋",
         explode_vec=(0, 0, 0),
     )
 
@@ -343,13 +342,13 @@ def build_assembly():
         explode_vec=(0, 0, 0), is_port=True,
     )
 
-    # B8. Bottom Flush CF63-OD Flange (Steel Iron Gray)
-    bot_flange = make_cf_flange_counterbored(114.0, 16.0, 19.8, 365.2, 8, 92.1, 8.4, 13.5, 9.5, cbore_from_top=False)
+    # B8. Bottom Flush CF100 (6" OD = 152.4 mm) Flange (Steel Iron Gray)
+    bot_flange = make_cf_flange_counterbored(152.4, 16.0, 19.8, 365.2, 16, 130.2, 8.4, 13.5, 9.5, cbore_from_top=False)
     add_part(
-        "Bottom_Flush_CF63OD_Flange",
+        "Bottom_Flush_CF100_Flange",
         bot_flange,
-        (0.37, 0.40, 0.45), "鋼鐵灰 (齊平下蓋)",
-        "底部 8×M8 沉頭內鎖法蘭 (出口孔 Ø16 mm)；拆開即可用套筒板手由下方旋換 CL 內壓差光圈匣",
+        (0.37, 0.40, 0.45), "鋼鐵灰 (CF100齊平下蓋)",
+        "底部標準 6\" CF100 16×M8 沉頭法蘭 (出口孔 Ø16 mm)；拆開即可由下方旋換 CL 內壓差光圈匣",
         explode_vec=(0, 0, 115),
     )
 
@@ -472,8 +471,8 @@ def build_assembly():
     b_aic = make_bolt_ring(3, 43.0, 158.5, 4.5, 2.5, 2.5, 14.0, pointing_down=False)
     b_aic.rotate(App.Vector(0, 0, 0), App.Vector(0, 0, 1), 60.0)
     int_bolts.append(b_aic)
-    # 6x M3 holding Grounded Anode to Upper Chamber internal ledge (r=48.0 -> PCD 96.0)
-    int_bolts.append(make_bolt_ring(6, 96.0, 186.5, 5.5, 3.0, 3.0, 11.0, pointing_down=True))
+    # 6x M3 holding Grounded Anode to Upper Chamber internal ledge (r=64.0 -> PCD 128.0)
+    int_bolts.append(make_bolt_ring(6, 128.0, 186.5, 5.5, 3.0, 3.0, 11.0, pointing_down=True))
     add_part(
         "Internal_Vented_Electrode_Fasteners",
         Part.makeCompound(int_bolts),
@@ -483,122 +482,122 @@ def build_assembly():
     )
 
     # =========================================================================
-    # GROUP D: INTERNAL GROUNDED ANODE & LOUVER SHIELD
+    # GROUP D: INTERNAL GROUNDED ANODE & LOUVER SHIELD (CF100 ID 140 mm!)
     # =========================================================================
 
-    # D1. Grounded Anode Vented Cone (Lime Green)
+    # D1. Grounded Anode Vented Cone (Lime Green, spans out to ID 140 mm -> r = 69.9 mm)
     anode_pts = [
-        (0.90, 176.0), (16.0, 176.0), (38.0, 184.0), (52.4, 189.0),
-        (52.4, 196.0), (44.0, 196.0), (35.0, 191.0), (14.0, 184.0), (0.90, 184.0),
+        (0.90, 176.0), (16.0, 176.0), (48.0, 184.0), (69.9, 189.0),
+        (69.9, 196.0), (58.0, 196.0), (45.0, 191.0), (14.0, 184.0), (0.90, 184.0),
     ]
     anode = make_revolve_profile(anode_pts)
     an_slots = []
-    for k in range(6):
-        ang = math.radians(k * 60.0)
-        an_slots.append(Part.makeCylinder(7.0, 30.0, App.Vector(33.0 * math.cos(ang), 33.0 * math.sin(ang), 174.0)))
+    for k in range(8):
+        ang = math.radians(k * 45.0)
+        an_slots.append(Part.makeCylinder(9.5, 30.0, App.Vector(42.0 * math.cos(ang), 42.0 * math.sin(ang), 174.0)))
     anode = anode.cut(Part.makeCompound(an_slots))
     add_part(
         "Grounded_Anode_Vented",
         anode,
         (0.62, 0.84, 0.18), "萊姆綠 (接地 Anode)",
-        "以 6×M3 排氣螺絲鎖固於上腔內階梯環 (r=44..52.5 mm)，具 6 大徑向抽氣窗與 Ø1.80 mm 主孔",
+        "以 6×M3 排氣螺絲鎖固於上腔內階梯環 (r=58..70 mm)，具 8 大徑向抽氣窗與 Ø1.80 mm 主孔",
         explode_vec=(0, 0, 20),
     )
 
-    # D2. Outer Grounded Staggered Louver Shield (Coral)
-    louver_top = make_cyl(49.0, 46.5, 34.0, 92.0)
-    up_baffle = make_cyl(49.0, 42.0, 86.0, 93.0)
-    louver_bot = make_cyl(49.0, 46.5, 102.0, 189.0)
+    # D2. Outer Grounded Staggered Louver Shield (Coral, r = 62.5..65.0 mm inside ID 140 mm!)
+    louver_top = make_cyl(65.0, 62.5, 34.0, 92.0)
+    up_baffle = make_cyl(65.0, 52.0, 86.0, 93.0)
+    louver_bot = make_cyl(65.0, 62.5, 102.0, 189.0)
     win_cuts = []
-    for k in range(8):
-        box = Part.makeBox(15.0, 14.0, 46.0, App.Vector(42.0, -7.0, 117.0))
-        box.rotate(App.Vector(0, 0, 0), App.Vector(0, 0, 1), k * 45.0)
+    for k in range(10):
+        box = Part.makeBox(18.0, 16.0, 46.0, App.Vector(56.0, -8.0, 117.0))
+        box.rotate(App.Vector(0, 0, 0), App.Vector(0, 0, 1), k * 36.0)
         win_cuts.append(box)
     louver_bot = louver_bot.cut(Part.makeCompound(win_cuts))
     add_part(
         "Outer_Staggered_Louver_Shield",
         louver_top.fuse(up_baffle).fuse(louver_bot),
         (0.95, 0.50, 0.38), "珊瑚橘 (百葉迷宮罩)",
-        "上下端精準嵌入上領口底槽與 Anode 定位環，4× 徑向定位銷鎖定，0% 直視陶瓷且保有 156 L/s 氣導",
+        "r=62.5..65.0 mm (距高壓段達 34.1 mm 徑向間隙!)，0% 直視陶瓷且提供 156+ L/s 高氣導",
         explode_vec=(0, 0, 15),
     )
 
     # =========================================================================
-    # GROUP E: SPLIT 2-PIECE EXTERNAL DRY CL & REMOVABLE MU-METAL CLAMSHELLS
+    # GROUP E: SPLIT 2-PIECE EXTERNAL DRY CL & REMOVABLE MU-METAL CLAMSHELLS (OD 152.4 mm!)
     # =========================================================================
 
-    # E1 & E2. Split 2-Piece 50-Permalloy CL Polepiece Yoke (Left Half -X & Right Half +X -> Assemblable around welded tube!)
+    # E1 & E2. Split 2-Piece 50-Permalloy CL Polepiece Yoke (EXACT FLUSH OD = 152.4 mm -> r = 76.2 mm!)
     cl_yoke_pts = [
-        (10.5, 207.2), (57.0, 207.2), (57.0, 277.2), (10.5, 277.2),
-        (10.5, 245.2), (16.0, 245.2), (16.0, 269.2), (46.5, 269.2),
-        (46.5, 215.2), (16.0, 215.2), (16.0, 239.2), (10.5, 239.2),
+        (10.5, 207.2), (76.2, 207.2), (76.2, 277.2), (10.5, 277.2),
+        (10.5, 245.2), (16.5, 245.2), (16.5, 269.2), (63.5, 269.2),
+        (63.5, 215.2), (16.5, 215.2), (16.5, 239.2), (10.5, 239.2),
     ]
     cl_full = make_revolve_profile(cl_yoke_pts)
-    split_pos = Part.makeBox(120.0, 120.0, 90.0, App.Vector(0.15, -60.0, 200.0))
-    split_neg = Part.makeBox(120.0, 120.0, 90.0, App.Vector(-120.15, -60.0, 200.0))
+    split_pos = Part.makeBox(160.0, 160.0, 90.0, App.Vector(0.15, -80.0, 200.0))
+    split_neg = Part.makeBox(160.0, 160.0, 90.0, App.Vector(-160.15, -80.0, 200.0))
     cl_half_R = cl_full.common(split_pos)
     cl_half_L = cl_full.common(split_neg)
     add_part(
         "CL_50Permalloy_SplitYoke_Right",
         cl_half_R,
         (0.24, 0.42, 0.86), "鈷藍色 (CL右半磁軛)",
-        "兩片對開式 50-Permalloy 磁軛，由外部環抱已滿焊之 Ø20 襯管並以埋頭 M4 螺栓對鎖 (齊平 OD 114)",
-        explode_vec=(55, 0, 0),
+        "兩片對開式 50-Permalloy 磁軛，由外部環抱已滿焊之 Ø20 襯管並以埋頭 M4 螺栓對鎖 (齊平 CF100 OD 152.4)",
+        explode_vec=(70, 0, 0),
     )
     add_part(
         "CL_50Permalloy_SplitYoke_Left",
         cl_half_L,
         (0.32, 0.56, 0.92), "亮湛藍 (CL左半磁軛)",
-        "兩片對開式 50-Permalloy 磁軛左半部，附對心定位銷確保極靴間隙 6.0 mm 精準同軸",
-        explode_vec=(-55, 0, 0),
+        "兩片對開式 50-Permalloy 磁軛左半部，附對心定位銷確保極靴間隙 6.0 mm 精準同軸 (OD 152.4)",
+        explode_vec=(-70, 0, 0),
     )
 
-    # E3. Split-Bobbin Dry Copper CL Coil (Copper Orange)
-    cl_coil = make_cyl(45.5, 16.8, 216.0, 268.4)
+    # E3. Split-Bobbin Dry Copper CL Coil (larger winding window r=17.2..62.5 mm -> low heating!)
+    cl_coil = make_cyl(62.5, 17.2, 216.0, 268.4)
     add_part(
         "CL_Dry_Copper_Coil",
         cl_coil,
         (0.92, 0.46, 0.14), "亮銅橘 (CL乾式線圈)",
-        "大氣側繞製 640T 銅線圈 (包覆於對開磁軛內，引線由磁軛接縫槽出線，免真空饋通)",
-        explode_vec=(0, -60, 0),
+        "大氣側繞製 640T 銅線圈 (CF100 加寬線圈窗 r=17..62.5 mm，溫升更低，免真空饋通)",
+        explode_vec=(0, -75, 0),
     )
 
-    # E4 & E5. Upper Removable Split-Clamshell Flush Mu-Metal Shield (Half +Y & Half -Y, OD 114.0 mm exact!)
-    mu_up_full = make_cyl(57.0, 55.5, 34.0, 207.2).cut(Part.makeCylinder(21.5, 140.0, App.Vector(-70.0, 0, 140.0), App.Vector(1, 0, 0)))
-    mu_split_py = Part.makeBox(130.0, 70.0, 400.0, App.Vector(-65.0, 0.15, 0.0))
-    mu_split_ny = Part.makeBox(130.0, 70.0, 400.0, App.Vector(-65.0, -70.15, 0.0))
+    # E4 & E5. Upper Removable Split-Clamshell Flush 2.0 mm Mu-Metal Shield (r=74.2..76.2 -> EXACT OD 152.4 mm!)
+    mu_up_full = make_cyl(76.2, 74.2, 34.0, 207.2).cut(Part.makeCylinder(21.5, 180.0, App.Vector(-90.0, 0, 140.0), App.Vector(1, 0, 0)))
+    mu_split_py = Part.makeBox(170.0, 90.0, 400.0, App.Vector(-85.0, 0.15, 0.0))
+    mu_split_ny = Part.makeBox(170.0, 90.0, 400.0, App.Vector(-85.0, -90.15, 0.0))
     add_part(
         "Upper_MuMetal_Clamshell_Front",
         mu_up_full.common(mu_split_py),
         (0.58, 0.34, 0.88), "紫羅蘭 (上μ-Metal前片)",
-        "1.5 mm 退火 μ-Metal 兩片式蛤殼 (沿 CF35 側口平分面拆裝)，200°C 烘烤前 30 秒快拆",
-        explode_vec=(0, 50, 0),
+        "2.0 mm 退火 μ-Metal 兩片式蛤殼 (沿 CF35 側口對開)，200°C 烘烤前 30 秒快拆 (齊平 OD 152.4)",
+        explode_vec=(0, 65, 0),
     )
     add_part(
         "Upper_MuMetal_Clamshell_Back",
         mu_up_full.common(mu_split_ny),
         (0.46, 0.28, 0.78), "深薰衣紫 (上μ-Metal後片)",
-        "上腔後片 μ-Metal 蛤殼，與法蘭/CL 完全齊平於 OD 114.0 mm",
-        explode_vec=(0, -50, 0),
+        "上腔後片 2.0 mm μ-Metal 蛤殼，與 CF100 法蘭/CL 完全齊平於 OD 152.4 mm",
+        explode_vec=(0, -65, 0),
     )
 
-    # E6 & E7. Lower Removable Split-Clamshell Flush Mu-Metal Shield (Half +X & Half -X along Lower CF35 ports!)
-    mu_lo_full = make_cyl(57.0, 55.5, 277.2, 351.0).cut(Part.makeCylinder(21.5, 140.0, App.Vector(0, -70.0, 320.0), App.Vector(0, 1, 0)))
-    mu_split_px = Part.makeBox(70.0, 130.0, 400.0, App.Vector(0.15, -65.0, 0.0))
-    mu_split_nx = Part.makeBox(70.0, 130.0, 400.0, App.Vector(-70.15, -65.0, 0.0))
+    # E6 & E7. Lower Removable Split-Clamshell Flush 2.0 mm Mu-Metal Shield (r=74.2..76.2 -> EXACT OD 152.4 mm!)
+    mu_lo_full = make_cyl(76.2, 74.2, 277.2, 351.0).cut(Part.makeCylinder(21.5, 180.0, App.Vector(0, -90.0, 320.0), App.Vector(0, 1, 0)))
+    mu_split_px = Part.makeBox(90.0, 170.0, 400.0, App.Vector(0.15, -85.0, 0.0))
+    mu_split_nx = Part.makeBox(90.0, 170.0, 400.0, App.Vector(-90.15, -85.0, 0.0))
     add_part(
         "Lower_MuMetal_Clamshell_Right",
         mu_lo_full.common(mu_split_px),
         (0.68, 0.38, 0.82), "丁香紫 (下μ-Metal右片)",
-        "沿下腔 CF35 側口 (+Y/-Y) 軸線對開之 1.5 mm 退火 μ-Metal 蛤殼，快拆免退磁",
-        explode_vec=(50, 0, 0),
+        "沿下腔 CF35 側口 (+Y/-Y) 對開之 2.0 mm 退火 μ-Metal 蛤殼，快拆免退磁 (OD 152.4)",
+        explode_vec=(65, 0, 0),
     )
     add_part(
         "Lower_MuMetal_Clamshell_Left",
         mu_lo_full.common(mu_split_nx),
         (0.52, 0.25, 0.70), "暗紫羅蘭 (下μ-Metal左片)",
-        "下腔左片 μ-Metal 蛤殼，與下法蘭/CL 完全齊平於 OD 114.0 mm",
-        explode_vec=(-50, 0, 0),
+        "下腔左片 2.0 mm μ-Metal 蛤殼，與 CF100 下法蘭/CL 完全齊平於 OD 152.4 mm",
+        explode_vec=(-65, 0, 0),
     )
 
     doc.recompute()
@@ -694,19 +693,19 @@ def build_assembly():
         },
         "drop_in_cartridge_check": {
             "cartridge_max_od_mm": round(cart_od, 2),
-            "top_cf63_collar_bore_mm": 64.0,
-            "radial_clearance_mm": round(0.5 * (64.0 - cart_od), 2),
-            "drop_in_pass": cart_od < 64.0,
+            "top_cf100_collar_bore_mm": 100.0,
+            "radial_clearance_mm": round(0.5 * (100.0 - cart_od), 2),
+            "drop_in_pass": cart_od < 100.0,
         },
-        "flush_od_114mm_pass": abs((bb_cyl.XMax - bb_cyl.XMin) - 114.0) < 0.05 and abs((bb_cyl.YMax - bb_cyl.YMin) - 114.0) < 0.05,
+        "flush_od_152p4mm_pass": abs((bb_cyl.XMax - bb_cyl.XMin) - 152.4) < 0.05 and abs((bb_cyl.YMax - bb_cyl.YMin) - 152.4) < 0.05,
         "height_pass_le_400mm": (bb_cyl.ZMax - bb_cyl.ZMin) <= 400.0,
         "runtime_sec": round(time.time() - t0, 2),
     }
     with open(os.path.join(ROOT, "results", "cad_build_summary.json"), "w", encoding="utf-8") as fp:
         json.dump(summary, fp, indent=2, ensure_ascii=False)
-    print("=== 28-Part HVFT + Assembly-Ready FreeCAD Build Complete ===")
+    print("=== 31-Part CF100 (OD 152.4mm) HVFT + Assembly-Ready FreeCAD Build Complete ===")
     print(f"  Parts: {len(parts_meta)} | Flush OD: {summary['flush_cylinder_bbox_mm']['od_x_mm']} x {summary['flush_cylinder_bbox_mm']['od_y_mm']} mm | Chamber Height: {summary['flush_cylinder_bbox_mm']['chamber_height_mm']} mm")
-    print(f"  Drop-In Cartridge OD: {summary['drop_in_cartridge_check']['cartridge_max_od_mm']} mm < Top CF63 Bore 64.0 mm (clearance {summary['drop_in_cartridge_check']['radial_clearance_mm']} mm/side) | PASS={summary['drop_in_cartridge_check']['drop_in_pass']}")
+    print(f"  Drop-In Cartridge OD: {summary['drop_in_cartridge_check']['cartridge_max_od_mm']} mm < Top CF100 Bore 100.0 mm (clearance {summary['drop_in_cartridge_check']['radial_clearance_mm']} mm/side) | PASS={summary['drop_in_cartridge_check']['drop_in_pass']}")
     os._exit(0)
 
 

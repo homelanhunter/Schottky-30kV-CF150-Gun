@@ -1,24 +1,24 @@
 {
   "project": "Schottky_30kV_CF150_Gun",
-  "description": "Flush-cylinder OD 114.0 mm (CF63 OD match, zero radial steps except welded CF35 side ports, fits inside 6-inch opening) dual-chamber 12-30 kV ZrO/W Schottky (DENKA 174C) electron gun with Suppressor, Mo Extractor, floating AIC (M1), Grounded Anode, mid-section dry Condenser Lens + 0.80 mm differential aperture, double-wall staggered louver zero-LOS ceramic shielding, Agilent 25L Diode + Lower StarCell 20L / NEXTorr HV 200, and flush removable mu-metal external magnetic shields (total height 385 mm <= 400 mm).",
+  "description": "Flush-cylinder OD 152.4 mm (Standard 6-inch OD / DN100CF / CF100, zero radial steps except welded CF35 side ports) dual-chamber 12-30 kV ZrO/W Schottky (DENKA 174C) electron gun with 5-pin R30 HVFT, Suppressor, Mo Extractor, floating AIC (M1), Grounded Anode, mid-section dry Condenser Lens + 0.80 mm removable differential aperture cartridge, double-wall staggered louver zero-LOS ceramic shielding, Agilent 25L Diode + Lower StarCell 20L / NEXTorr HV 200, and flush removable 2.0 mm mu-metal external magnetic shields (total height 385 mm <= 400 mm).",
   "envelope_mm": {
     "total_height_mm": 385.0,
     "max_allowed_height_mm": 400.0,
-    "mounting_space_envelope": "Fits inside 6-inch opening (ID 152.4 mm) with 19.2 mm radial clearance",
-    "flush_cylinder_od_mm": 114.0,
-    "top_flange": { "standard": "Flush CF63-OD Internal-Bolt Lid (All-Metal OFHC Copper CF Seal)", "od_mm": 114.0, "bolt_circle_pcd_mm": 92.1, "bolts": "8x M8 counterbored flush", "thickness_mm": 19.8, "z_start": 0.0, "z_end": 19.8 },
-    "bottom_flange": { "standard": "Flush CF63-OD Internal-Bolt Flange (All-Metal OFHC Copper CF Seal)", "od_mm": 114.0, "bolt_circle_pcd_mm": 92.1, "bolts": "8x M8 tapped flush", "exit_bore_mm": 16.0, "thickness_mm": 19.8, "z_start": 365.2, "z_end": 385.0 },
-    "body_max_od_mm": 114.0,
-    "body_od_reference": "Uniform seamless OD 114.0 mm cylinder (exact CF63 flange OD, zero steps)",
-    "chamber_wall_od_mm": 110.0,
-    "chamber_wall_thickness_mm": 2.5,
-    "chamber_inner_id_mm": 105.0,
-    "chamber_inner_r_mm": 52.5,
+    "flange_standard": "DN100CF / CF100 (Standard 6.00-inch OD ConFlat)",
+    "flush_cylinder_od_mm": 152.4,
+    "top_flange": { "standard": "Flush CF100 Internal-Bolt Lid (All-Metal OFHC Copper CF100 Gasket ID 101.6 / OD 119.9 mm)", "od_mm": 152.4, "collar_bore_id_mm": 100.0, "bolt_circle_pcd_mm": 130.2, "bolts": "16x M8 counterbored flush", "thickness_mm": 19.8, "z_start": 0.0, "z_end": 19.8 },
+    "bottom_flange": { "standard": "Flush CF100 Internal-Bolt Flange (All-Metal OFHC Copper CF100 Gasket ID 101.6 / OD 119.9 mm)", "od_mm": 152.4, "collar_bore_id_mm": 100.0, "bolt_circle_pcd_mm": 130.2, "bolts": "16x M8 counterbored flush", "exit_bore_mm": 16.0, "thickness_mm": 19.8, "z_start": 365.2, "z_end": 385.0 },
+    "body_max_od_mm": 152.4,
+    "body_od_reference": "Uniform seamless OD 152.4 mm cylinder (exact 6-inch CF100 flange OD, zero steps)",
+    "chamber_wall_od_mm": 146.0,
+    "chamber_wall_thickness_mm": 3.0,
+    "chamber_inner_id_mm": 140.0,
+    "chamber_inner_r_mm": 70.0,
     "external_mu_metal_shield": {
       "material": "Annealed Mu-Metal (80% Ni-Fe, mu_r=20000)",
-      "air_gap_mm": 0.5,
-      "thickness_mm": 1.5,
-      "outer_od_mm": 114.0,
+      "air_gap_mm": 1.2,
+      "thickness_mm": 2.0,
+      "outer_od_mm": 152.4,
       "flush_with_flanges_and_cl": true,
       "removable_for_bakeout": true
     }
@@ -70,7 +70,7 @@
     "extractor_bore_mm": 0.40
   },
   "axial_geometry_mm": {
-    "upper_chamber": { "z_start": 22.2, "z_end": 207.2, "length_mm": 185.0, "id_mm": 105.0 },
+    "upper_chamber": { "z_start": 19.8, "z_end": 207.2, "length_mm": 187.4, "id_mm": 140.0 },
     "top_triple_cup": { "z_start": 22.2, "z_end": 42.0, "r_in_mm": 19.0, "r_out_mm": 23.0, "fillet_mm": 3.0 },
     "main_hv_ceramic": {
       "z_start": 27.0,
@@ -122,13 +122,13 @@
       "support_cone_z_end": 198.0
     },
     "louver_shield": {
-      "inner_hv_cage_r_mm": 28.0,
+      "inner_hv_cage_r_mm": 28.4,
       "inner_hv_cage_z": [95.0, 136.0],
-      "outer_gnd_louver_r_mm": 46.5,
-      "outer_gnd_louver_z": [22.2, 195.0],
-      "upper_ceramic_baffle_z": 96.0,
-      "upper_ceramic_baffle_r_in_mm": 38.0,
-      "radial_pumping_open_fraction": 0.42,
+      "outer_gnd_louver_r_mm": 62.5,
+      "outer_gnd_louver_z": [34.0, 189.0],
+      "upper_ceramic_baffle_z": 90.0,
+      "upper_ceramic_baffle_r_in_mm": 52.0,
+      "radial_pumping_open_fraction": 0.46,
       "zero_los_guaranteed": true
     },
     "condenser_lens_mid": {
@@ -140,9 +140,9 @@
       "polepiece_bore_mm": 21.0,
       "polepiece_gap_mm": 6.0,
       "gap_center_z": 242.2,
-      "yoke_od_mm": 114.0,
+      "yoke_od_mm": 152.4,
       "coil_r_in_mm": 16.5,
-      "coil_r_out_mm": 46.0,
+      "coil_r_out_mm": 63.0,
       "coil_z_start": 215.2,
       "coil_z_end": 269.2,
       "coil_turns": 640,
@@ -157,10 +157,10 @@
     },
     "lower_chamber": {
       "z_start": 277.2,
-      "z_end": 362.8,
-      "length_mm": 85.6,
-      "id_mm": 105.0,
-      "volume_L": 0.80
+      "z_end": 365.2,
+      "length_mm": 88.0,
+      "id_mm": 140.0,
+      "volume_L": 1.35
     }
   },
   "vacuum_system": {
@@ -218,11 +218,11 @@
     "ion_pump_25L_dipole_moment_Am2": 1.4,
     "ion_pump_20L_dipole_moment_Am2": 1.2,
     "nextorr_dipole_moment_Am2": 0.15,
-    "pump_center_dist_from_axis_mm": 145.0,
+    "pump_center_dist_from_axis_mm": 165.0,
     "pump_iron_shroud_attenuation": 6.0,
     "mu_metal_mu_r": 20000.0,
-    "mu_metal_thickness_mm": 1.5,
-    "mu_metal_radius_mm": 56.25,
+    "mu_metal_thickness_mm": 2.0,
+    "mu_metal_radius_mm": 75.2,
     "target_axial_stray_field_mT": 0.05
   }
 }

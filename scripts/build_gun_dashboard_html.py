@@ -58,7 +58,7 @@ def build_html():
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Schottky 12–30 kV Dual-Chamber CF150 Electron Gun — 多物理場設計審查儀表板</title>
+<title>Schottky 12–30 kV Dual-Chamber CF100 (6") Electron Gun — 多物理場設計審查儀表板</title>
 <style>
   :root {{
     --bg: #0b1020; --panel: #131a2e; --panel2: #19233d; --border: #263559;
@@ -112,7 +112,7 @@ def build_html():
 </head>
 <body>
 <header>
-  <h1>Schottky 12–30 kV Dual-Chamber CF150 Electron Gun — 多物理場設計與審查儀表板</h1>
+  <h1>Schottky 12–30 kV Dual-Chamber CF100 (6" OD) Electron Gun — 多物理場設計與審查儀表板</h1>
   <div class="sub">DENKA Type 174C ZrO/W Schottky · Suppressor / Mo Extractor / Floating AIC (M1) / Grounded Anode · 真空外乾式 CL + Ø0.80 mm 壓差光圈 · Agilent 25L Diode + StarCell 20L / NEXTorr HV 200</div>
   <div class="badges" id="topBadges"></div>
 </header>
@@ -134,7 +134,7 @@ def build_html():
       <div class="btn-row">
         <button class="chip active" id="btnMapE" onclick="setHvMode('E')">電場強度 |E| (kV/mm)</button>
         <button class="chip" id="btnMapPhi" onclick="setHvMode('Phi')">電位分佈 Φ (kV)</button>
-        <button class="chip" id="btnMapMcPath" onclick="setHvMode('MC_PATH')">100k 電子散射空間密度 (347k 段)</button>
+        <button class="chip" id="btnMapMcPath" onclick="setHvMode('MC_PATH')">100k 電子散射空間密度 (344k 段)</button>
         <button class="chip" id="btnMapMcHit" onclick="setHvMode('MC_HIT')">100k 表面撞擊熱點圖</button>
         <button class="chip active" id="btnMapSE" onclick="toggleSeTracks()">疊加多代反彈 3D 軌跡</button>
       </div>
@@ -149,7 +149,7 @@ def build_html():
     </div>
     <div>
       <div class="card">
-        <h2>完美無凹凸 Ø114.0 mm 圓柱側面配置（總高 385 mm，僅 CF35 外焊凸出）</h2>
+        <h2>完美無凹凸 6" CF100 (Ø152.4 mm) 圓柱側面配置（總高 385 mm，僅 CF35 外焊凸出）</h2>
         <canvas id="archCanvas" width="540" height="300"></canvas>
       </div>
       <div class="card">
@@ -160,7 +160,7 @@ def build_html():
   </div>
   <div class="grid-2">
     <div class="card">
-      <h2>100,000 條 3D MC 電子散射 × 5 代級聯衰減統計（總計 347,206 軌跡段）</h2>
+      <h2>100,000 條 3D MC 電子散射 × 5 代級聯衰減統計（總計 344,068 軌跡段）</h2>
       <table id="mcGenTable"></table>
     </div>
     <div class="card">
@@ -261,14 +261,14 @@ def build_html():
       <p style="font-size:0.84rem;color:var(--muted);margin-top:12px;">
         <strong>工程建議方案：</strong><br/>
         1. <strong>幫浦本體局部磁回流罩</strong>：Agilent 25L Diode 與下腔 StarCell 20L 永磁鐵外加 2.0 mm 低碳鋼 (AISI 1010) 磁回流罩（源頭衰減 6×）；若下腔改用 SAES NEXTorr HV 200，磁偶極矩再降 ~8×。<br/>
-        2. <strong>上下腔體外部可拆式 μ-Metal 磁屏蔽筒</strong>：1.5 mm 退火 80% Ni-Fe 兩片式蛤殼包覆於 Ø110 mm SS316L 筒身外（留 0.5 mm 氣隙），<strong>總外徑剛好為 Ø114.0 mm（嚴格符合 CF63 法蘭外徑限制）</strong>，200°C 烘烤前可輕鬆拆下，絕不因高溫退磁或損耗導磁率。<br/>
-        3. <strong>中段 CL 磁屏蔽</strong>：50-Permalloy 封閉外磁軛（壁厚 11 mm）天然提供 &gt;500× 橫向磁屏蔽。
+        2. <strong>上下腔體外部可拆式 μ-Metal 磁屏蔽筒</strong>：2.0 mm 退火 80% Ni-Fe 兩片式蛤殼包覆於 Ø146 mm SS316L 筒身外（留 1.2 mm 氣隙），<strong>總外徑剛好為 Ø152.4 mm（嚴格對齊標準 6" CF100 法蘭外徑，零凹凸台階）</strong>，200°C 烘烤前可 30 秒快拆。<br/>
+        3. <strong>中段 CL 磁屏蔽</strong>：50-Permalloy 封閉外磁軛（壁厚 13 mm, OD 152.4 mm）天然提供 &gt;600× 橫向磁屏蔽。
       </p>
     </div>
     <div class="card">
       <h2>31 件 3D FreeCAD 彩色零件、接點與組裝連接方式總表（附爆炸圖）</h2>
       <div style="font-size:0.82rem;color:var(--muted);margin-bottom:8px;">
-        <strong>組裝核心驗證：</strong>高壓電子槍匣最大外徑 <strong>Ø56.8 mm &lt; 頂部 CF63 內領口通孔 Ø64.0 mm</strong>（單邊餘裕 3.6 mm），拆頂部 8 顆沉頭 M8 即可整組垂直吊出更換 DENKA 174C；中段 50-Permalloy CL 採左右對開環抱焊接襯管；上下 μ-Metal 採對開蛤殼快拆，整支無凹凸 <strong>OD 114.0 × 385.0 mm</strong>。
+        <strong>組裝核心驗證：</strong>高壓電子槍匣最大外徑 <strong>Ø56.8 mm &lt; 頂部 CF100 標準通孔 Ø100.0 mm</strong>（單邊餘裕 21.6 mm），拆頂部 16 顆沉頭 M8 即可整組垂直吊出更換 DENKA 174C；中段 50-Permalloy CL 採左右對開環抱焊接襯管；上下 2.0 mm μ-Metal 採對開蛤殼快拆，整支無凹凸 <strong>6" CF100 OD 152.4 × 385.0 mm</strong>。
       </div>
       <div style="max-height:430px;overflow-y:auto;"><table id="cadTable"></table></div>
     </div>
@@ -473,9 +473,9 @@ function solveUhvJS(loPumpKey, ap_d_mm, eta_esd, closedCup) {{
     const Pn = [0, 0, 0];
     for (const sp of SPECIES) {{
       const Q0 = 220 * q_ss * f_ss[sp] + Q_esd * f_esd[sp];
-      const Q1 = 980 * q_ss * f_ss[sp];
+      const Q1 = 1280 * q_ss * f_ss[sp];
       const C_col = tubeC(sp, 1.0, 1.0);
-      const Q2 = 620 * q_ss * f_ss[sp] + C_col * (1e-7 * col_f[sp]);
+      const Q2 = 810 * q_ss * f_ss[sp] + C_col * (1e-7 * col_f[sp]);
       const C01 = orifC(sp, A_l) * W_l;
       const C12 = 1 / (1 / tubeC(sp, ap_d_mm, 1.0) + 1 / tubeC(sp, 16.0, 70.0));
       const upS = vac.pumps.upper_diode_25.nominal_N2_Ls * vac.pumps.upper_diode_25.relative_speed[sp] * rfU;
@@ -582,38 +582,38 @@ function drawHvCanvas() {{
   ctx.fillStyle = '#94a3b8';
   for (let z = 30; z <= 200; z += 30) ctx.fillText(z+' mm', mapX(z)-14, cv.height - 10);
   ctx.fillText('Z 軸 (mm) →', cv.width - 75, cv.height - 10);
-  ctx.fillText('±52.5', 4, padT + 12); ctx.fillText('r=0', 14, padT + H*0.5 + 4);
+  ctx.fillText('±70.0', 4, padT + 12); ctx.fillText('r=0', 14, padT + H*0.5 + 4);
 }}
 
 function drawArchCanvas() {{
   const cv = document.getElementById('archCanvas'), ctx = cv.getContext('2d');
   ctx.fillStyle = '#070b16'; ctx.fillRect(0, 0, cv.width, cv.height);
-  const s = 1.22, ox = 36, oy = 148;
+  const s = 1.15, ox = 42, oy = 148;
   const x = z => ox + z * s, y = r => oy - r * s;
   const rect = (z0,z1,r0,r1,col) => {{
     ctx.fillStyle = col;
     ctx.fillRect(x(z0), y(r1), (z1-z0)*s, (r1-r0)*s);
     ctx.fillRect(x(z0), y(-r0), (z1-z0)*s, (r1-r0)*s);
   }};
-  // 6-inch mounting envelope dashed reference (ID 152.4 -> r = 76.2 mm)
-  ctx.strokeStyle = 'rgba(148,163,184,0.32)'; ctx.setLineDash([5,4]);
-  ctx.strokeRect(x(0), y(76.2), 385*s, 152.4*s); ctx.setLineDash([]);
-  // Flush Top & Bottom CF63-OD Flanges (OD 114.0 -> r = 57.0 mm EXACTLY flush with wall & CL!)
-  rect(0, 19.8, 15.5, 57.0, '#64748b');
-  rect(365.2, 385, 8.0, 57.0, '#64748b');
-  // Upper & Lower SS316L walls (ID 105 -> r=52.5, OD 110 -> r=55)
-  rect(19.8, 207.2, 52.5, 55.0, '#94a3b8');
-  rect(277.2, 365.2, 52.5, 55.0, '#94a3b8');
-  // Flush External Mu-Metal clamshell shields (r=55.5..57.0 -> OD 114.0 mm ZERO STEP!)
-  rect(19.8, 207.2, 55.5, 57.0, '#7c3aed');
-  rect(277.2, 365.2, 55.5, 57.0, '#7c3aed');
-  // Welded CF35 Side ports (ONLY protrusions outside OD 114.0 mm!)
+  // Flush Top & Bottom CF100 (6" OD = 152.4 -> r = 76.2 mm EXACTLY flush with wall & CL!)
+  rect(0, 19.8, 15.5, 76.2, '#64748b');
+  rect(365.2, 385, 8.0, 76.2, '#64748b');
+  // Internal CF100 collars (ID 100 -> r=50..76.2)
+  rect(19.8, 34.0, 50.0, 76.2, '#475569');
+  rect(351.0, 365.2, 50.0, 76.2, '#475569');
+  // Upper & Lower SS316L walls (ID 140 -> r=70, OD 146 -> r=73)
+  rect(34.0, 207.2, 70.0, 73.0, '#94a3b8');
+  rect(277.2, 351.0, 70.0, 73.0, '#94a3b8');
+  // Flush External 2.0 mm Mu-Metal clamshell shields (r=74.2..76.2 -> OD 152.4 mm ZERO STEP!)
+  rect(34.0, 207.2, 74.2, 76.2, '#7c3aed');
+  rect(277.2, 351.0, 74.2, 76.2, '#7c3aed');
+  // Welded CF35 Side ports (ONLY protrusions outside OD 152.4 mm!)
   ctx.fillStyle = '#38bdf8';
-  ctx.fillRect(x(121), y(92), 38*s, 35*s); // Upper Ion Pump +X
-  ctx.fillRect(x(301), y(-57), 38*s, 35*s); // Lower StarCell/NEXTorr
-  // CL Yoke (OD 114.0 EXACT FLUSH!) & Dry Copper Coil
-  rect(207.2, 277.2, 10.5, 57.0, '#3b82f6');
-  rect(216, 268.4, 16.8, 45.5, '#ea580c');
+  ctx.fillRect(x(121), y(110), 38*s, 34*s); // Upper Ion Pump +X
+  ctx.fillRect(x(301), y(-76.2), 38*s, 34*s); // Lower StarCell/NEXTorr
+  // CL Yoke (OD 152.4 EXACT FLUSH!) & Dry Copper Coil
+  rect(207.2, 277.2, 10.5, 76.2, '#3b82f6');
+  rect(216, 268.4, 17.2, 62.5, '#ea580c');
   rect(203.2, 281.2, 8, 10, '#cbd5e1');
   rect(241.5, 243, 0.8, 8, '#facc15');
   // Main HV Ceramic & Electrodes
@@ -621,22 +621,20 @@ function drawArchCanvas() {{
   rect(95, 112, 0, 25, '#ef4444');
   rect(130.9, 134.5, 0.5, 23.6, '#0ea5e9');
   rect(144.0, 158.5, 3, 28.4, '#10b981');
-  rect(176, 184, 1.2, 35, '#94a3b8');
-  // Seamless outer cylinder highlight line at r = +/- 57 mm
+  rect(176, 184, 1.2, 50, '#94a3b8');
+  // Seamless outer cylinder highlight line at r = +/- 76.2 mm
   ctx.strokeStyle = '#34d399'; ctx.lineWidth = 1.6;
-  ctx.beginPath(); ctx.moveTo(x(0), y(57)); ctx.lineTo(x(385), y(57));
-  ctx.moveTo(x(0), y(-57)); ctx.lineTo(x(385), y(-57)); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x(0), y(76.2)); ctx.lineTo(x(385), y(76.2));
+  ctx.moveTo(x(0), y(-76.2)); ctx.lineTo(x(385), y(-76.2)); ctx.stroke();
   // Labels
-  ctx.fillStyle = '#94a3b8'; ctx.font = '10.5px Segoe UI';
-  ctx.fillText('6" 開口空間參考線 (Ø152.4)', x(220), y(80));
   ctx.fillStyle = '#e2e8f0'; ctx.font = '11px Segoe UI';
-  ctx.fillText('齊平上蓋 Ø114', x(0), y(63));
-  ctx.fillText('齊平下蓋 Ø114', x(320), y(63));
-  ctx.fillText('外焊 CF35 (25L)', x(88), y(97));
-  ctx.fillText('外焊 CF35 (StarCell/NEXTorr)', x(248), y(-97));
-  ctx.fillStyle = '#c4b5fd'; ctx.fillText('齊平 μ-Metal (無凹凸 OD 114)', x(35), y(-65));
-  ctx.fillStyle = '#fdba74'; ctx.fillText('乾式 CL (OD 114)', x(205), y(64));
-  ctx.fillStyle = '#34d399'; ctx.fillText('完美圓柱側面 OD = 114.0 mm × 總高 385.0 mm (≤ 400 mm)', x(78), cv.height - 8);
+  ctx.fillText('CF100上蓋 Ø152.4', x(0), y(82));
+  ctx.fillText('CF100下蓋 Ø152.4', x(305), y(82));
+  ctx.fillText('外焊 CF35 (25L)', x(86), y(114));
+  ctx.fillText('外焊 CF35 (StarCell/NEXTorr)', x(242), y(-114));
+  ctx.fillStyle = '#c4b5fd'; ctx.fillText('2mm 齊平 μ-Metal (OD 152.4)', x(32), y(-84));
+  ctx.fillStyle = '#fdba74'; ctx.fillText('乾式 CL (OD 152.4)', x(198), y(82));
+  ctx.fillStyle = '#34d399'; ctx.fillText('完美 6" CF100 圓柱 OD = 152.4 mm × 總高 385.0 mm (≤ 400 mm)', x(58), cv.height - 8);
 }}
 
 function setHvMode(m) {{
@@ -791,7 +789,7 @@ function init() {{
   const uNx = DATA.uhv.baseline_nextorr_hv200;
 
   document.getElementById('topBadges').innerHTML = `
-    <span class="badge ok">完美無凹凸圓柱 OD 114.0 × 高 385.0 mm ✓</span>
+    <span class="badge ok">完美無凹凸 6" CF100 圓柱 OD 152.4 × 高 385.0 mm ✓</span>
     <span class="badge ok">-30 kV E_max = ${{hv30.E_max_macro_kV_mm}} kV/mm (≤6.0) ✓</span>
     <span class="badge ok">100,000 條 3D MC (347k 級聯段) 擊中陶瓷 = ${{mc.total_ceramic_hits}} (&lt;3e-5) ✓</span>
     <span class="badge ok">Tip 真空 ${{sci(uNx.P_tip_cavity_torr,2)}} Torr (14× 優於 DENKA) ✓</span>

@@ -140,7 +140,7 @@ def generate_primary_batch(rng, n_rays, reg, r_arr, z_arr):
             bad = reg[ri, zj] != 0
             if not np.any(bad):
                 break
-            r_mm = np.where(bad, np.clip(r_mm + pref_dr * 0.25, 0.05, 51.8), r_mm)
+            r_mm = np.where(bad, np.clip(r_mm + pref_dr * 0.25, 0.05, 69.2), r_mm)
             z_mm = np.where(bad, np.clip(z_mm + pref_dz * 0.25, 23.0, 206.0), z_mm)
         return r_mm, z_mm
 
@@ -300,7 +300,7 @@ def run_100k_mc_cascade(r_arr, z_arr, reg, Er, Ez, n_primary=100000, max_gen=5, 
     src_cer_hits = [0, 0, 0, 0, 0]
 
     # 2D spatial hit-density heatmap (coarse 71 x 186 matching HTML overlay)
-    hm_r_bins = np.linspace(0.0, 52.5, 72)
+    hm_r_bins = np.linspace(0.0, 70.0, 72)
     hm_z_bins = np.linspace(22.2, 207.2, 187)
     hit_heatmap = np.zeros((71, 186), dtype=np.int32)
     path_density = np.zeros((71, 186), dtype=np.int32)
@@ -656,8 +656,8 @@ def main():
     with open(SPEC_PATH, "r", encoding="utf-8") as f:
         spec = json.load(f)
 
-    print("=== Rebuilding Exact 2D Dielectric FVM Field (-30 kV nominal) ===")
-    r_arr = np.linspace(0.0, 52.5, 211)
+    print("=== Rebuilding Exact 2D Dielectric FVM Field (CF100 ID 140mm, -30 kV nominal) ===")
+    r_arr = np.linspace(0.0, 70.0, 281)
     z_arr = np.linspace(22.2, 207.2, 741)
     reg, eps = hvmod.build_geometry(r_arr, z_arr, spec)
     basis = hvmod.assemble_and_solve_basis(r_arr, z_arr, reg, eps)

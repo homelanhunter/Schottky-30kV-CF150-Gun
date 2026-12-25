@@ -103,18 +103,18 @@ def build_geometry(r_arr, z_arr, spec):
     top_r30_sleeve = (R >= 8.5) & (R <= 10.8) & (Z >= 22.2) & (Z <= 30.0)
     reg[top_cup_wall | top_cup_base | top_r30_sleeve] = 1
 
-    # Outer grounded louver/baffle wall (r = 46.5..49.0 mm, z = 22.2..195.0 mm)
-    outer_louver_top = rounded_rect_mask(R, Z, 46.5, 49.0, 22.2, 92.0, fillet=1.0)
-    # Rounded upper anti-SE baffle ring at z=86..93 mm protruding inward to r=42.0 mm (17 mm from HV pedestal!)
-    upper_baffle = rounded_rect_mask(R, Z, 42.0, 49.0, 86.0, 93.0, fillet=3.2)
-    outer_louver_bot = rounded_rect_mask(R, Z, 46.5, 49.0, 102.0, 195.0, fillet=1.0)
+    # Outer grounded louver/baffle wall inside CF100 ID 140 mm (r_wall = 70.0 mm): r = 62.5..65.0 mm
+    outer_louver_top = rounded_rect_mask(R, Z, 62.5, 65.0, 22.2, 92.0, fillet=1.0)
+    # Rounded upper anti-SE baffle ring at z=86..93 mm protruding inward to r=52.0 mm (27 mm clear of HV pedestal!)
+    upper_baffle = rounded_rect_mask(R, Z, 52.0, 65.0, 86.0, 93.0, fillet=3.2)
+    outer_louver_bot = rounded_rect_mask(R, Z, 62.5, 65.0, 102.0, 195.0, fillet=1.0)
     reg[outer_louver_top | upper_baffle | outer_louver_bot] = 1
 
     # Grounded Anode (z_face = 176.0 mm, bore D = 1.80 mm -> r_bore = 0.90 mm)
     anode_nose = rounded_rect_mask(R, Z, 0.90, 16.0, 176.0, 184.0, fillet=3.2)
     anode_inner_lip = rounded_rect_mask(R, Z, 0.90, 6.0, 176.0, 184.0, fillet=1.5)
-    anode_skirt = rounded_rect_mask(R, Z, 14.0, 38.0, 182.0, 189.0, fillet=3.0)
-    anode_ring = rounded_rect_mask(R, Z, 34.0, 52.5, 187.0, 198.0, fillet=3.0)
+    anode_skirt = rounded_rect_mask(R, Z, 14.0, 48.0, 182.0, 189.0, fillet=3.0)
+    anode_ring = rounded_rect_mask(R, Z, 44.0, 70.0, 187.0, 198.0, fillet=3.0)
     cl_liner_top = (R >= 8.0) & (Z >= 198.0)
     reg[anode_nose | anode_inner_lip | anode_skirt | anode_ring | cl_liner_top] = 1
 
@@ -588,9 +588,9 @@ def main():
     with open(SPEC_PATH, "r", encoding="utf-8") as f:
         spec = json.load(f)
 
-    print("=== Solving 2D Axisymmetric HV Electrostatics (Dielectric FVM + Sparse LU) ===")
-    # Grid: dr = 0.25 mm, dz = 0.25 mm over r=[0, 52.5], z=[22.2, 207.2]
-    r_arr = np.linspace(0.0, 52.5, 211)
+    print("=== Solving 2D Axisymmetric HV Electrostatics (CF100 ID 140mm Dielectric FVM + Sparse LU) ===")
+    # Grid: dr = 0.25 mm, dz = 0.25 mm over r=[0, 70.0], z=[22.2, 207.2]
+    r_arr = np.linspace(0.0, 70.0, 281)
     z_arr = np.linspace(22.2, 207.2, 741)
 
     reg, eps = build_geometry(r_arr, z_arr, spec)
@@ -642,8 +642,8 @@ def main():
     with open(os.path.join(RESULTS_DIR, "gun_axis_field_basis.json"), "w", encoding="utf-8") as f:
         json.dump(axis_basis, f)
 
-    # Save downsampled 2D field & region map for interactive HTML heatmap (stride 2 -> 106 x 371 -> stride 3 -> 71 x 247)
-    sr, sz = 3, 4
+    # Save downsampled 2D field & region map for interactive HTML heatmap (stride 4 -> 71 x 186)
+    sr, sz = 4, 4
     map_data = {
         "r_mm": [round(float(v), 2) for v in r_arr[::sr]],
         "z_mm": [round(float(v), 2) for v in z_arr[::sz]],
