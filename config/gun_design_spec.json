@@ -1,0 +1,228 @@
+{
+  "project": "Schottky_30kV_CF150_Gun",
+  "description": "Flush-cylinder OD 114.0 mm (CF63 OD match, zero radial steps except welded CF35 side ports, fits inside 6-inch opening) dual-chamber 12-30 kV ZrO/W Schottky (DENKA 174C) electron gun with Suppressor, Mo Extractor, floating AIC (M1), Grounded Anode, mid-section dry Condenser Lens + 0.80 mm differential aperture, double-wall staggered louver zero-LOS ceramic shielding, Agilent 25L Diode + Lower StarCell 20L / NEXTorr HV 200, and flush removable mu-metal external magnetic shields (total height 385 mm <= 400 mm).",
+  "envelope_mm": {
+    "total_height_mm": 385.0,
+    "max_allowed_height_mm": 400.0,
+    "mounting_space_envelope": "Fits inside 6-inch opening (ID 152.4 mm) with 19.2 mm radial clearance",
+    "flush_cylinder_od_mm": 114.0,
+    "top_flange": { "standard": "Flush CF63-OD Internal-Bolt Lid (All-Metal OFHC Copper CF Seal)", "od_mm": 114.0, "bolt_circle_pcd_mm": 92.1, "bolts": "8x M8 counterbored flush", "thickness_mm": 19.8, "z_start": 0.0, "z_end": 19.8 },
+    "bottom_flange": { "standard": "Flush CF63-OD Internal-Bolt Flange (All-Metal OFHC Copper CF Seal)", "od_mm": 114.0, "bolt_circle_pcd_mm": 92.1, "bolts": "8x M8 tapped flush", "exit_bore_mm": 16.0, "thickness_mm": 19.8, "z_start": 365.2, "z_end": 385.0 },
+    "body_max_od_mm": 114.0,
+    "body_od_reference": "Uniform seamless OD 114.0 mm cylinder (exact CF63 flange OD, zero steps)",
+    "chamber_wall_od_mm": 110.0,
+    "chamber_wall_thickness_mm": 2.5,
+    "chamber_inner_id_mm": 105.0,
+    "chamber_inner_r_mm": 52.5,
+    "external_mu_metal_shield": {
+      "material": "Annealed Mu-Metal (80% Ni-Fe, mu_r=20000)",
+      "air_gap_mm": 0.5,
+      "thickness_mm": 1.5,
+      "outer_od_mm": 114.0,
+      "flush_with_flanges_and_cl": true,
+      "removable_for_bakeout": true
+    }
+  },
+  "materials": {
+    "chamber_and_flanges": "SS316L (electropolished, mu_r < 1.02)",
+    "hv_shield_and_aic_anode": "SS316L (electropolished, Option 4B)",
+    "extractor": "Molybdenum (Mo, high thermal conductivity, low SE yield & ESD)",
+    "insulators": "99.5% Al2O3 ceramic (eps_r = 9.8)",
+    "cl_polepiece_yoke": "50-Permalloy (mu_r = 50000, B_sat = 1.50 T)",
+    "external_magnetic_shield": "Annealed Mu-Metal (80% Ni-Fe, 1.5 mm split clamshell)",
+    "pump_magnetic_shroud": "Low-carbon steel AISI 1010 (2.0 mm flux-return shroud)"
+  },
+  "electrical_ratings": {
+    "cathode_voltage_range_kV": [-12.0, -30.0],
+    "cathode_nominal_kV": -30.0,
+    "conditioning_hipot_kV": -40.0,
+    "suppressor_rel_kV": -0.30,
+    "suppressor_range_rel_kV": [-1.0, -0.2],
+    "extractor_rel_kV": 4.20,
+    "extractor_range_rel_kV": [2.5, 6.0],
+    "aic_topology": "3A (Floating on cathode, 5-pin coaxial top HV receptacle)",
+    "aic_mode": "M1 (Crossover-free virtual-source angular intensity zoom)",
+    "aic_rel_kV_default": 4.20,
+    "aic_range_rel_kV": [0.5, 12.0],
+    "anode_kV": 0.0,
+    "acceptance_limits_at_30kV": {
+      "max_metal_field_kV_mm": 6.0,
+      "max_ceramic_avg_gradient_kV_mm": 1.5,
+      "max_triple_junction_kV_mm": 1.0,
+      "max_ceramic_se_hits": 0
+    }
+  },
+  "emitter_denka_174c": {
+    "model": "DENKA Type 174C ZrO/W Schottky TFE",
+    "temperature_K": 1800.0,
+    "tip_radius_um": 0.70,
+    "work_function_eV": 2.80,
+    "virtual_source_fw50_nm": 15.0,
+    "nominal_angular_intensity_mA_sr": 0.30,
+    "total_emission_current_uA": 180.0,
+    "energy_spread_fwhm_eV": 0.65,
+    "energy_spread_fw50_ratio": 0.573,
+    "tip_protrusion_mm": 0.255,
+    "suppressor_od_mm": 17.4,
+    "suppressor_height_mm": 18.65,
+    "suppressor_bore_mm": 0.40,
+    "suppressor_to_extractor_gap_mm": 0.765,
+    "extractor_bore_mm": 0.40
+  },
+  "axial_geometry_mm": {
+    "upper_chamber": { "z_start": 22.2, "z_end": 207.2, "length_mm": 185.0, "id_mm": 105.0 },
+    "top_triple_cup": { "z_start": 22.2, "z_end": 42.0, "r_in_mm": 19.0, "r_out_mm": 23.0, "fillet_mm": 3.0 },
+    "main_hv_ceramic": {
+      "z_start": 27.0,
+      "z_end": 95.0,
+      "axial_length_mm": 68.0,
+      "r_in_mm": 10.0,
+      "r_core_mm": 15.0,
+      "r_shed_mm": 20.0,
+      "num_sheds": 5,
+      "creepage_length_mm": 98.0,
+      "eps_r": 9.8
+    },
+    "hv_pedestal_cup": { "z_start": 82.0, "z_end": 111.5, "r_out_mm": 26.0, "fillet_mm": 6.0 },
+    "suppressor": { "z_start": 111.5, "z_end": 130.15, "r_out_mm": 8.7, "bore_d_mm": 0.40 },
+    "tip_apex_z": 130.405,
+    "extractor_mo": {
+      "z_face": 130.915,
+      "z_end": 134.5,
+      "bore_d_mm": 0.40,
+      "capture_groove_r_mm": [1.0, 5.5],
+      "capture_groove_depth_mm": 0.8,
+      "r_out_mm": 23.0,
+      "skirt_z_start": 124.0,
+      "skirt_z_end": 136.0,
+      "fillet_mm": 3.5
+    },
+    "aic_electrode": {
+      "z_start": 143.5,
+      "z_end": 158.5,
+      "bore_d_mm": 6.0,
+      "r_out_mm": 26.0,
+      "skirt_z_start": 138.5,
+      "skirt_z_end": 149.0,
+      "fillet_mm": 5.0
+    },
+    "inter_electrode_ceramics": {
+      "ext_standoff_r_mm": 15.0,
+      "ext_standoff_z": [112.0, 128.0],
+      "aic_standoff_r_mm": 18.0,
+      "aic_standoff_z": [132.0, 141.0],
+      "hidden_by_recessed_skirts": true
+    },
+    "anode_grounded": {
+      "z_face": 176.0,
+      "z_end": 184.0,
+      "bore_d_mm": 1.80,
+      "r_nose_mm": 14.0,
+      "fillet_mm": 3.5,
+      "support_cone_z_end": 198.0
+    },
+    "louver_shield": {
+      "inner_hv_cage_r_mm": 28.0,
+      "inner_hv_cage_z": [95.0, 136.0],
+      "outer_gnd_louver_r_mm": 46.5,
+      "outer_gnd_louver_z": [22.2, 195.0],
+      "upper_ceramic_baffle_z": 96.0,
+      "upper_ceramic_baffle_r_in_mm": 38.0,
+      "radial_pumping_open_fraction": 0.42,
+      "zero_los_guaranteed": true
+    },
+    "condenser_lens_mid": {
+      "z_start": 207.2,
+      "z_end": 277.2,
+      "length_mm": 70.0,
+      "liner_id_mm": 16.0,
+      "liner_od_mm": 20.0,
+      "polepiece_bore_mm": 21.0,
+      "polepiece_gap_mm": 6.0,
+      "gap_center_z": 242.2,
+      "yoke_od_mm": 114.0,
+      "coil_r_in_mm": 16.5,
+      "coil_r_out_mm": 46.0,
+      "coil_z_start": 215.2,
+      "coil_z_end": 269.2,
+      "coil_turns": 640,
+      "max_ni_At": 1600.0,
+      "gun_alignment_coil_z": [195.0, 207.0]
+    },
+    "differential_aperture": {
+      "z_center": 242.2,
+      "recommended_d_mm": 0.80,
+      "thickness_mm": 1.0,
+      "sweep_d_mm": [0.30, 0.50, 0.66, 0.80, 1.00, 1.50, 2.00]
+    },
+    "lower_chamber": {
+      "z_start": 277.2,
+      "z_end": 362.8,
+      "length_mm": 85.6,
+      "id_mm": 105.0,
+      "volume_L": 0.80
+    }
+  },
+  "vacuum_system": {
+    "seal_type": "All-Metal CF (OFHC Copper gaskets, zero elastomers)",
+    "bakeout_temp_C": 200.0,
+    "bakeout_days": 5.0,
+    "ss316l_ep_outgassing_torr_L_s_cm2": 1.0e-12,
+    "ss316l_range_torr_L_s_cm2": [5.0e-13, 3.0e-12],
+    "ss316l_species_fractions": { "H2": 0.88, "N2": 0.08, "H2O": 0.02, "O2": 0.01, "Ar": 0.005, "He": 0.005 },
+    "extractor_esd": {
+      "bombardment_current_uA": 180.0,
+      "impact_energy_keV": 4.2,
+      "esd_yield_mol_per_e": 3.0e-5,
+      "esd_yield_range": [1.0e-5, 2.0e-4],
+      "species_fractions": { "H2": 0.55, "N2": 0.30, "H2O": 0.10, "O2": 0.05, "Ar": 0.0, "He": 0.0 }
+    },
+    "upper_ports": {
+      "ion_pump_port": { "standard": "CF35/CF40", "z_center": 140.0, "angle_deg": 0.0, "id_mm": 38.0, "neck_length_mm": 35.0 },
+      "bakeout_valve_port": { "standard": "CF35/CF40", "z_center": 140.0, "angle_deg": 180.0, "id_mm": 38.0, "neck_length_mm": 35.0, "closed_in_operation": true }
+    },
+    "lower_ports": {
+      "pump_port": { "standard": "CF35/CF40", "z_center": 320.0, "angle_deg": 90.0, "id_mm": 38.0, "neck_length_mm": 35.0 },
+      "aux_port": { "standard": "CF35/CF40", "z_center": 320.0, "angle_deg": 270.0, "id_mm": 38.0, "neck_length_mm": 35.0, "closed_in_operation": true }
+    },
+    "downstream_column_pressure_torr": 1.0e-7,
+    "downstream_exit_aperture_d_mm": 1.0,
+    "pumps": {
+      "upper_diode_25": {
+        "model": "Agilent VacIon Plus 25 L/s SEM Diode",
+        "nominal_N2_Ls": 25.0,
+        "relative_speed": { "H2": 2.00, "H2O": 1.00, "N2": 1.00, "O2": 0.60, "Ar": 0.05, "He": 0.15 },
+        "uhv_rolloff_ref_torr": 1.0e-8,
+        "uhv_rolloff_min_factor": 0.50
+      },
+      "lower_starcell_20": {
+        "model": "Agilent VacIon Plus 20 L/s StarCell",
+        "nominal_N2_Ls": 20.0,
+        "port_L_mm": 35.0,
+        "relative_speed": { "H2": 1.80, "H2O": 1.00, "N2": 1.00, "O2": 0.60, "Ar": 0.28, "He": 0.25 },
+        "uhv_rolloff_ref_torr": 1.0e-8,
+        "uhv_rolloff_min_factor": 0.50
+      },
+      "lower_nextorr_hv200": {
+        "model": "SAES NEXTorr HV 200 (ZAO NEG + Noble Diode)",
+        "port_L_mm": 20.0,
+        "neg_speed_Ls": { "H2": 155.0, "H2O": 130.0, "N2": 50.0, "O2": 110.0, "Ar": 0.0, "He": 0.0 },
+        "ion_speed_Ls": { "H2": 5.0, "H2O": 3.0, "N2": 3.0, "O2": 2.0, "Ar": 7.0, "He": 2.0 },
+        "capacity_torr_L": { "H2": 1680.0, "H2O": 150.0, "N2": 75.0, "O2": 75.0 }
+      }
+    }
+  },
+  "magnetic_shielding": {
+    "ambient_earth_field_uT": 50.0,
+    "ambient_ac_field_uT": 2.0,
+    "ion_pump_25L_dipole_moment_Am2": 1.4,
+    "ion_pump_20L_dipole_moment_Am2": 1.2,
+    "nextorr_dipole_moment_Am2": 0.15,
+    "pump_center_dist_from_axis_mm": 145.0,
+    "pump_iron_shroud_attenuation": 6.0,
+    "mu_metal_mu_r": 20000.0,
+    "mu_metal_thickness_mm": 1.5,
+    "mu_metal_radius_mm": 56.25,
+    "target_axial_stray_field_mT": 0.05
+  }
+}

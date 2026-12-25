@@ -1,0 +1,213 @@
+{
+  "fcstd_full_path": "C:\\Users\\User\\simulation project\\Schottky_30kV_CF150_Gun\\freecad\\Schottky_30kV_CF150_Gun_Full.FCStd",
+  "fcstd_cutaway_path": "C:\\Users\\User\\simulation project\\Schottky_30kV_CF150_Gun\\freecad\\Schottky_30kV_CF150_Gun_Cutaway.FCStd",
+  "fcstd_exploded_path": "C:\\Users\\User\\simulation project\\Schottky_30kV_CF150_Gun\\freecad\\Schottky_30kV_CF150_Gun_Exploded.FCStd",
+  "step_full_path": "C:\\Users\\User\\simulation project\\Schottky_30kV_CF150_Gun\\freecad\\Schottky_30kV_CF150_Gun_Full.step",
+  "step_cutaway_path": "C:\\Users\\User\\simulation project\\Schottky_30kV_CF150_Gun\\freecad\\Schottky_30kV_CF150_Gun_Cutaway.step",
+  "step_exploded_path": "C:\\Users\\User\\simulation project\\Schottky_30kV_CF150_Gun\\freecad\\Schottky_30kV_CF150_Gun_Exploded.step",
+  "num_parts": 31,
+  "color_and_joint_table": [
+    {
+      "part": "HVFT_AirSide_R30_MountingBoss_and_Nut",
+      "color_name": "鋼青藍",
+      "hex": "#2E8CB8",
+      "joint": "TIG 滿焊於上蓋中心孔 (Ø31 mm)；大氣側 M42×1.5 螺紋鎖固 R30 5-pin 高壓電纜插頭"
+    },
+    {
+      "part": "HVFT_R30_Silicone_HV_Plug_Core",
+      "color_name": "琥珀橘",
+      "hex": "#F59E38",
+      "joint": "插入主陶瓷中空孔 (塗高壓矽脂排氣)，將 -30 kV 5 芯接點深埋至 z=72 mm 遠離接地端"
+    },
+    {
+      "part": "HVFT_Main_Al2O3_Corrugated_Ceramic",
+      "color_name": "陶瓷淺灰",
+      "hex": "#BDBFC4",
+      "joint": "真空/大氣隔離主絕緣體 (5波紋爬電 98 mm)；上下端採金屬化銀銅釺焊 (Ag-Cu Braze) 至 Kovar 環"
+    },
+    {
+      "part": "HVFT_Kovar_Braze_Collars",
+      "color_name": "釺焊金銅",
+      "hex": "#D1AD52",
+      "joint": "上 Kovar 環 TIG 焊於上蓋；下 Kovar 環釺焊陶瓷底並以 4×M3 排氣螺絲鎖固陰極底座"
+    },
+    {
+      "part": "HVFT_5Pin_Internal_Leads_and_Contacts",
+      "color_name": "純金黃 (5芯高壓引線)",
+      "hex": "#FFD600",
+      "joint": "Pin1-2(燈絲彈簧插座)、Pin3(Suppressor頂針)、Pin4(60° Mo Extractor 螺鎖端子)、Pin5(180° 貫穿絕緣孔至 AIC 螺鎖端子)"
+    },
+    {
+      "part": "HVFT_Lead_Al2O3_Insulator_Sleeves",
+      "color_name": "陶瓷灰 (引線絕緣套管)",
+      "hex": "#ADB0B8",
+      "joint": "包覆 Extractor 與 AIC 高壓導針穿過陰極底座處，確保高壓隔離與防短路"
+    },
+    {
+      "part": "Top_Flush_CF63OD_Lid_and_TJCup",
+      "color_name": "淺鐵灰 (齊平上蓋)",
+      "hex": "#666E7A",
+      "joint": "8×M8 沉頭內鎖螺栓對接上腔內法蘭領口；拆此 8 顆螺絲即可垂直吊出整組電子槍匣 (OD 56.8 < 孔徑 64 mm)"
+    },
+    {
+      "part": "CF63_OFHC_Copper_Gaskets_TopBot",
+      "color_name": "無氧銅紅 (CF63墊片)",
+      "hex": "#DB6B3D",
+      "joint": "標準市售 CF63 無氧銅刀口墊片 (ID 63.5 / OD 82.0 mm)，全金屬可 200°C 烘烤"
+    },
+    {
+      "part": "Flange_Flush_M8_SocketHead_Bolts",
+      "color_name": "銀白不鏽鋼 (16×M8螺栓)",
+      "hex": "#D6DEE6",
+      "joint": "上/下各 8 顆鍍銀 M8 內六角螺栓，完全沉入法蘭平齊面內，側面零凸出"
+    },
+    {
+      "part": "Upper_Chamber_SS316L_Shell",
+      "color_name": "鐵灰色 (上真空腔體)",
+      "hex": "#575E69",
+      "joint": "一體車削+TIG焊 SS316L 電解拋光腔壁；頂部內縮 CF63 刀口領口 (Ø64 通孔) 供槍匣整體吊裝"
+    },
+    {
+      "part": "Upper_Welded_CF35_Side_Ports",
+      "color_name": "天藍色 (上CF35側口)",
+      "hex": "#38ADF0",
+      "joint": "外焊 CF35 真空側口：+X 接 Agilent 25L Diode 離子幫浦、-X 接全金屬烘烤粗抽角閥"
+    },
+    {
+      "part": "Lower_Chamber_SS316L_Shell",
+      "color_name": "深鐵灰 (下真空腔體)",
+      "hex": "#4A525C",
+      "joint": "與中段襯管滿焊成一體真空腔，底部內縮 CF63 刀口領口以 8×M8 螺栓封接下蓋"
+    },
+    {
+      "part": "Lower_Welded_CF35_Side_Ports",
+      "color_name": "湖水青 (下CF35側口)",
+      "hex": "#1FC7C2",
+      "joint": "90° 錯開外焊 CF35 側口：+Y 接 SAES NEXTorr HV 200 或 Agilent StarCell 20L、-Y 接真空計/備用口"
+    },
+    {
+      "part": "Bottom_Flush_CF63OD_Flange",
+      "color_name": "鋼鐵灰 (齊平下蓋)",
+      "hex": "#5E6673",
+      "joint": "底部 8×M8 沉頭內鎖法蘭 (出口孔 Ø16 mm)；拆開即可用套筒板手由下方旋換 CL 內壓差光圈匣"
+    },
+    {
+      "part": "CL_Vacuum_Liner_Tube",
+      "color_name": "暗鐵灰 (中段真空襯管)",
+      "hex": "#404752",
+      "joint": "非導磁 SS316L 內襯管 (ID 16 / OD 20)，上下滿焊連結雙腔體（中段無真空接縫，零漏氣風險）"
+    },
+    {
+      "part": "Removable_0p8mm_DiffAperture_Cartridge",
+      "color_name": "香檳金 (可換壓差光圈匣)",
+      "hex": "#F2CC59",
+      "joint": "M14×1 螺牙光圈座 (附一字板手槽)，由底部 CF63 孔伸入長板手即可旋緊或更換不同孔徑 (0.3–2.0 mm)"
+    },
+    {
+      "part": "HV_Cathode_Pedestal_and_Shields",
+      "color_name": "鮮紅色 (陰極高壓底座)",
+      "hex": "#E6383D",
+      "joint": "以 4×M3 排氣螺絲鎖固於下 Kovar 環；內含下三接點法拉第杯與 6 mm 重疊迷宮裙邊"
+    },
+    {
+      "part": "DENKA_174C_Suppressor_and_Tip",
+      "color_name": "金黃色 (DENKA 174C)",
+      "hex": "#F5C71F",
+      "joint": "3-pin 陶瓷座直插燈絲/Suppressor 彈簧座，外圍壓環以 3×M2 螺絲固定於陰極底座，更換極快"
+    },
+    {
+      "part": "Extractor_Molybdenum_SLabyrinth",
+      "color_name": "桃紅色 (鉬 Extractor)",
+      "hex": "#E0409E",
+      "joint": "由 3 支 M2.5 排氣螺絲＋陶瓷柱懸吊於陰極底座；60° 接 Pin4 端子、180° 開 Ø5.2 絕緣過孔讓 Pin5 通過"
+    },
+    {
+      "part": "AIC_Floating_GunLens",
+      "color_name": "翡翠綠 (浮動 AIC)",
+      "hex": "#29CC70",
+      "joint": "由 3 支 M2.5 排氣螺絲＋陶瓷柱懸吊於 Extractor 下方；180° 接 Pin5 螺鎖端子 (全組外徑 56.8 mm)"
+    },
+    {
+      "part": "Recessed_Al2O3_InterElectrode_Standoffs",
+      "color_name": "陶瓷中灰 (隱藏絕緣柱)",
+      "hex": "#9EA1A8",
+      "joint": "上下各 3 支 120° 均布氧化鋁定位柱 (內含藍寶石對心珠)，完全藏於雙重 S 迷宮內 (0/347k 擊中)"
+    },
+    {
+      "part": "Internal_Vented_Electrode_Fasteners",
+      "color_name": "亮銀 (中空排氣螺絲)",
+      "hex": "#EBF0FA",
+      "joint": "全採用 UHV 中心通孔排氣螺絲 (4×M3 底座 + 6×M2.5 電極柱 + 6×M3 Anode)，杜絕盲孔虛漏"
+    },
+    {
+      "part": "Grounded_Anode_Vented",
+      "color_name": "萊姆綠 (接地 Anode)",
+      "hex": "#9ED62E",
+      "joint": "以 6×M3 排氣螺絲鎖固於上腔內階梯環 (r=44..52.5 mm)，具 6 大徑向抽氣窗與 Ø1.80 mm 主孔"
+    },
+    {
+      "part": "Outer_Staggered_Louver_Shield",
+      "color_name": "珊瑚橘 (百葉迷宮罩)",
+      "hex": "#F28061",
+      "joint": "上下端精準嵌入上領口底槽與 Anode 定位環，4× 徑向定位銷鎖定，0% 直視陶瓷且保有 156 L/s 氣導"
+    },
+    {
+      "part": "CL_50Permalloy_SplitYoke_Right",
+      "color_name": "鈷藍色 (CL右半磁軛)",
+      "hex": "#3D6BDB",
+      "joint": "兩片對開式 50-Permalloy 磁軛，由外部環抱已滿焊之 Ø20 襯管並以埋頭 M4 螺栓對鎖 (齊平 OD 114)"
+    },
+    {
+      "part": "CL_50Permalloy_SplitYoke_Left",
+      "color_name": "亮湛藍 (CL左半磁軛)",
+      "hex": "#528FEB",
+      "joint": "兩片對開式 50-Permalloy 磁軛左半部，附對心定位銷確保極靴間隙 6.0 mm 精準同軸"
+    },
+    {
+      "part": "CL_Dry_Copper_Coil",
+      "color_name": "亮銅橘 (CL乾式線圈)",
+      "hex": "#EB7524",
+      "joint": "大氣側繞製 640T 銅線圈 (包覆於對開磁軛內，引線由磁軛接縫槽出線，免真空饋通)"
+    },
+    {
+      "part": "Upper_MuMetal_Clamshell_Front",
+      "color_name": "紫羅蘭 (上μ-Metal前片)",
+      "hex": "#9457E0",
+      "joint": "1.5 mm 退火 μ-Metal 兩片式蛤殼 (沿 CF35 側口平分面拆裝)，200°C 烘烤前 30 秒快拆"
+    },
+    {
+      "part": "Upper_MuMetal_Clamshell_Back",
+      "color_name": "深薰衣紫 (上μ-Metal後片)",
+      "hex": "#7547C7",
+      "joint": "上腔後片 μ-Metal 蛤殼，與法蘭/CL 完全齊平於 OD 114.0 mm"
+    },
+    {
+      "part": "Lower_MuMetal_Clamshell_Right",
+      "color_name": "丁香紫 (下μ-Metal右片)",
+      "hex": "#AD61D1",
+      "joint": "沿下腔 CF35 側口 (+Y/-Y) 軸線對開之 1.5 mm 退火 μ-Metal 蛤殼，快拆免退磁"
+    },
+    {
+      "part": "Lower_MuMetal_Clamshell_Left",
+      "color_name": "暗紫羅蘭 (下μ-Metal左片)",
+      "hex": "#8540B2",
+      "joint": "下腔左片 μ-Metal 蛤殼，與下法蘭/CL 完全齊平於 OD 114.0 mm"
+    }
+  ],
+  "flush_cylinder_bbox_mm": {
+    "od_x_mm": 114.0,
+    "od_y_mm": 114.0,
+    "z_min": 0.0,
+    "z_max": 385.0,
+    "chamber_height_mm": 385.0
+  },
+  "drop_in_cartridge_check": {
+    "cartridge_max_od_mm": 56.8,
+    "top_cf63_collar_bore_mm": 64.0,
+    "radial_clearance_mm": 3.6,
+    "drop_in_pass": true
+  },
+  "flush_od_114mm_pass": true,
+  "height_pass_le_400mm": true,
+  "runtime_sec": 2.76
+}
