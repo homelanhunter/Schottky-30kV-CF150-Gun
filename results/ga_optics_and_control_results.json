@@ -1,0 +1,451 @@
+{
+  "z_ga_mm": 197.0,
+  "pitch_mm": 3.5,
+  "diameters_um": [
+    15.0,
+    25.0,
+    40.0,
+    60.0,
+    100.0,
+    160.0,
+    300.0
+  ],
+  "optics_by_mode": {
+    "12kV_AIC_10kV_M1": {
+      "V_cath_kV": -12.0,
+      "V_aic_rel_kV": 10.0,
+      "h_ga_mm_per_rad": 41.256,
+      "M_alpha": 0.602,
+      "I_prime_eff_mA_sr": 0.8278,
+      "apertures": [
+        {
+          "slot": 1,
+          "position_mm": 0.0,
+          "diameter_um": 15.0,
+          "role": "超高解析 / 極低像差",
+          "alpha_ext_mrad": 0.182,
+          "alpha_ga_mrad": 0.109,
+          "I_transmitted_nA": 0.031,
+          "r_at_cl_diff_ap_mm": 0.0138,
+          "clears_0p8mm_diff_ap": true,
+          "repeatability_pct_of_radius": 7.07
+        },
+        {
+          "slot": 2,
+          "position_mm": 3.5,
+          "diameter_um": 25.0,
+          "role": "高解析成像",
+          "alpha_ext_mrad": 0.303,
+          "alpha_ga_mrad": 0.182,
+          "I_transmitted_nA": 0.087,
+          "r_at_cl_diff_ap_mm": 0.0229,
+          "clears_0p8mm_diff_ap": true,
+          "repeatability_pct_of_radius": 4.24
+        },
+        {
+          "slot": 3,
+          "position_mm": 7.0,
+          "diameter_um": 40.0,
+          "role": "標準高解析 SEM",
+          "alpha_ext_mrad": 0.485,
+          "alpha_ga_mrad": 0.292,
+          "I_transmitted_nA": 0.221,
+          "r_at_cl_diff_ap_mm": 0.0367,
+          "clears_0p8mm_diff_ap": true,
+          "repeatability_pct_of_radius": 2.65
+        },
+        {
+          "slot": 4,
+          "position_mm": 10.5,
+          "diameter_um": 60.0,
+          "role": "均衡標準模式 (基準)",
+          "alpha_ext_mrad": 0.727,
+          "alpha_ga_mrad": 0.438,
+          "I_transmitted_nA": 0.498,
+          "r_at_cl_diff_ap_mm": 0.055,
+          "clears_0p8mm_diff_ap": true,
+          "repeatability_pct_of_radius": 1.77
+        },
+        {
+          "slot": 5,
+          "position_mm": 14.0,
+          "diameter_um": 100.0,
+          "role": "中高束流分析",
+          "alpha_ext_mrad": 1.212,
+          "alpha_ga_mrad": 0.73,
+          "I_transmitted_nA": 1.384,
+          "r_at_cl_diff_ap_mm": 0.0917,
+          "clears_0p8mm_diff_ap": true,
+          "repeatability_pct_of_radius": 1.06
+        },
+        {
+          "slot": 6,
+          "position_mm": 17.5,
+          "diameter_um": 160.0,
+          "role": "高產能檢測模式",
+          "alpha_ext_mrad": 1.939,
+          "alpha_ga_mrad": 1.167,
+          "I_transmitted_nA": 3.544,
+          "r_at_cl_diff_ap_mm": 0.1468,
+          "clears_0p8mm_diff_ap": true,
+          "repeatability_pct_of_radius": 0.66
+        },
+        {
+          "slot": 7,
+          "position_mm": 21.0,
+          "diameter_um": 300.0,
+          "role": "大束流 / 快速對心孔",
+          "alpha_ext_mrad": 3.636,
+          "alpha_ga_mrad": 2.189,
+          "I_transmitted_nA": 12.459,
+          "r_at_cl_diff_ap_mm": 0.2752,
+          "clears_0p8mm_diff_ap": true,
+          "repeatability_pct_of_radius": 0.35
+        }
+      ]
+    },
+    "20kV_AIC_10kV_M1": {
+      "V_cath_kV": -20.0,
+      "V_aic_rel_kV": 10.0,
+      "h_ga_mm_per_rad": 22.096,
+      "M_alpha": 0.2823,
+      "I_prime_eff_mA_sr": 3.7644,
+      "apertures": [
+        {
+          "slot": 1,
+          "position_mm": 0.0,
+          "diameter_um": 15.0,
+          "role": "超高解析 / 極低像差",
+          "alpha_ext_mrad": 0.339,
+          "alpha_ga_mrad": 0.096,
+          "I_transmitted_nA": 0.109,
+          "r_at_cl_diff_ap_mm": 0.013,
+          "clears_0p8mm_diff_ap": true,
+          "repeatability_pct_of_radius": 7.07
+        },
+        {
+          "slot": 2,
+          "position_mm": 3.5,
+          "diameter_um": 25.0,
+          "role": "高解析成像",
+          "alpha_ext_mrad": 0.566,
+          "alpha_ga_mrad": 0.16,
+          "I_transmitted_nA": 0.302,
+          "r_at_cl_diff_ap_mm": 0.0216,
+          "clears_0p8mm_diff_ap": true,
+          "repeatability_pct_of_radius": 4.24
+        },
+        {
+          "slot": 3,
+          "position_mm": 7.0,
+          "diameter_um": 40.0,
+          "role": "標準高解析 SEM",
+          "alpha_ext_mrad": 0.905,
+          "alpha_ga_mrad": 0.256,
+          "I_transmitted_nA": 0.772,
+          "r_at_cl_diff_ap_mm": 0.0346,
+          "clears_0p8mm_diff_ap": true,
+          "repeatability_pct_of_radius": 2.65
+        },
+        {
+          "slot": 4,
+          "position_mm": 10.5,
+          "diameter_um": 60.0,
+          "role": "均衡標準模式 (基準)",
+          "alpha_ext_mrad": 1.358,
+          "alpha_ga_mrad": 0.383,
+          "I_transmitted_nA": 1.737,
+          "r_at_cl_diff_ap_mm": 0.0519,
+          "clears_0p8mm_diff_ap": true,
+          "repeatability_pct_of_radius": 1.77
+        },
+        {
+          "slot": 5,
+          "position_mm": 14.0,
+          "diameter_um": 100.0,
+          "role": "中高束流分析",
+          "alpha_ext_mrad": 2.263,
+          "alpha_ga_mrad": 0.639,
+          "I_transmitted_nA": 4.826,
+          "r_at_cl_diff_ap_mm": 0.0865,
+          "clears_0p8mm_diff_ap": true,
+          "repeatability_pct_of_radius": 1.06
+        },
+        {
+          "slot": 6,
+          "position_mm": 17.5,
+          "diameter_um": 160.0,
+          "role": "高產能檢測模式",
+          "alpha_ext_mrad": 3.621,
+          "alpha_ga_mrad": 1.022,
+          "I_transmitted_nA": 12.355,
+          "r_at_cl_diff_ap_mm": 0.1385,
+          "clears_0p8mm_diff_ap": true,
+          "repeatability_pct_of_radius": 0.66
+        },
+        {
+          "slot": 7,
+          "position_mm": 21.0,
+          "diameter_um": 300.0,
+          "role": "大束流 / 快速對心孔",
+          "alpha_ext_mrad": 6.789,
+          "alpha_ga_mrad": 1.916,
+          "I_transmitted_nA": 43.434,
+          "r_at_cl_diff_ap_mm": 0.2596,
+          "clears_0p8mm_diff_ap": true,
+          "repeatability_pct_of_radius": 0.35
+        }
+      ]
+    },
+    "30kV_AIC_10kV_M1": {
+      "V_cath_kV": -30.0,
+      "V_aic_rel_kV": 10.0,
+      "h_ga_mm_per_rad": 6.096,
+      "M_alpha": 0.0415,
+      "I_prime_eff_mA_sr": 174.1605,
+      "apertures": [
+        {
+          "slot": 1,
+          "position_mm": 0.0,
+          "diameter_um": 15.0,
+          "role": "超高解析 / 極低像差",
+          "alpha_ext_mrad": 1.23,
+          "alpha_ga_mrad": 0.051,
+          "I_transmitted_nA": 1.427,
+          "r_at_cl_diff_ap_mm": 0.0104,
+          "clears_0p8mm_diff_ap": true,
+          "repeatability_pct_of_radius": 7.07
+        },
+        {
+          "slot": 2,
+          "position_mm": 3.5,
+          "diameter_um": 25.0,
+          "role": "高解析成像",
+          "alpha_ext_mrad": 2.05,
+          "alpha_ga_mrad": 0.085,
+          "I_transmitted_nA": 3.963,
+          "r_at_cl_diff_ap_mm": 0.0174,
+          "clears_0p8mm_diff_ap": true,
+          "repeatability_pct_of_radius": 4.24
+        },
+        {
+          "slot": 3,
+          "position_mm": 7.0,
+          "diameter_um": 40.0,
+          "role": "標準高解析 SEM",
+          "alpha_ext_mrad": 3.281,
+          "alpha_ga_mrad": 0.136,
+          "I_transmitted_nA": 10.144,
+          "r_at_cl_diff_ap_mm": 0.0278,
+          "clears_0p8mm_diff_ap": true,
+          "repeatability_pct_of_radius": 2.65
+        },
+        {
+          "slot": 4,
+          "position_mm": 10.5,
+          "diameter_um": 60.0,
+          "role": "均衡標準模式 (基準)",
+          "alpha_ext_mrad": 4.921,
+          "alpha_ga_mrad": 0.204,
+          "I_transmitted_nA": 22.824,
+          "r_at_cl_diff_ap_mm": 0.0417,
+          "clears_0p8mm_diff_ap": true,
+          "repeatability_pct_of_radius": 1.77
+        },
+        {
+          "slot": 5,
+          "position_mm": 14.0,
+          "diameter_um": 100.0,
+          "role": "中高束流分析",
+          "alpha_ext_mrad": 8.202,
+          "alpha_ga_mrad": 0.34,
+          "I_transmitted_nA": 63.401,
+          "r_at_cl_diff_ap_mm": 0.0695,
+          "clears_0p8mm_diff_ap": true,
+          "repeatability_pct_of_radius": 1.06
+        },
+        {
+          "slot": 6,
+          "position_mm": 17.5,
+          "diameter_um": 160.0,
+          "role": "高產能檢測模式",
+          "alpha_ext_mrad": 13.123,
+          "alpha_ga_mrad": 0.545,
+          "I_transmitted_nA": 162.305,
+          "r_at_cl_diff_ap_mm": 0.1112,
+          "clears_0p8mm_diff_ap": true,
+          "repeatability_pct_of_radius": 0.66
+        },
+        {
+          "slot": 7,
+          "position_mm": 21.0,
+          "diameter_um": 300.0,
+          "role": "大束流 / 快速對心孔",
+          "alpha_ext_mrad": 24.606,
+          "alpha_ga_mrad": 1.021,
+          "I_transmitted_nA": 570.605,
+          "r_at_cl_diff_ap_mm": 0.2084,
+          "clears_0p8mm_diff_ap": true,
+          "repeatability_pct_of_radius": 0.35
+        }
+      ]
+    },
+    "30kV_AIC_12kV_M1": {
+      "V_cath_kV": -30.0,
+      "V_aic_rel_kV": 12.0,
+      "h_ga_mm_per_rad": 7.908,
+      "M_alpha": 0.0727,
+      "I_prime_eff_mA_sr": 56.8293,
+      "apertures": [
+        {
+          "slot": 1,
+          "position_mm": 0.0,
+          "diameter_um": 15.0,
+          "role": "超高解析 / 極低像差",
+          "alpha_ext_mrad": 0.948,
+          "alpha_ga_mrad": 0.069,
+          "I_transmitted_nA": 0.848,
+          "r_at_cl_diff_ap_mm": 0.0114,
+          "clears_0p8mm_diff_ap": true,
+          "repeatability_pct_of_radius": 7.07
+        },
+        {
+          "slot": 2,
+          "position_mm": 3.5,
+          "diameter_um": 25.0,
+          "role": "高解析成像",
+          "alpha_ext_mrad": 1.581,
+          "alpha_ga_mrad": 0.115,
+          "I_transmitted_nA": 2.355,
+          "r_at_cl_diff_ap_mm": 0.0191,
+          "clears_0p8mm_diff_ap": true,
+          "repeatability_pct_of_radius": 4.24
+        },
+        {
+          "slot": 3,
+          "position_mm": 7.0,
+          "diameter_um": 40.0,
+          "role": "標準高解析 SEM",
+          "alpha_ext_mrad": 2.529,
+          "alpha_ga_mrad": 0.184,
+          "I_transmitted_nA": 6.029,
+          "r_at_cl_diff_ap_mm": 0.0305,
+          "clears_0p8mm_diff_ap": true,
+          "repeatability_pct_of_radius": 2.65
+        },
+        {
+          "slot": 4,
+          "position_mm": 10.5,
+          "diameter_um": 60.0,
+          "role": "均衡標準模式 (基準)",
+          "alpha_ext_mrad": 3.794,
+          "alpha_ga_mrad": 0.276,
+          "I_transmitted_nA": 13.565,
+          "r_at_cl_diff_ap_mm": 0.0458,
+          "clears_0p8mm_diff_ap": true,
+          "repeatability_pct_of_radius": 1.77
+        },
+        {
+          "slot": 5,
+          "position_mm": 14.0,
+          "diameter_um": 100.0,
+          "role": "中高束流分析",
+          "alpha_ext_mrad": 6.323,
+          "alpha_ga_mrad": 0.459,
+          "I_transmitted_nA": 37.681,
+          "r_at_cl_diff_ap_mm": 0.0763,
+          "clears_0p8mm_diff_ap": true,
+          "repeatability_pct_of_radius": 1.06
+        },
+        {
+          "slot": 6,
+          "position_mm": 17.5,
+          "diameter_um": 160.0,
+          "role": "高產能檢測模式",
+          "alpha_ext_mrad": 10.117,
+          "alpha_ga_mrad": 0.735,
+          "I_transmitted_nA": 96.464,
+          "r_at_cl_diff_ap_mm": 0.122,
+          "clears_0p8mm_diff_ap": true,
+          "repeatability_pct_of_radius": 0.66
+        },
+        {
+          "slot": 7,
+          "position_mm": 21.0,
+          "diameter_um": 300.0,
+          "role": "大束流 / 快速對心孔",
+          "alpha_ext_mrad": 18.969,
+          "alpha_ga_mrad": 1.378,
+          "I_transmitted_nA": 339.132,
+          "r_at_cl_diff_ap_mm": 0.2288,
+          "clears_0p8mm_diff_ap": true,
+          "repeatability_pct_of_radius": 0.35
+        }
+      ]
+    }
+  },
+  "repeatability_budget": {
+    "terms": [
+      {
+        "source": "0.1 µm 光學線性尺量測與解析度誤差",
+        "naive_um": 8.0,
+        "precision_um": 0.15,
+        "mitigation": "大氣側直讀式玻璃光柵尺 (0.1 µm 解析)，繞過螺桿導程誤差"
+      },
+      {
+        "source": "傳動螺桿背隙與反向遲滯 (Backlash)",
+        "naive_um": 22.0,
+        "precision_um": 0.1,
+        "mitigation": "C3 預壓滾珠螺桿 (<0.5 µm) + 單向逼近演算法 (反向強制過衝 0.50 mm 再正向歸位)"
+      },
+      {
+        "source": "波紋管大氣真空拉力 (~45 N) 造成之懸臂偏擺",
+        "naive_um": 18.0,
+        "precision_um": 0.25,
+        "mitigation": "真空側 Ti/BeCu 撓性聯軸節 (Flexure Decoupler) 完全解耦側向彎矩"
+      },
+      {
+        "source": "真空側導軌間隙與徑向偏擺 (Runout)",
+        "naive_um": 15.0,
+        "precision_um": 0.35,
+        "mitigation": "Anode 正下方鎖固 Ti-6Al-4V 精密 V 槽 + ZrO₂ 陶瓷球無油導軌 + BeCu 彈片預壓"
+      },
+      {
+        "source": "閉迴路 PID 定位死區 (Settling Deadband)",
+        "naive_um": 5.0,
+        "precision_um": 0.2,
+        "mitigation": "0.2 mm/s 末段低速潛行 + 穩態 150 ms 後斷電抱閘 (0 mA 零磁場干擾)"
+      },
+      {
+        "source": "推桿熱膨脹漂移 (實驗室 ±0.3 K 控溫)",
+        "naive_um": 1.8,
+        "precision_um": 0.16,
+        "mitigation": "非導磁鉬 (Mo) 推桿 (CTE 4.8 ppm/K vs SS316L 16 ppm/K，漂移降 3.3×)"
+      }
+    ],
+    "rss_naive_um": 33.54,
+    "rss_precision_0p3K_um": 0.53,
+    "rss_precision_1p0K_um": 0.73,
+    "improvement_factor": 63.0,
+    "pass_le_1p0um": true
+  },
+  "switching_kinematics": {
+    "pitch_mm": 3.5,
+    "total_stroke_mm": 21.0,
+    "overshoot_mm": 0.5,
+    "slew_speed_mm_s": 4.0,
+    "creep_speed_mm_s": 0.25,
+    "brake_power_off_mA": 0.0,
+    "adj_step_forward_s": 3.1,
+    "adj_step_reverse_s": 3.43,
+    "full_stroke_forward_s": 7.48,
+    "full_stroke_reverse_s": 7.81
+  },
+  "control_architecture": {
+    "controller": "Closed-Loop Stepper/Servo + 0.1 µm Quadrature Optical Linear Encoder (SPI/BiSS-C or A/B/Z)",
+    "approach_algorithm": "Mandatory Unidirectional Final Approach: reverse moves overshoot by 0.50 mm and finish forward at 0.25 mm/s against constant ~45 N bellows vacuum preload",
+    "calibration": "7-slot NVM LUT calibrated to 0.1 µm against real beam peak; optional absorbed-current electrometer on insulated GA strip enables 3-point parabolic auto-centering (<0.5 µm)",
+    "imaging_isolation": "Mechanical holding brake engages and motor coils power down to 0 mA after 150 ms settling -> zero AC/DC stray magnetic field & zero Joule thermal drift during observation",
+    "orthogonal_alignment": "Air-side ±1.5 mm flexure X-microstage aligns aperture strip centerline to electron optical axis during commissioning"
+  }
+}

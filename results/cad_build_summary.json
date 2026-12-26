@@ -5,7 +5,7 @@
   "step_full_path": "C:\\Users\\User\\simulation project\\Schottky_30kV_CF150_Gun\\freecad\\Schottky_30kV_CF150_Gun_Full.step",
   "step_cutaway_path": "C:\\Users\\User\\simulation project\\Schottky_30kV_CF150_Gun\\freecad\\Schottky_30kV_CF150_Gun_Cutaway.step",
   "step_exploded_path": "C:\\Users\\User\\simulation project\\Schottky_30kV_CF150_Gun\\freecad\\Schottky_30kV_CF150_Gun_Exploded.step",
-  "num_parts": 31,
+  "num_parts": 37,
   "color_and_joint_table": [
     {
       "part": "HVFT_AirSide_R30_MountingBoss_and_Nut",
@@ -65,7 +65,7 @@
       "part": "Upper_Chamber_SS316L_Shell",
       "color_name": "鐵灰色 (上真空腔體 ID140)",
       "hex": "#575E69",
-      "joint": "一體車削+TIG焊 SS316L 電解拋光腔壁 (ID 140 / OD 146)；頂部標準 CF100 刀口領口 (Ø100 通孔)"
+      "joint": "一體車削+TIG焊 SS316L 電解拋光腔壁 (z=19.8..219.2)，Anode 正下方預留 26 mm 專屬 GA 選束艙"
     },
     {
       "part": "Upper_Welded_CF35_Side_Ports",
@@ -83,13 +83,13 @@
       "part": "Lower_Welded_CF35_Side_Ports",
       "color_name": "湖水青 (下CF35側口)",
       "hex": "#1FC7C2",
-      "joint": "90° 錯開外焊 CF35 側口：+Y 接 SAES NEXTorr HV 200 或 Agilent StarCell 20L、-Y 接真空計/備用口"
+      "joint": "90° 錯開外焊 CF35 側口 (z=332，距 GA 驅動口 135 mm 無干涉)：+Y 接 NEXTorr/StarCell、-Y 接備用口"
     },
     {
       "part": "Bottom_Flush_CF100_Flange",
       "color_name": "鋼鐵灰 (CF100齊平下蓋)",
       "hex": "#5E6673",
-      "joint": "底部標準 6\" CF100 16×M8 沉頭法蘭 (出口孔 Ø16 mm)；拆開即可由下方旋換 CL 內壓差光圈匣"
+      "joint": "底部標準 6\" CF100 16×M8 沉頭法蘭 (z=377.2..397.0，總高 397 mm ≤ 400 mm)"
     },
     {
       "part": "CL_Vacuum_Liner_Tube",
@@ -101,7 +101,7 @@
       "part": "Removable_0p8mm_DiffAperture_Cartridge",
       "color_name": "香檳金 (可換壓差光圈匣)",
       "hex": "#F2CC59",
-      "joint": "M14×1 螺牙光圈座 (附一字板手槽)，由底部 CF63 孔伸入長板手即可旋緊或更換不同孔徑 (0.3–2.0 mm)"
+      "joint": "M14×1 螺牙光圈座 (位於 CL 中心 z=254.2 mm)，由底部 CF100 孔伸入板手可更換 0.3–2.0 mm 孔徑"
     },
     {
       "part": "HV_Cathode_Pedestal_and_Shields",
@@ -143,13 +143,49 @@
       "part": "Grounded_Anode_Vented",
       "color_name": "萊姆綠 (接地 Anode)",
       "hex": "#9ED62E",
-      "joint": "以 6×M3 排氣螺絲鎖固於上腔內階梯環 (r=58..70 mm)，具 8 大徑向抽氣窗與 Ø1.80 mm 主孔"
+      "joint": "以 6×M3 排氣螺絲鎖固於上腔內階梯環 (z=183..191 mm)，具 8 大徑向抽氣窗與 Ø1.80 mm 主孔"
     },
     {
       "part": "Outer_Staggered_Louver_Shield",
       "color_name": "珊瑚橘 (百葉迷宮罩)",
       "hex": "#F28061",
       "joint": "r=62.5..65.0 mm (距高壓段達 34.1 mm 徑向間隙!)，0% 直視陶瓷且提供 156+ L/s 高氣導"
+    },
+    {
+      "part": "GA_Welded_CF35_Actuator_Port",
+      "color_name": "海藍 (GA外焊CF35口)",
+      "hex": "#249EC7",
+      "joint": "上腔 +Y (90°) z=197 mm 外焊 CF35 接口，供高重複性 7 孔 GA 直線驅動模組對接 (全金屬銅墊片)"
+    },
+    {
+      "part": "GA_Internal_Ti_VGroove_GuideBlock",
+      "color_name": "孔雀綠 (Ti無油精密導軌)",
+      "hex": "#2EBD9E",
+      "joint": "鎖固於 Anode 正下方基準面 (共用光軸基準)，內嵌 ZrO₂ 陶瓷球 V 槽 + BeCu 預壓彈片 (側向跳動 <0.35 µm)"
+    },
+    {
+      "part": "GA_Mo_7Hole_Aperture_Strip_Carriage",
+      "color_name": "亮檸檬黃 (7孔鉬GA光闌片)",
+      "hex": "#FAE024",
+      "joint": "7 孔近軸篩選鉬片 (15/25/40/60/100/160/300 µm, 節距 3.50 mm, 總行程 21 mm)，絕緣安裝可量吸收電流自動對心"
+    },
+    {
+      "part": "GA_Mo_LowCTE_Pushrod_and_Flexure",
+      "color_name": "玫瑰紅 (Mo低膨脹推桿+撓性節)",
+      "hex": "#F55C7A",
+      "joint": "非導磁鉬推桿 (CTE 4.8 ppm/K，熱漂降 3.3×) + Ti/BeCu 撓性聯軸節隔離 45 N 波紋管真空力"
+    },
+    {
+      "part": "GA_CF35_WeldedBellows_and_XCenterStage",
+      "color_name": "亮薰衣草 (波紋管+X微調座)",
+      "hex": "#D18FF5",
+      "joint": "25 mm 行程焊接波紋管 (200°C 可烘烤) + 大氣側 ±1.5 mm 正交 X 軸微調對心台"
+    },
+    {
+      "part": "GA_AirSide_BallScrew_Encoder_MotorBrake",
+      "color_name": "霓虹青 (C3滾珠螺桿+0.1µm光學尺+斷電抱閘)",
+      "hex": "#1FD9E0",
+      "joint": "C3 預壓滾珠螺桿 + 0.1 µm 直讀光學尺 + 閉迴路馬達/減速機 + 0 mA 斷電抱閘 (重複性 ±0.53 µm)"
     },
     {
       "part": "CL_50Permalloy_SplitYoke_Right",
@@ -173,7 +209,7 @@
       "part": "Upper_MuMetal_Clamshell_Front",
       "color_name": "紫羅蘭 (上μ-Metal前片)",
       "hex": "#9457E0",
-      "joint": "2.0 mm 退火 μ-Metal 兩片式蛤殼 (沿 CF35 側口對開)，200°C 烘烤前 30 秒快拆 (齊平 OD 152.4)"
+      "joint": "2.0 mm 退火 μ-Metal 兩片式蛤殼 (含 +Y GA 側口避讓孔)，200°C 烘烤前 30 秒快拆 (齊平 OD 152.4)"
     },
     {
       "part": "Upper_MuMetal_Clamshell_Back",
@@ -198,8 +234,8 @@
     "od_x_mm": 152.4,
     "od_y_mm": 152.4,
     "z_min": 0.0,
-    "z_max": 385.0,
-    "chamber_height_mm": 385.0
+    "z_max": 397.0,
+    "chamber_height_mm": 397.0
   },
   "drop_in_cartridge_check": {
     "cartridge_max_od_mm": 56.8,
@@ -209,5 +245,5 @@
   },
   "flush_od_152p4mm_pass": true,
   "height_pass_le_400mm": true,
-  "runtime_sec": 3.06
+  "runtime_sec": 3.47
 }

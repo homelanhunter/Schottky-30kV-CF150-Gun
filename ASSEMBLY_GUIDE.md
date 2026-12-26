@@ -1,6 +1,6 @@
 # Schottky 12–30 kV Dual-Chamber Electron Gun — HVFT 接點與實體組裝指南 (Assembly SOP)
 
-本文件詳述 **31 件彩色 3D CAD 零件** 的實體焊接、釺焊、螺鎖、CF63 無氧銅密封與 5-Pin 同軸高壓饋通（HVFT）電氣接點設計，並對應 3D 爆炸圖 [Schottky_30kV_CF150_Gun_Exploded.FCStd](file:///C:/Users/User/simulation%20project/Schottky_30kV_CF150_Gun/freecad/Schottky_30kV_CF150_Gun_Exploded.FCStd) 與 270° 剖面圖 [Schottky_30kV_CF150_Gun_Cutaway.FCStd](file:///C:/Users/User/simulation%20project/Schottky_30kV_CF150_Gun/freecad/Schottky_30kV_CF150_Gun_Cutaway.FCStd)。
+本文件詳述 **37 件彩色 3D CAD 零件** 的實體焊接、釺焊、螺鎖、CF100 無氧銅密封、**7 孔近軸 GA 選束機構**與 5-Pin 同軸高壓饋通（HVFT）電氣接點設計，並對應 3D 爆炸圖 [Schottky_30kV_CF150_Gun_Exploded.FCStd](file:///C:/Users/User/simulation%20project/Schottky_30kV_CF150_Gun/freecad/Schottky_30kV_CF150_Gun_Exploded.FCStd) 與 270° 剖面圖 [Schottky_30kV_CF150_Gun_Cutaway.FCStd](file:///C:/Users/User/simulation%20project/Schottky_30kV_CF150_Gun/freecad/Schottky_30kV_CF150_Gun_Cutaway.FCStd)。
 
 ---
 
@@ -24,9 +24,10 @@
 1. 將 **上腔體 SS316L 筒身**（ID 140 / OD 146，含頂部標準 **CF100** 刀口領口 `ID 100 / OD 152.4` 與內部 Anode 階梯環）、**中段非導磁 SS316L 襯管（`ID 16 / OD 20`）**、**下腔體 SS316L 筒身**（ID 140 / OD 146，含底部標準 **CF100** 刀口領口 `ID 100 / OD 152.4`）以及 **4 組外焊 CF35 側口**（上腔 0°/180°、下腔 90°/270°）一體 TIG 內焊並完成內壁電解拋光（EP）。
 2. 優點：中段 CL 區完全為連續無縫焊接管，**無任何中段真空墊片漏氣風險**。
 
-### Step 2：腔體內部接地元件安裝（Anode + 45° 百葉迷宮罩）
-1. 在焊接上蓋端領口前（或由預組內腔總成），將 **接地 Anode（`Grounded_Anode_Vented`）** 置於上腔內部階梯環（`r=58..70 mm, z=189 mm`），以 **6 顆 M3 中心排氣螺絲** 鎖固。
-2. 將 **45° 雙層百葉迷宮罩（`Outer_Staggered_Louver_Shield`, `r=62.5..65.0 mm`）** 垂直落位嵌入 Anode 定位槽與頂領口底槽，以 4 支定位銷防旋轉。
+### Step 2：腔體內部接地元件與 7 孔 GA 導軌安裝（Anode + 7 孔 GA 機構 + 45° 百葉迷宮罩）
+1. 將 **接地 Anode（`Grounded_Anode_Vented`, `z=176..183 mm`）** 置於上腔內部階梯環（`r=58..70 mm, z=183..191 mm`）頂面，以 **6 顆 M3 中心排氣螺絲** 鎖固。
+2. 於同一階梯環正下方基準面 (`z=191.0 mm`) 鎖固 **真空側 Ti-6Al-4V V 槽導軌座（`GA_Internal_Ti_VGroove_GuideBlock`）**，放入 ZrO₂ 陶瓷球與絕緣夾持之 **7 孔鉬光闌滑塊（`GA_Mo_7Hole_Aperture_Strip_Carriage`, `15..300 µm`）**，並由 `+Y (z=197 mm)` 外焊 CF35 口穿入 **非導磁 Mo 推桿 + 撓性聯軸節**對接滑塊；外端以 CF35 無氧銅墊片鎖固 **25 mm 焊接波紋管 + ±1.5 mm X 軸微調對心台**。
+3. 將 **45° 雙層百葉迷宮罩（`Outer_Staggered_Louver_Shield`, `r=62.5..65.0 mm`）** 垂直落位嵌入 Anode 定位槽與頂領口底槽，以 4 支定位銷防旋轉。
 
 ### Step 3：高壓電子槍匣（Drop-In Gun Cartridge，總外徑 Ø56.8 mm）在無塵工作台預組
 本設計最大維修優勢：**整組高壓電極匣皆先在無塵桌上獨立組裝與電性量測，再整體垂直放入上腔！**
@@ -40,14 +41,15 @@
 ### Step 4：槍匣整體吊裝與上／下標準 6" CF100 全金屬密封
 1. 於上腔頂部 CF100 刀口槽放置 **標準市售 CF100 OFHC 無氧銅墊片（ID 101.6 / OD 119.9 mm）**。
 2. 將組裝完成的 **上蓋 + 高壓槍匣總成（最大外徑 Ø56.8 mm < 頂領口標準 CF100 通孔 Ø100.0 mm，單邊餘裕達 `21.6 mm`！）** 垂直緩慢落入上腔，依對角順序鎖緊 **16 顆鍍銀 M8 沉頭內六角螺栓（PCD 130.2 mm）**（完全埋入端面，側面齊平 Ø152.4 mm）。
-3. **可換壓差光圈匣安裝**：由腔體最底端伸入一字長套筒板手，將 **Ø0.80 mm 壓差光圈匣（`M14×1` 外螺牙）** 旋入中段 CL 襯管內座（`z = 242.2 mm`）鎖緊。
+3. **可換壓差光圈匣安裝**：由腔體最底端伸入一字長套筒板手，將 **Ø0.80 mm 壓差光圈匣（`M14×1` 外螺牙）** 旋入中段 CL 襯管內座（`z = 254.2 mm`）鎖緊。
 4. 底部放置第二片 **標準 CF100 無氧銅墊片**，以 **16 顆鍍銀 M8 沉頭螺栓** 鎖固 **齊平下蓋法蘭（`Bottom_Flush_CF100_Flange`）**。
 
 ### Step 5：200°C 烘烤後安裝外部乾式 CL 與可拆式 2.0 mm μ-Metal 磁屏蔽
 1. **烘烤順序**：先將外部 μ-Metal 與 CL 線圈拆除，連接 CF35 側口之 **Agilent 25L Diode**、**烘烤粗抽閥** 與下腔 **SAES NEXTorr HV 200 / StarCell 20L**，進行 $200^\circ\text{C} \times 5\text{ 天}$ 烘烤並活化離子幫浦／NEG。
 2. **外部乾式 CL 裝配**：冷卻後，將 **640T 乾式銅線圈** 套入中段 Ø20 襯管外，以 **左右對開式 50-Permalloy 磁軛（`CL_50Permalloy_SplitYoke_Left/Right`）** 環抱對合並以埋頭 M4 螺絲鎖緊（外徑齊平 Ø152.4 mm）。
 3. **可拆式 2.0 mm μ-Metal 蛤殼磁屏蔽**：將 **上腔前後兩片（沿 0°/180° CF35 側口對開）** 與 **下腔左右兩片（沿 90°/270° CF35 側口對開）** 退火 μ-Metal 蛤殼貼合上／下腔壁，整支側面呈 **完美 6" CF100（Ø152.4 mm）無凹凸圓柱**。
-4. **插入 R30 高壓電纜**：將塗佈高壓矽脂（排除氣泡）之 **R30 5-Pin 高壓電纜插頭** 垂直插入頂部陶瓷孔至底並鎖緊 M42×1.5 鎖環，完成裝機！
+4. **掛裝 GA 大氣側閉迴路驅動模組與 X 軸對心**：烘烤降溫後，將快拆式 **C3 預壓滾珠螺桿 + 0.1 µm 光學線性尺 + 閉迴路馬達/0 mA 斷電抱閘模組（`GA_AirSide_BallScrew_Encoder_MotorBrake`）** 裝回波紋管外座，開機執行 Index 歸零，切換至 Ø300 µm / Ø60 µm 孔以 X 軸微調台對齊電子束主軸後鎖緊，寫入 7 孔 NVM 校正查表（詳見 [GA_MECHANISM_AND_CONTROL.md](GA_MECHANISM_AND_CONTROL.md)）。
+5. **插入 R30 高壓電纜**：將塗佈高壓矽脂（排除氣泡）之 **R30 5-Pin 高壓電纜插頭** 垂直插入頂部陶瓷孔至底並鎖緊 M42×1.5 鎖環，完成裝機！
 
 ---
 

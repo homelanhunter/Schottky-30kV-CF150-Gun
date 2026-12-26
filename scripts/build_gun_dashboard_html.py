@@ -26,6 +26,7 @@ MC_PATH = os.path.join(ROOT, "results", "mc_electron_scattering_100k.json")
 EO_PATH = os.path.join(ROOT, "results", "eo_aic_optics_results.json")
 UHV_PATH = os.path.join(ROOT, "results", "uhv_tpmc_results.json")
 CAD_PATH = os.path.join(ROOT, "results", "cad_build_summary.json")
+GA_PATH = os.path.join(ROOT, "results", "ga_optics_and_control_results.json")
 OUT_HTML = os.path.join(ROOT, "results", "Schottky_30kV_CF150_Gun_Simulator.html")
 
 
@@ -42,6 +43,8 @@ def build_html():
         uhv = json.load(f)
     with open(CAD_PATH, "r", encoding="utf-8") as f:
         cad = json.load(f)
+    with open(GA_PATH, "r", encoding="utf-8") as f:
+        ga = json.load(f)
 
     payload = {
         "spec": spec,
@@ -50,6 +53,7 @@ def build_html():
         "eo": eo,
         "uhv": uhv,
         "cad": cad,
+        "ga": ga,
     }
     data_json = json.dumps(payload, separators=(",", ":"))
 
@@ -121,7 +125,8 @@ def build_html():
   <button class="tab active" onclick="showTab(0)">1. 雙層結構與高壓絕緣 / 二次電子防護</button>
   <button class="tab" onclick="showTab(1)">2. 電子光學、浮動 AIC (M1) 與 CL 聚光</button>
   <button class="tab" onclick="showTab(2)">3. 雙層真空氣導、ESD 與 3D TPMC</button>
-  <button class="tab" onclick="showTab(3)">4. 磁屏蔽、HVFT 接點與 31 件組裝總表</button>
+  <button class="tab" onclick="showTab(3)">4. 磁屏蔽、HVFT 接點與 37 件組裝總表</button>
+  <button class="tab" onclick="showTab(4)">5. 7 孔 GA 近軸光闌機構與 ±0.53 µm 控制</button>
 </div>
 
 <main>
@@ -149,7 +154,7 @@ def build_html():
     </div>
     <div>
       <div class="card">
-        <h2>完美無凹凸 6" CF100 (Ø152.4 mm) 圓柱側面配置（總高 385 mm，僅 CF35 外焊凸出）</h2>
+        <h2>完美無凹凸 6" CF100 (Ø152.4 mm) 圓柱側面配置（總高 397 mm，含 7 孔 GA 模組）</h2>
         <canvas id="archCanvas" width="540" height="300"></canvas>
       </div>
       <div class="card">
@@ -266,11 +271,54 @@ def build_html():
       </p>
     </div>
     <div class="card">
-      <h2>31 件 3D FreeCAD 彩色零件、接點與組裝連接方式總表（附爆炸圖）</h2>
+      <h2>37 件 3D FreeCAD 彩色零件、接點與組裝連接方式總表（含 7 孔 GA 與爆炸圖）</h2>
       <div style="font-size:0.82rem;color:var(--muted);margin-bottom:8px;">
-        <strong>組裝核心驗證：</strong>高壓電子槍匣最大外徑 <strong>Ø56.8 mm &lt; 頂部 CF100 標準通孔 Ø100.0 mm</strong>（單邊餘裕 21.6 mm），拆頂部 16 顆沉頭 M8 即可整組垂直吊出更換 DENKA 174C；中段 50-Permalloy CL 採左右對開環抱焊接襯管；上下 2.0 mm μ-Metal 採對開蛤殼快拆，整支無凹凸 <strong>6" CF100 OD 152.4 × 385.0 mm</strong>。
+        <strong>組裝核心驗證：</strong>高壓電子槍匣最大外徑 <strong>Ø56.8 mm &lt; 頂部 CF100 標準通孔 Ø100.0 mm</strong>（單邊餘裕 21.6 mm），拆頂部 16 顆沉頭 M8 即可整組垂直吊出更換 DENKA 174C；Anode 下方 <code>z=197 mm</code> 新增 6 件式 <strong>7 孔 GA 近軸光闌模組（重複性 ±0.53 µm）</strong>；中段 50-Permalloy CL 採左右對開環抱襯管；上下 2.0 mm μ-Metal 採對開蛤殼快拆，整支無凹凸 <strong>6" CF100 OD 152.4 × 397.0 mm (≤400 mm)</strong>。
       </div>
       <div style="max-height:430px;overflow-y:auto;"><table id="cadTable"></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- TAB 5: 7-HOLE GA MECHANISM, REPEATABILITY BUDGET & CLOSED-LOOP CONTROL -->
+<section class="pane" id="pane4">
+  <div class="grid-2">
+    <div class="card">
+      <h2>7 孔近軸 Gun Aperture (GA) 即時換孔模擬（z_GA = 197.0 mm）</h2>
+      <div class="ctrl">
+        <label><span>電子槍工作模式 (V_cath / 浮動 AIC)</span></label>
+        <select id="selGaMode" onchange="updateGaUI()">
+          <option value="30kV_AIC_12kV_M1" selected>-30 kV / 浮動 AIC +12 kV (標準高解析 M1)</option>
+          <option value="30kV_AIC_10kV_M1">-30 kV / 浮動 AIC +10 kV (高亮度 M1)</option>
+          <option value="20kV_AIC_10kV_M1">-20 kV / 浮動 AIC +10 kV (中壓標準)</option>
+          <option value="12kV_AIC_10kV_M1">-12 kV / 浮動 AIC +10 kV (低壓檢測)</option>
+        </select>
+      </div>
+      <div style="font-size:0.82rem;color:var(--muted);margin-bottom:4px;">點選切換 7 孔 GA 孔徑（3.50 mm 等距，強制單向 0.50 mm 過衝收斂）：</div>
+      <div class="btn-row" id="gaSlotBtns"></div>
+      <div class="grid-3" id="gaKpis" style="margin-top:10px;"></div>
+    </div>
+    <div class="card">
+      <h2>雙級高重複性 GA 機構示意圖（真空 V 槽導軌 + 撓性解耦 + 0.1 µm 光學尺閉迴路）</h2>
+      <canvas id="gaMechCanvas" width="640" height="290"></canvas>
+      <div class="legend">
+        <span><i class="sw" style="background:#facc15"></i>7 孔鉬片 (15..300 µm)</span>
+        <span><i class="sw" style="background:#14b8a6"></i>Anode 下 Ti V 槽 + ZrO₂ 球</span>
+        <span><i class="sw" style="background:#f43f5e"></i>撓性解耦 + 非導磁 Mo 推桿</span>
+        <span><i class="sw" style="background:#a855f7"></i>CF35 波紋管 + X 微調</span>
+        <span><i class="sw" style="background:#06b6d4"></i>C3 螺桿 + 0.1 µm 光學尺 + 0 mA 抱閘</span>
+      </div>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <h2>7 孔 GA 近軸篩選光學總表（全數 100% 乾淨通過 Ø0.80 mm CL 壓差光圈）</h2>
+      <div style="overflow-x:auto;"><table id="gaOpticsTable"></table></div>
+    </div>
+    <div class="card">
+      <h2>重複性誤差預算（3σ RSS）：傳統推桿 ±33.54 µm vs 本設計 ±0.53 µm（提升 63×）</h2>
+      <table id="gaBudgetTable"></table>
+      <div id="gaCtrlCard" style="margin-top:12px;font-size:0.82rem;color:#cbd5e1;background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:11px 13px;"></div>
     </div>
   </div>
 </section>
@@ -588,7 +636,7 @@ function drawHvCanvas() {{
 function drawArchCanvas() {{
   const cv = document.getElementById('archCanvas'), ctx = cv.getContext('2d');
   ctx.fillStyle = '#070b16'; ctx.fillRect(0, 0, cv.width, cv.height);
-  const s = 1.15, ox = 42, oy = 148;
+  const s = 1.12, ox = 40, oy = 148;
   const x = z => ox + z * s, y = r => oy - r * s;
   const rect = (z0,z1,r0,r1,col) => {{
     ctx.fillStyle = col;
@@ -597,44 +645,51 @@ function drawArchCanvas() {{
   }};
   // Flush Top & Bottom CF100 (6" OD = 152.4 -> r = 76.2 mm EXACTLY flush with wall & CL!)
   rect(0, 19.8, 15.5, 76.2, '#64748b');
-  rect(365.2, 385, 8.0, 76.2, '#64748b');
+  rect(377.2, 397.0, 8.0, 76.2, '#64748b');
   // Internal CF100 collars (ID 100 -> r=50..76.2)
   rect(19.8, 34.0, 50.0, 76.2, '#475569');
-  rect(351.0, 365.2, 50.0, 76.2, '#475569');
+  rect(363.0, 377.2, 50.0, 76.2, '#475569');
   // Upper & Lower SS316L walls (ID 140 -> r=70, OD 146 -> r=73)
-  rect(34.0, 207.2, 70.0, 73.0, '#94a3b8');
-  rect(277.2, 351.0, 70.0, 73.0, '#94a3b8');
+  rect(34.0, 219.2, 70.0, 73.0, '#94a3b8');
+  rect(289.2, 363.0, 70.0, 73.0, '#94a3b8');
   // Flush External 2.0 mm Mu-Metal clamshell shields (r=74.2..76.2 -> OD 152.4 mm ZERO STEP!)
-  rect(34.0, 207.2, 74.2, 76.2, '#7c3aed');
-  rect(277.2, 351.0, 74.2, 76.2, '#7c3aed');
+  rect(34.0, 219.2, 74.2, 76.2, '#7c3aed');
+  rect(289.2, 363.0, 74.2, 76.2, '#7c3aed');
   // Welded CF35 Side ports (ONLY protrusions outside OD 152.4 mm!)
   ctx.fillStyle = '#38bdf8';
   ctx.fillRect(x(121), y(110), 38*s, 34*s); // Upper Ion Pump +X
-  ctx.fillRect(x(301), y(-76.2), 38*s, 34*s); // Lower StarCell/NEXTorr
-  // CL Yoke (OD 152.4 EXACT FLUSH!) & Dry Copper Coil
-  rect(207.2, 277.2, 10.5, 76.2, '#3b82f6');
-  rect(216, 268.4, 17.2, 62.5, '#ea580c');
-  rect(203.2, 281.2, 8, 10, '#cbd5e1');
-  rect(241.5, 243, 0.8, 8, '#facc15');
-  // Main HV Ceramic & Electrodes
+  ctx.fillStyle = '#06b6d4';
+  ctx.fillRect(x(184), y(115), 26*s, 39*s); // +Y GA CF35 Actuator Port at z=197
+  ctx.fillStyle = '#38bdf8';
+  ctx.fillRect(x(313), y(-76.2), 38*s, 34*s); // Lower StarCell/NEXTorr at z=332
+  // CL Yoke (OD 152.4 EXACT FLUSH!) & Dry Copper Coil (z=219.2..289.2)
+  rect(219.2, 289.2, 10.5, 76.2, '#3b82f6');
+  rect(228, 280.4, 17.2, 62.5, '#ea580c');
+  rect(215.2, 293.2, 8, 10, '#cbd5e1');
+  rect(253.5, 255.0, 0.8, 8, '#facc15');
+  // Main HV Ceramic & Electrodes + 7-Hole GA Strip right below Anode!
   rect(27, 95, 10.5, 19, '#f5f0d8');
   rect(95, 112, 0, 25, '#ef4444');
   rect(130.9, 134.5, 0.5, 23.6, '#0ea5e9');
   rect(144.0, 158.5, 3, 28.4, '#10b981');
-  rect(176, 184, 1.2, 50, '#94a3b8');
+  rect(176, 183, 1.2, 50, '#94a3b8');
+  // 7-Hole GA Mo Strip & Ti V-groove at z = 197.0 mm
+  ctx.fillStyle = '#facc15';
+  ctx.fillRect(x(195.0), y(18), 4.0*s, 36*s);
   // Seamless outer cylinder highlight line at r = +/- 76.2 mm
   ctx.strokeStyle = '#34d399'; ctx.lineWidth = 1.6;
-  ctx.beginPath(); ctx.moveTo(x(0), y(76.2)); ctx.lineTo(x(385), y(76.2));
-  ctx.moveTo(x(0), y(-76.2)); ctx.lineTo(x(385), y(-76.2)); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x(0), y(76.2)); ctx.lineTo(x(397), y(76.2));
+  ctx.moveTo(x(0), y(-76.2)); ctx.lineTo(x(397), y(-76.2)); ctx.stroke();
   // Labels
   ctx.fillStyle = '#e2e8f0'; ctx.font = '11px Segoe UI';
-  ctx.fillText('CF100上蓋 Ø152.4', x(0), y(82));
-  ctx.fillText('CF100下蓋 Ø152.4', x(305), y(82));
-  ctx.fillText('外焊 CF35 (25L)', x(86), y(114));
-  ctx.fillText('外焊 CF35 (StarCell/NEXTorr)', x(242), y(-114));
-  ctx.fillStyle = '#c4b5fd'; ctx.fillText('2mm 齊平 μ-Metal (OD 152.4)', x(32), y(-84));
-  ctx.fillStyle = '#fdba74'; ctx.fillText('乾式 CL (OD 152.4)', x(198), y(82));
-  ctx.fillStyle = '#34d399'; ctx.fillText('完美 6" CF100 圓柱 OD = 152.4 mm × 總高 385.0 mm (≤ 400 mm)', x(58), cv.height - 8);
+  ctx.fillText('CF100上蓋', x(0), y(82));
+  ctx.fillText('CF100下蓋', x(332), y(82));
+  ctx.fillText('25L(CF35)', x(96), y(114));
+  ctx.fillStyle = '#67e8f9'; ctx.fillText('7孔GA(z=197)', x(165), y(118));
+  ctx.fillStyle = '#e2e8f0'; ctx.fillText('外焊 CF35 (StarCell/NEXTorr)', x(248), y(-114));
+  ctx.fillStyle = '#c4b5fd'; ctx.fillText('2mm 齊平 μ-Metal (OD 152.4)', x(30), y(-84));
+  ctx.fillStyle = '#fdba74'; ctx.fillText('乾式 CL', x(232), y(82));
+  ctx.fillStyle = '#34d399'; ctx.fillText('完美 6" CF100 圓柱 OD = 152.4 mm × 總高 397.0 mm (≤ 400 mm)', x(42), cv.height - 8);
 }}
 
 function setHvMode(m) {{
@@ -780,6 +835,161 @@ function updateUhv() {{
   }});
 }}
 
+// --- Tab 5: 7-Hole GA Interactive Selector & Dual-Stage Mechanism Canvas ---
+let gaSlotIdx = 3, gaPrevIdx = 3;
+
+function selectGaSlot(idx) {{
+  gaPrevIdx = gaSlotIdx;
+  gaSlotIdx = idx;
+  updateGaUI();
+}}
+
+function computeGaSwitchTime(fromIdx, toIdx) {{
+  if (fromIdx === toIdx) return {{ dt: 0.0, dir: '原地待命 (0 mA 抱閘鎖定)' }};
+  const k = DATA.ga.switching_kinematics;
+  const dist = Math.abs(toIdx - fromIdx) * k.pitch_mm;
+  const isRev = toIdx < fromIdx;
+  // Unidirectional final approach: reverse overshoots by 0.50 mm then creeps forward
+  const slewDist = isRev ? (dist + k.overshoot_mm) : Math.max(0, dist - k.overshoot_mm);
+  const dt = 0.08 + slewDist / k.slew_speed_mm_s + k.overshoot_mm / k.creep_speed_mm_s + 0.18;
+  return {{
+    dt: dt,
+    dir: isRev ? `反向強制過衝 +0.50 mm 再正向潛行 (${{dt.toFixed(2)}} s)` : `正向抗真空力潛行收斂 (${{dt.toFixed(2)}} s)`
+  }};
+}}
+
+function drawGaMechCanvas(ap) {{
+  const cv = document.getElementById('gaMechCanvas'), ctx = cv.getContext('2d');
+  ctx.fillStyle = '#070b16'; ctx.fillRect(0, 0, cv.width, cv.height);
+  const axX = 118, midY = 148;
+  // Electron beam from Anode above down to CL below
+  ctx.fillStyle = 'rgba(56,189,248,0.16)';
+  ctx.beginPath(); ctx.moveTo(axX-14, 16); ctx.lineTo(axX+14, 16); ctx.lineTo(axX+22, midY-12); ctx.lineTo(axX-22, midY-12); ctx.closePath(); ctx.fill();
+  // Selected paraxial beam below GA (width scaled visually by sqrt(D))
+  const bw = Math.max(2.0, Math.sqrt(ap.diameter_um / 15.0) * 3.0);
+  ctx.fillStyle = 'rgba(52,211,153,0.48)';
+  ctx.fillRect(axX - bw*0.5, midY + 12, bw, 118);
+  // Grounded Anode cone above
+  ctx.fillStyle = '#64748b';
+  ctx.fillRect(32, 34, axX-44, 16); ctx.fillRect(axX+12, 34, 96, 16);
+  ctx.fillStyle = '#cbd5e1'; ctx.font = '11px Segoe UI';
+  ctx.fillText('Grounded Anode (Ø1.80 mm)', 34, 28);
+
+  // Vacuum Chamber wall & CF35 flange boundary at x = 258
+  ctx.fillStyle = '#475569';
+  ctx.fillRect(250, 22, 14, 92); ctx.fillRect(250, 184, 14, 90);
+  ctx.fillStyle = '#0ea5e9';
+  ctx.fillRect(264, 102, 24, 16); ctx.fillRect(264, 180, 24, 16);
+  ctx.fillStyle = '#94a3b8'; ctx.fillText('真空側 (UHV)', 152, 266);
+  ctx.fillText('大氣側 (Air)', 305, 266);
+
+  // Internal Ti-6Al-4V V-groove guideway + ZrO2 ceramic balls (fixed to Anode underside!)
+  ctx.fillStyle = '#0f766e';
+  ctx.fillRect(36, midY-24, 164, 10);
+  ctx.fillRect(36, midY+14, 164, 10);
+  ctx.fillStyle = '#e2e8f0';
+  [58, 178].forEach(bx => {{
+    ctx.beginPath(); ctx.arc(bx, midY-13, 4.2, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(bx, midY+13, 4.2, 0, Math.PI*2); ctx.fill();
+  }});
+
+  // Sliding 7-hole Mo strip: shift so active slot (gaSlotIdx) aligns with axX!
+  const pitchPx = 18;
+  const shiftPx = (3 - gaSlotIdx) * pitchPx;
+  const stripX0 = axX - 3 * pitchPx - 14 + shiftPx;
+  const stripW = 6 * pitchPx + 28;
+  ctx.fillStyle = '#eab308';
+  ctx.fillRect(stripX0, midY - 9, stripW, 18);
+  DATA.ga.diameters_um.forEach((d, i) => {{
+    const hx = stripX0 + 14 + i * pitchPx;
+    const hr = Math.max(1.5, Math.min(6.0, Math.sqrt(d / 15.0) * 1.4));
+    ctx.fillStyle = i === gaSlotIdx ? '#10b981' : '#070b16';
+    ctx.fillRect(hx - hr*0.5, midY - 9, hr, 18);
+    if (i === gaSlotIdx) {{
+      ctx.strokeStyle = '#34d399'; ctx.lineWidth = 1.6;
+      ctx.strokeRect(hx - 6, midY - 12, 12, 24);
+    }}
+  }});
+
+  // Ti/BeCu Flexure Decoupler + Non-magnetic Mo pushrod (shifts with strip!)
+  const rodStart = stripX0 + stripW;
+  ctx.fillStyle = '#f43f5e';
+  ctx.fillRect(rodStart, midY - 8, 22, 16);
+  ctx.strokeStyle = '#070b16'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(rodStart+7, midY-8); ctx.lineTo(rodStart+7, midY+3);
+  ctx.moveTo(rodStart+15, midY+8); ctx.lineTo(rodStart+15, midY-3); ctx.stroke();
+  ctx.fillStyle = '#fb7185';
+  ctx.fillRect(rodStart + 22, midY - 4, 388 - (rodStart + 22), 8);
+
+  // Air-side CF35 welded bellows + X-centering stage
+  ctx.strokeStyle = '#c084fc'; ctx.lineWidth = 2;
+  ctx.beginPath();
+  for (let k = 0; k < 8; k++) {{
+    const bx = 288 + k * 9;
+    ctx.moveTo(bx, midY-22); ctx.lineTo(bx+4.5, midY-14); ctx.lineTo(bx+9, midY-22);
+    ctx.moveTo(bx, midY+22); ctx.lineTo(bx+4.5, midY+14); ctx.lineTo(bx+9, midY+22);
+  }}
+  ctx.stroke();
+  ctx.fillStyle = '#a855f7'; ctx.fillRect(362, midY-28, 22, 56);
+
+  // C3 preloaded ball screw + 0.1 um optical linear encoder + Motor & 0 mA Brake
+  ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 2; ctx.strokeRect(388, midY-32, 108, 64);
+  ctx.fillStyle = '#0891b2'; ctx.fillRect(390, midY-5, 104, 10);
+  // Moving nut tracks shiftPx*0.45
+  const nutX = 434 + shiftPx * 0.45;
+  ctx.fillStyle = '#38bdf8'; ctx.fillRect(nutX-10, midY-14, 20, 28);
+  // 0.1 um Glass Linear Encoder Scale & Readhead
+  ctx.fillStyle = '#fde047'; ctx.fillRect(394, midY-44, 96, 7);
+  ctx.fillStyle = '#22c55e'; ctx.fillRect(nutX-6, midY-49, 12, 12);
+  // Motor + Power-Off Brake
+  ctx.fillStyle = '#0e7490'; ctx.fillRect(500, midY-26, 70, 52);
+  ctx.fillStyle = '#10b981'; ctx.fillRect(574, midY-18, 36, 36);
+
+  // Annotations
+  ctx.fillStyle = '#e2e8f0'; ctx.font = '11px Segoe UI';
+  ctx.fillText(`作用孔 #${{ap.slot}}: Ø${{ap.diameter_um}} µm (y=${{ap.position_mm.toFixed(1)}} mm)`, 20, midY + 46);
+  ctx.fillStyle = '#5eead4'; ctx.fillText('Ti V槽 + ZrO₂球', 38, midY - 30);
+  ctx.fillStyle = '#fda4af'; ctx.fillText('撓性解耦 + Mo推桿', 180, midY - 30);
+  ctx.fillStyle = '#fde047'; ctx.fillText('0.1 µm 光學線性尺 (閉迴路)', 386, midY - 56);
+  ctx.fillStyle = '#67e8f9'; ctx.fillText('C3 滾珠螺桿', 410, midY + 48);
+  ctx.fillStyle = '#6ee7b7'; ctx.fillText('0 mA 斷電抱閘', 525, midY + 48);
+  ctx.fillStyle = '#34d399'; ctx.fillText(`→ 往 CL Ø0.80 mm (r=${{ap.r_at_cl_diff_ap_mm}} mm ✓)`, axX - 24, 244);
+}}
+
+function updateGaUI() {{
+  const modeKey = document.getElementById('selGaMode').value;
+  const mode = DATA.ga.optics_by_mode[modeKey];
+  const ap = mode.apertures[gaSlotIdx];
+  const sw = computeGaSwitchTime(gaPrevIdx, gaSlotIdx);
+
+  // Render 7 clickable slot buttons
+  let bHtml = '';
+  mode.apertures.forEach((a, i) => {{
+    bHtml += `<button class="chip ${{i===gaSlotIdx?'active':''}}" onclick="selectGaSlot(${{i}})">#${{a.slot}} Ø${{a.diameter_um}} µm</button>`;
+  }});
+  document.getElementById('gaSlotBtns').innerHTML = bHtml;
+
+  const rep = DATA.ga.repeatability_budget.rss_precision_0p3K_um;
+  document.getElementById('gaKpis').innerHTML = `
+    <div class="kpi"><div class="lbl">作用孔徑 / 行程座標</div><div class="val ok">Ø${{ap.diameter_um}} µm</div><div class="note">Slot #${{ap.slot}} · y = ${{ap.position_mm.toFixed(1)}} mm (${{ap.role}})</div></div>
+    <div class="kpi"><div class="lbl">篩選後輸出束流 I_GA</div><div class="val ok">${{ap.I_transmitted_nA.toFixed(2)}} nA</div><div class="note">接收半角 α_ext = ${{ap.alpha_ext_mrad}} mrad</div></div>
+    <div class="kpi"><div class="lbl">通過 CL Ø0.80 mm 檢核</div><div class="val ok">${{ap.r_at_cl_diff_ap_mm}} mm ✓</div><div class="note">限值 &lt; 0.40 mm (零二次裁切)</div></div>
+    <div class="kpi"><div class="lbl">3σ 重複性 (±0.3 K)</div><div class="val ok">±${{rep}} µm</div><div class="note">佔該孔半徑僅 ${{ap.repeatability_pct_of_radius}}% (≤1 µm)</div></div>
+    <div class="kpi"><div class="lbl">本次換孔時間與策略</div><div class="val">${{sw.dt.toFixed(2)}} s</div><div class="note">${{sw.dir}}</div></div>
+    <div class="kpi"><div class="lbl">成像期間馬達相電流</div><div class="val ok">0.0 mA</div><div class="note">抱閘鎖定 · 零雜散磁場與焦耳熱漂</div></div>
+  `;
+
+  // Render 7-hole optics table
+  let otr = '<tr><th>槽位</th><th>座標</th><th>孔徑</th><th>應用角色</th><th>α_ext (mrad)</th><th>通流 I_GA (nA)</th><th>r@CL (&lt;0.40)</th><th>重複性/半徑</th></tr>';
+  mode.apertures.forEach((a, i) => {{
+    const hi = i === gaSlotIdx ? ' style="background:rgba(56,189,248,0.16);font-weight:700;"' : '';
+    otr += `<tr${{hi}} onclick="selectGaSlot(${{i}})" style="cursor:pointer;"><td>#${{a.slot}}</td><td>${{a.position_mm.toFixed(1)}} mm</td><td><strong>${{a.diameter_um}} µm</strong></td><td>${{a.role}}</td><td>${{a.alpha_ext_mrad}}</td><td><strong>${{a.I_transmitted_nA}}</strong></td><td><span class="pill-pass">${{a.r_at_cl_diff_ap_mm}} mm ✓</span></td><td>${{a.repeatability_pct_of_radius}}%</td></tr>`;
+  }});
+  document.getElementById('gaOpticsTable').innerHTML = otr;
+
+  drawGaMechCanvas(ap);
+}}
+
 // --- Init all static tables & first draw ---
 function init() {{
   const hv30 = DATA.hv.cases.nominal_30kV_aic_match;
@@ -789,10 +999,11 @@ function init() {{
   const uNx = DATA.uhv.baseline_nextorr_hv200;
 
   document.getElementById('topBadges').innerHTML = `
-    <span class="badge ok">完美無凹凸 6" CF100 圓柱 OD 152.4 × 高 385.0 mm ✓</span>
+    <span class="badge ok">完美無凹凸 6" CF100 圓柱 OD 152.4 × 高 397.0 mm ✓</span>
+    <span class="badge ok">7 孔 GA (15–300 µm) 重複性 ±${{DATA.ga.repeatability_budget.rss_precision_0p3K_um}} µm (≤1 µm) ✓</span>
     <span class="badge ok">-30 kV E_max = ${{hv30.E_max_macro_kV_mm}} kV/mm (≤6.0) ✓</span>
-    <span class="badge ok">100,000 條 3D MC (347k 級聯段) 擊中陶瓷 = ${{mc.total_ceramic_hits}} (&lt;3e-5) ✓</span>
-    <span class="badge ok">Tip 真空 ${{sci(uNx.P_tip_cavity_torr,2)}} Torr (14× 優於 DENKA) ✓</span>
+    <span class="badge ok">100,000 條 3D MC (344k 級聯段) 擊中陶瓷 = ${{mc.total_ceramic_hits}} (&lt;3e-5) ✓</span>
+    <span class="badge ok">Tip 真空 ${{sci(uNx.P_tip_cavity_torr,2)}} Torr (13× 優於 DENKA) ✓</span>
     <span class="badge ok">軸上雜散磁場 ${{bUp.full_shielded_B_mT}} mT (&lt;0.05) ✓</span>
   `;
 
@@ -856,10 +1067,28 @@ function init() {{
   }});
   document.getElementById('cadTable').innerHTML = ctr;
 
+  let btr = '<tr><th>誤差來源</th><th>傳統推桿 (3σ)</th><th>本設計 (3σ)</th><th>核心工程抑制機制</th></tr>';
+  DATA.ga.repeatability_budget.terms.forEach(t => {{
+    btr += `<tr><td>${{t.source}}</td><td style="color:#f87171">±${{t.naive_um.toFixed(2)}} µm</td><td style="color:#34d399"><strong>±${{t.precision_um.toFixed(2)}} µm</strong></td><td>${{t.mitigation}}</td></tr>`;
+  }});
+  btr += `<tr style="background:rgba(16,185,129,0.12);"><td><strong>總計 3σ RSS 重複性 (±0.3 K / ±1.0 K)</strong></td><td style="color:#f87171"><strong>±${{DATA.ga.repeatability_budget.rss_naive_um}} µm</strong></td><td style="color:#34d399"><strong>±${{DATA.ga.repeatability_budget.rss_precision_0p3K_um}} / ±${{DATA.ga.repeatability_budget.rss_precision_1p0K_um}} µm</strong></td><td><span class="pill-pass">提升 ${{DATA.ga.repeatability_budget.improvement_factor}}× · PASS (≤1.0 µm)</span></td></tr>`;
+  document.getElementById('gaBudgetTable').innerHTML = btr;
+
+  const ctrl = DATA.ga.control_architecture;
+  document.getElementById('gaCtrlCard').innerHTML = `
+    <strong>閉迴路控制架構與自動對心流程：</strong><br/>
+    • <strong>控制器：</strong>${{ctrl.controller}}<br/>
+    • <strong>強制單向逼近：</strong>${{ctrl.approach_algorithm}}<br/>
+    • <strong>NVM 7 槽校正與尋峰：</strong>${{ctrl.calibration}}<br/>
+    • <strong>0 mA 成像隔離：</strong>${{ctrl.imaging_isolation}}<br/>
+    • <strong>正交 X 軸微調：</strong>${{ctrl.orthogonal_alignment}}
+  `;
+
   drawHvCanvas();
   drawArchCanvas();
   updateEo();
   updateUhv();
+  updateGaUI();
 }}
 init();
 </script>

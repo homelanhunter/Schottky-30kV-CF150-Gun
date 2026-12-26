@@ -270,7 +270,7 @@ def build_assembly():
 
     # B2. Top & Bottom Standard CF100 OFHC Copper Gaskets (ID 101.6 / OD 119.9 / t 2.0 mm -> Copper Red!)
     gask_top = make_cyl(59.95, 50.8, 18.8, 20.8)
-    gask_bot = make_cyl(59.95, 50.8, 364.2, 366.2)
+    gask_bot = make_cyl(59.95, 50.8, 376.2, 378.2)
     add_part(
         "CF100_OFHC_Copper_Gaskets_TopBot",
         gask_top.fuse(gask_bot),
@@ -281,7 +281,7 @@ def build_assembly():
 
     # B3. Top & Bottom 16+16 Flush Counterbored M8 Socket-Head Cap Screws (PCD 130.2 mm, Silver Steel)
     bolts_top = make_bolt_ring(16, 130.2, 0.8, 13.0, 8.0, 8.0, 22.0, pointing_down=True)
-    bolts_bot = make_bolt_ring(16, 130.2, 384.2, 13.0, 8.0, 8.0, 22.0, pointing_down=False)
+    bolts_bot = make_bolt_ring(16, 130.2, 396.2, 13.0, 8.0, 8.0, 22.0, pointing_down=False)
     add_part(
         "Flange_Flush_M8_SocketHead_Bolts",
         bolts_top.fuse(bolts_bot),
@@ -290,19 +290,21 @@ def build_assembly():
         explode_vec=(0, 0, -175),
     )
 
-    # B4. Upper Chamber Monolithic SS316L Shell (ID 140 / OD 146 + Top Internal CF100 Collar ID 100 / OD 152.4, Iron Gray!)
+    # B4. Upper Chamber Monolithic SS316L Shell (z=19.8..219.2 mm, includes 26 mm GA Bay below Anode!)
     up_top_collar = make_cf_flange_counterbored(152.4, 100.0, 14.2, 19.8, 16, 130.2, 6.8, 0.0, 0.0)
-    up_wall = make_cyl(73.0, 70.0, 34.0, 207.2)
-    # Internal Anode mounting ring ledge (z=189..198, r=58..70, 6x M3 tapped holes)
-    up_anode_ledge = make_cyl(70.0, 58.0, 189.0, 198.0)
-    up_step = make_cyl(73.0, 8.0, 203.2, 207.2)
+    up_wall = make_cyl(73.0, 70.0, 34.0, 219.2)
+    # Internal Anode & GA Guideway mounting ring ledge (z=183..191, r=58..70, 6x M3 tapped holes top & bottom)
+    up_anode_ledge = make_cyl(70.0, 58.0, 183.0, 191.0)
+    up_step = make_cyl(73.0, 8.0, 215.2, 219.2)
     bore_x = Part.makeCylinder(19.0, 180.0, App.Vector(-90.0, 0, 140.0), App.Vector(1, 0, 0))
-    up_shell = up_top_collar.fuse(up_wall).fuse(up_anode_ledge).fuse(up_step).cut(bore_x)
+    # Cut +Y GA CF35 port bore at z = 197.0 mm
+    bore_ga_y = Part.makeCylinder(19.0, 90.0, App.Vector(0, 10.0, 197.0), App.Vector(0, 1, 0))
+    up_shell = up_top_collar.fuse(up_wall).fuse(up_anode_ledge).fuse(up_step).cut(bore_x).cut(bore_ga_y)
     add_part(
         "Upper_Chamber_SS316L_Shell",
         up_shell,
         (0.34, 0.37, 0.41), "鐵灰色 (上真空腔體 ID140)",
-        "一體車削+TIG焊 SS316L 電解拋光腔壁 (ID 140 / OD 146)；頂部標準 CF100 刀口領口 (Ø100 通孔)",
+        "一體車削+TIG焊 SS316L 電解拋光腔壁 (z=19.8..219.2)，Anode 正下方預留 26 mm 專屬 GA 選束艙",
         explode_vec=(0, 0, 0),
     )
 
@@ -317,11 +319,11 @@ def build_assembly():
         explode_vec=(0, 0, 0), is_port=True,
     )
 
-    # B6. Lower Chamber Monolithic SS316L Shell (ID 140 / OD 146 + Bottom CF100 Collar ID 100 / OD 152.4, Dark Iron Gray!)
-    lo_wall = make_cyl(73.0, 70.0, 277.2, 351.0)
-    lo_step = make_cyl(73.0, 8.0, 277.2, 281.2)
-    lo_bot_collar = make_cf_flange_counterbored(152.4, 100.0, 14.2, 351.0, 16, 130.2, 6.8, 0.0, 0.0)
-    bore_y = Part.makeCylinder(19.0, 180.0, App.Vector(0, -90.0, 320.0), App.Vector(0, 1, 0))
+    # B6. Lower Chamber Monolithic SS316L Shell (z=289.2..377.2 mm, ID 140 / OD 146, CF100 collar at bottom)
+    lo_wall = make_cyl(73.0, 70.0, 289.2, 363.0)
+    lo_step = make_cyl(73.0, 8.0, 289.2, 293.2)
+    lo_bot_collar = make_cf_flange_counterbored(152.4, 100.0, 14.2, 363.0, 16, 130.2, 6.8, 0.0, 0.0)
+    bore_y = Part.makeCylinder(19.0, 180.0, App.Vector(0, -90.0, 332.0), App.Vector(0, 1, 0))
     lo_shell = lo_wall.fuse(lo_step).fuse(lo_bot_collar).cut(bore_y)
     add_part(
         "Lower_Chamber_SS316L_Shell",
@@ -331,31 +333,30 @@ def build_assembly():
         explode_vec=(0, 0, 0),
     )
 
-    # B7. Lower Welded CF35 Side Ports (Cyan/Teal)
-    port_lo_p = make_side_cf35_port(320.0, 90.0)
-    port_lo_aux = make_side_cf35_port(320.0, 270.0)
+    # B7. Lower Welded CF35 Side Ports (Cyan/Teal, z = 332.0 mm -> 135 mm clear below GA port!)
+    port_lo_p = make_side_cf35_port(332.0, 90.0)
+    port_lo_aux = make_side_cf35_port(332.0, 270.0)
     add_part(
         "Lower_Welded_CF35_Side_Ports",
         port_lo_p.fuse(port_lo_aux),
         (0.12, 0.78, 0.76), "湖水青 (下CF35側口)",
-        "90° 錯開外焊 CF35 側口：+Y 接 SAES NEXTorr HV 200 或 Agilent StarCell 20L、-Y 接真空計/備用口",
+        "90° 錯開外焊 CF35 側口 (z=332，距 GA 驅動口 135 mm 無干涉)：+Y 接 NEXTorr/StarCell、-Y 接備用口",
         explode_vec=(0, 0, 0), is_port=True,
     )
 
-    # B8. Bottom Flush CF100 (6" OD = 152.4 mm) Flange (Steel Iron Gray)
-    bot_flange = make_cf_flange_counterbored(152.4, 16.0, 19.8, 365.2, 16, 130.2, 8.4, 13.5, 9.5, cbore_from_top=False)
+    # B8. Bottom Flush CF100 (6" OD = 152.4 mm) Flange (z = 377.2..397.0 mm -> Total Height = 397.0 <= 400 mm!)
+    bot_flange = make_cf_flange_counterbored(152.4, 16.0, 19.8, 377.2, 16, 130.2, 8.4, 13.5, 9.5, cbore_from_top=False)
     add_part(
         "Bottom_Flush_CF100_Flange",
         bot_flange,
         (0.37, 0.40, 0.45), "鋼鐵灰 (CF100齊平下蓋)",
-        "底部標準 6\" CF100 16×M8 沉頭法蘭 (出口孔 Ø16 mm)；拆開即可由下方旋換 CL 內壓差光圈匣",
+        "底部標準 6\" CF100 16×M8 沉頭法蘭 (z=377.2..397.0，總高 397 mm ≤ 400 mm)",
         explode_vec=(0, 0, 115),
     )
 
-    # B9. Mid-Section Non-Magnetic SS316L CL Vacuum Liner Tube (Charcoal Iron Gray, welded between Upper & Lower!)
-    cl_liner = make_cyl(10.0, 8.0, 203.2, 281.2)
-    # Internal M14x1 stepped aperture seat ring inside liner at z=239..241.7 mm
-    cl_seat = make_cyl(8.0, 6.2, 238.5, 241.7)
+    # B9. Mid-Section Non-Magnetic SS316L CL Vacuum Liner Tube (z = 215.2..293.2 mm)
+    cl_liner = make_cyl(10.0, 8.0, 215.2, 293.2)
+    cl_seat = make_cyl(8.0, 6.2, 250.5, 253.7)
     add_part(
         "CL_Vacuum_Liner_Tube",
         cl_liner.fuse(cl_seat),
@@ -364,15 +365,15 @@ def build_assembly():
         explode_vec=(0, 0, 0),
     )
 
-    # B10. Removable Threaded M14x1 Differential Aperture Cartridge (Ø0.80 mm Mo/Pt Aperture -> Bright Gold-Tan)
-    ap_holder = make_cyl(7.9, 3.0, 241.7, 249.5)  # threaded sleeve + spanner drive slots at bottom!
-    ap_disk = make_cyl(7.9, 0.40, 241.7, 242.7)
-    slot_cut = Part.makeBox(18.0, 2.2, 3.0, App.Vector(-9.0, -1.1, 247.0))
+    # B10. Removable Threaded M14x1 Differential Aperture Cartridge (z = 254.2 mm center of CL!)
+    ap_holder = make_cyl(7.9, 3.0, 253.7, 261.5)
+    ap_disk = make_cyl(7.9, 0.40, 253.7, 254.7)
+    slot_cut = Part.makeBox(18.0, 2.2, 3.0, App.Vector(-9.0, -1.1, 259.0))
     add_part(
         "Removable_0p8mm_DiffAperture_Cartridge",
         ap_holder.fuse(ap_disk).cut(slot_cut),
         (0.95, 0.80, 0.35), "香檳金 (可換壓差光圈匣)",
-        "M14×1 螺牙光圈座 (附一字板手槽)，由底部 CF63 孔伸入長板手即可旋緊或更換不同孔徑 (0.3–2.0 mm)",
+        "M14×1 螺牙光圈座 (位於 CL 中心 z=254.2 mm)，由底部 CF100 孔伸入板手可更換 0.3–2.0 mm 孔徑",
         explode_vec=(0, 0, 65),
     )
 
@@ -471,8 +472,8 @@ def build_assembly():
     b_aic = make_bolt_ring(3, 43.0, 158.5, 4.5, 2.5, 2.5, 14.0, pointing_down=False)
     b_aic.rotate(App.Vector(0, 0, 0), App.Vector(0, 0, 1), 60.0)
     int_bolts.append(b_aic)
-    # 6x M3 holding Grounded Anode to Upper Chamber internal ledge (r=64.0 -> PCD 128.0)
-    int_bolts.append(make_bolt_ring(6, 128.0, 186.5, 5.5, 3.0, 3.0, 11.0, pointing_down=True))
+    # 6x M3 holding Grounded Anode (z=179..183) to Upper Chamber internal ledge (z=183..191, r=64.0 -> PCD 128.0)
+    int_bolts.append(make_bolt_ring(6, 128.0, 176.0, 5.5, 3.0, 3.0, 11.0, pointing_down=True))
     add_part(
         "Internal_Vented_Electrode_Fasteners",
         Part.makeCompound(int_bolts),
@@ -485,29 +486,29 @@ def build_assembly():
     # GROUP D: INTERNAL GROUNDED ANODE & LOUVER SHIELD (CF100 ID 140 mm!)
     # =========================================================================
 
-    # D1. Grounded Anode Vented Cone (Lime Green, spans out to ID 140 mm -> r = 69.9 mm)
+    # D1. Grounded Anode Vented Cone (Lime Green, outer rim z=179..183 seated on internal ledge z=183..191)
     anode_pts = [
-        (0.90, 176.0), (16.0, 176.0), (48.0, 184.0), (69.9, 189.0),
-        (69.9, 196.0), (58.0, 196.0), (45.0, 191.0), (14.0, 184.0), (0.90, 184.0),
+        (0.90, 176.0), (16.0, 176.0), (48.0, 178.5), (69.9, 179.0),
+        (69.9, 183.0), (45.0, 183.0), (14.0, 182.0), (0.90, 182.0),
     ]
     anode = make_revolve_profile(anode_pts)
     an_slots = []
     for k in range(8):
         ang = math.radians(k * 45.0)
-        an_slots.append(Part.makeCylinder(9.5, 30.0, App.Vector(42.0 * math.cos(ang), 42.0 * math.sin(ang), 174.0)))
+        an_slots.append(Part.makeCylinder(9.5, 25.0, App.Vector(42.0 * math.cos(ang), 42.0 * math.sin(ang), 172.0)))
     anode = anode.cut(Part.makeCompound(an_slots))
     add_part(
         "Grounded_Anode_Vented",
         anode,
         (0.62, 0.84, 0.18), "萊姆綠 (接地 Anode)",
-        "以 6×M3 排氣螺絲鎖固於上腔內階梯環 (r=58..70 mm)，具 8 大徑向抽氣窗與 Ø1.80 mm 主孔",
+        "以 6×M3 排氣螺絲鎖固於上腔內階梯環 (z=183..191 mm)，具 8 大徑向抽氣窗與 Ø1.80 mm 主孔",
         explode_vec=(0, 0, 20),
     )
 
     # D2. Outer Grounded Staggered Louver Shield (Coral, r = 62.5..65.0 mm inside ID 140 mm!)
     louver_top = make_cyl(65.0, 62.5, 34.0, 92.0)
     up_baffle = make_cyl(65.0, 52.0, 86.0, 93.0)
-    louver_bot = make_cyl(65.0, 62.5, 102.0, 189.0)
+    louver_bot = make_cyl(65.0, 62.5, 102.0, 179.0)
     win_cuts = []
     for k in range(10):
         box = Part.makeBox(18.0, 16.0, 46.0, App.Vector(56.0, -8.0, 117.0))
@@ -523,18 +524,126 @@ def build_assembly():
     )
 
     # =========================================================================
+    # GROUP F: 7-HOLE PARAXIAL GUN APERTURE (GA) MECHANISM & CLOSED-LOOP ACTUATOR
+    #          (z_GA = 197.0 mm right below Anode, +Y CF35 port, Repeatability <= 0.53 um!)
+    # =========================================================================
+
+    # F1. Welded CF35 Side Port for GA Actuator (+Y / 90 deg, z = 197.0 mm)
+    port_ga = make_side_cf35_port(197.0, 90.0, r_chamber_wall=70.0, neck_len=37.0)
+    add_part(
+        "GA_Welded_CF35_Actuator_Port",
+        port_ga,
+        (0.14, 0.62, 0.78), "海藍 (GA外焊CF35口)",
+        "上腔 +Y (90°) z=197 mm 外焊 CF35 接口，供高重複性 7 孔 GA 直線驅動模組對接 (全金屬銅墊片)",
+        explode_vec=(0, 0, 0), is_port=True,
+    )
+
+    # F2. Internal Vacuum-Side Ti-6Al-4V Precision V-Groove Guideway Block (bolted under Anode ledge!)
+    # Two rigid mounting arms spanning X=-64..+64 mm to Anode underside ledge + precision Y-slide channel
+    ga_bridge = Part.makeBox(128.0, 26.0, 8.0, App.Vector(-64.0, -13.0, 191.0))
+    ga_guide_body = Part.makeBox(28.0, 56.0, 12.0, App.Vector(-14.0, -28.0, 191.0))
+    # Cut central beam bore Ø6.0 mm + precision carriage slide channel (X=-8.5..+8.5, Z=194.5..200.5)
+    ga_beam_hole = Part.makeCylinder(3.0, 20.0, App.Vector(0, 0, 189.0))
+    ga_slide_slot = Part.makeBox(17.0, 62.0, 6.2, App.Vector(-8.5, -31.0, 194.2))
+    ga_guide = ga_bridge.fuse(ga_guide_body).cut(ga_beam_hole).cut(ga_slide_slot)
+    # Add 4 ZrO2 ceramic guide balls (visual markers in V-groove)
+    balls = []
+    for bx in (-8.2, 8.2):
+        for by in (-16.0, 16.0):
+            balls.append(Part.makeSphere(1.5, App.Vector(bx, by, 197.3)))
+    add_part(
+        "GA_Internal_Ti_VGroove_GuideBlock",
+        ga_guide.fuse(Part.makeCompound(balls)),
+        (0.18, 0.74, 0.62), "孔雀綠 (Ti無油精密導軌)",
+        "鎖固於 Anode 正下方基準面 (共用光軸基準)，內嵌 ZrO₂ 陶瓷球 V 槽 + BeCu 預壓彈片 (側向跳動 <0.35 µm)",
+        explode_vec=(0, 25, 0),
+    )
+
+    # F3. Molybdenum 7-Hole Paraxial Aperture Strip & Carriage (15, 25, 40, 60, 100, 160, 300 um @ 3.5 mm pitch!)
+    # Centered on Slot #4 (60 um) at y = 0.0 mm; slots at y = -10.5, -7.0, -3.5, 0.0, +3.5, +7.0, +10.5 mm
+    ga_strip = Part.makeBox(15.6, 36.0, 3.2, App.Vector(-7.8, -18.0, 195.6))
+    ga_holes = []
+    ga_diams_mm = [0.015, 0.025, 0.040, 0.060, 0.100, 0.160, 0.300]
+    for k, d_mm in enumerate(ga_diams_mm):
+        yc = (k - 3) * 3.50
+        # Conical countersunk foil pocket (Ø1.2 mm top/bottom) + exact thin-foil aperture bore (min 0.12 mm CAD visual floor if needed, keep exact!)
+        ga_holes.append(Part.makeCone(0.65, max(0.5 * d_mm, 0.08), 1.4, App.Vector(0.0, yc, 195.4)))
+        ga_holes.append(Part.makeCone(max(0.5 * d_mm, 0.08), 0.65, 1.4, App.Vector(0.0, yc, 197.4)))
+        ga_holes.append(Part.makeCylinder(max(0.5 * d_mm, 0.08), 4.0, App.Vector(0.0, yc, 195.0)))
+    add_part(
+        "GA_Mo_7Hole_Aperture_Strip_Carriage",
+        ga_strip.cut(Part.makeCompound(ga_holes)),
+        (0.98, 0.88, 0.14), "亮檸檬黃 (7孔鉬GA光闌片)",
+        "7 孔近軸篩選鉬片 (15/25/40/60/100/160/300 µm, 節距 3.50 mm, 總行程 21 mm)，絕緣安裝可量吸收電流自動對心",
+        explode_vec=(0, 55, 0),
+    )
+
+    # F4. Non-Magnetic Molybdenum Low-CTE Pushrod + Ti/BeCu Flexure Decoupler (y = +18..+160 mm)
+    # Flexure decoupler block (y = 18..36 mm) isolates ~45 N bellows vacuum load from V-groove carriage!
+    flex_body = Part.makeBox(10.0, 18.0, 6.0, App.Vector(-5.0, 18.0, 194.2))
+    flex_cut1 = Part.makeBox(7.5, 2.0, 8.0, App.Vector(-5.5, 22.0, 193.2))
+    flex_cut2 = Part.makeBox(7.5, 2.0, 8.0, App.Vector(-2.0, 29.0, 193.2))
+    flex_decoupler = flex_body.cut(flex_cut1).cut(flex_cut2)
+    mo_rod = Part.makeCylinder(3.0, 128.0, App.Vector(0.0, 36.0, 197.2), App.Vector(0, 1, 0))
+    add_part(
+        "GA_Mo_LowCTE_Pushrod_and_Flexure",
+        flex_decoupler.fuse(mo_rod),
+        (0.96, 0.36, 0.48), "玫瑰紅 (Mo低膨脹推桿+撓性節)",
+        "非導磁鉬推桿 (CTE 4.8 ppm/K，熱漂降 3.3×) + Ti/BeCu 撓性聯軸節隔離 45 N 波紋管真空力",
+        explode_vec=(0, 85, 0), is_port=True,
+    )
+
+    # F5. Air-Side CF35 Edge-Welded UHV Bellows (25 mm stroke) + Orthogonal X-Centering Flexure Stage
+    bel_fl = Part.makeCylinder(34.925, 12.7, App.Vector(0, 110.0, 197.2), App.Vector(0, 1, 0))
+    bel_parts = [bel_fl]
+    for k in range(10):
+        yb = 122.7 + k * 3.8
+        bel_parts.append(Part.makeCylinder(15.5, 1.9, App.Vector(0, yb, 197.2), App.Vector(0, 1, 0)))
+        bel_parts.append(Part.makeCylinder(11.5, 1.9, App.Vector(0, yb + 1.9, 197.2), App.Vector(0, 1, 0)))
+    # Orthogonal ±1.5 mm X-centering micrometer stage collar (y = 160.7..174 mm)
+    x_stage = Part.makeBox(44.0, 14.0, 44.0, App.Vector(-22.0, 160.7, 175.2))
+    x_mic = Part.makeCylinder(5.0, 20.0, App.Vector(22.0, 167.7, 197.2), App.Vector(1, 0, 0))
+    bel_parts.extend([x_stage, x_mic])
+    add_part(
+        "GA_CF35_WeldedBellows_and_XCenterStage",
+        Part.makeCompound(bel_parts),
+        (0.82, 0.56, 0.96), "亮薰衣草 (波紋管+X微調座)",
+        "25 mm 行程焊接波紋管 (200°C 可烘烤) + 大氣側 ±1.5 mm 正交 X 軸微調對心台",
+        explode_vec=(0, 115, 0), is_port=True,
+    )
+
+    # F6. Air-Side C3 Preloaded Ball Screw Frame + 0.1 um Optical Linear Encoder + Closed-Loop Motor & Zero-Current Brake
+    stage_frame = Part.makeBox(48.0, 56.0, 46.0, App.Vector(-24.0, 174.7, 174.2))
+    stage_win = Part.makeBox(34.0, 44.0, 50.0, App.Vector(-17.0, 180.7, 172.2))
+    ball_screw = Part.makeCylinder(5.0, 54.0, App.Vector(0, 175.0, 197.2), App.Vector(0, 1, 0))
+    ball_nut = Part.makeCylinder(11.0, 16.0, App.Vector(0, 194.0, 197.2), App.Vector(0, 1, 0))
+    # Direct 0.1 um optical linear encoder glass scale mounted alongside moving carriage!
+    enc_scale = Part.makeBox(4.0, 46.0, 8.0, App.Vector(-27.0, 179.0, 193.2))
+    enc_head = Part.makeBox(6.0, 12.0, 12.0, App.Vector(-30.0, 196.0, 191.2))
+    # Closed-loop microstepper motor + harmonic reducer + power-off holding brake (y = 230.7..278 mm)
+    motor_body = Part.makeBox(42.0, 46.0, 42.0, App.Vector(-21.0, 230.7, 176.2))
+    brake_cap = Part.makeCylinder(18.0, 14.0, App.Vector(0, 276.7, 197.2), App.Vector(0, 1, 0))
+    add_part(
+        "GA_AirSide_BallScrew_Encoder_MotorBrake",
+        stage_frame.cut(stage_win).fuse(ball_screw).fuse(ball_nut).fuse(enc_scale).fuse(enc_head).fuse(motor_body).fuse(brake_cap),
+        (0.12, 0.85, 0.88), "霓虹青 (C3滾珠螺桿+0.1µm光學尺+斷電抱閘)",
+        "C3 預壓滾珠螺桿 + 0.1 µm 直讀光學尺 + 閉迴路馬達/減速機 + 0 mA 斷電抱閘 (重複性 ±0.53 µm)",
+        explode_vec=(0, 155, 0), is_port=True,
+    )
+
+    # =========================================================================
     # GROUP E: SPLIT 2-PIECE EXTERNAL DRY CL & REMOVABLE MU-METAL CLAMSHELLS (OD 152.4 mm!)
     # =========================================================================
 
-    # E1 & E2. Split 2-Piece 50-Permalloy CL Polepiece Yoke (EXACT FLUSH OD = 152.4 mm -> r = 76.2 mm!)
+    # E1 & E2. Split 2-Piece 50-Permalloy CL Polepiece Yoke (z = 219.2..289.2 mm, OD 152.4 mm!)
     cl_yoke_pts = [
-        (10.5, 207.2), (76.2, 207.2), (76.2, 277.2), (10.5, 277.2),
-        (10.5, 245.2), (16.5, 245.2), (16.5, 269.2), (63.5, 269.2),
-        (63.5, 215.2), (16.5, 215.2), (16.5, 239.2), (10.5, 239.2),
+        (10.5, 219.2), (76.2, 219.2), (76.2, 289.2), (10.5, 289.2),
+        (10.5, 257.2), (16.5, 257.2), (16.5, 281.2), (63.5, 281.2),
+        (63.5, 227.2), (16.5, 227.2), (16.5, 251.2), (10.5, 251.2),
     ]
     cl_full = make_revolve_profile(cl_yoke_pts)
-    split_pos = Part.makeBox(160.0, 160.0, 90.0, App.Vector(0.15, -80.0, 200.0))
-    split_neg = Part.makeBox(160.0, 160.0, 90.0, App.Vector(-160.15, -80.0, 200.0))
+    split_pos = Part.makeBox(160.0, 160.0, 90.0, App.Vector(0.15, -80.0, 212.0))
+    split_neg = Part.makeBox(160.0, 160.0, 90.0, App.Vector(-160.15, -80.0, 212.0))
     cl_half_R = cl_full.common(split_pos)
     cl_half_L = cl_full.common(split_neg)
     add_part(
@@ -552,8 +661,8 @@ def build_assembly():
         explode_vec=(-70, 0, 0),
     )
 
-    # E3. Split-Bobbin Dry Copper CL Coil (larger winding window r=17.2..62.5 mm -> low heating!)
-    cl_coil = make_cyl(62.5, 17.2, 216.0, 268.4)
+    # E3. Split-Bobbin Dry Copper CL Coil (z = 228.0..280.4 mm)
+    cl_coil = make_cyl(62.5, 17.2, 228.0, 280.4)
     add_part(
         "CL_Dry_Copper_Coil",
         cl_coil,
@@ -562,15 +671,19 @@ def build_assembly():
         explode_vec=(0, -75, 0),
     )
 
-    # E4 & E5. Upper Removable Split-Clamshell Flush 2.0 mm Mu-Metal Shield (r=74.2..76.2 -> EXACT OD 152.4 mm!)
-    mu_up_full = make_cyl(76.2, 74.2, 34.0, 207.2).cut(Part.makeCylinder(21.5, 180.0, App.Vector(-90.0, 0, 140.0), App.Vector(1, 0, 0)))
-    mu_split_py = Part.makeBox(170.0, 90.0, 400.0, App.Vector(-85.0, 0.15, 0.0))
-    mu_split_ny = Part.makeBox(170.0, 90.0, 400.0, App.Vector(-85.0, -90.15, 0.0))
+    # E4 & E5. Upper Removable Split-Clamshell Flush 2.0 mm Mu-Metal Shield (z = 34..219.2 mm, cutouts for +X/-X & +Y GA!)
+    mu_up_full = (
+        make_cyl(76.2, 74.2, 34.0, 219.2)
+        .cut(Part.makeCylinder(21.5, 180.0, App.Vector(-90.0, 0, 140.0), App.Vector(1, 0, 0)))
+        .cut(Part.makeCylinder(21.5, 90.0, App.Vector(0, 10.0, 197.0), App.Vector(0, 1, 0)))
+    )
+    mu_split_py = Part.makeBox(170.0, 90.0, 410.0, App.Vector(-85.0, 0.15, 0.0))
+    mu_split_ny = Part.makeBox(170.0, 90.0, 410.0, App.Vector(-85.0, -90.15, 0.0))
     add_part(
         "Upper_MuMetal_Clamshell_Front",
         mu_up_full.common(mu_split_py),
         (0.58, 0.34, 0.88), "紫羅蘭 (上μ-Metal前片)",
-        "2.0 mm 退火 μ-Metal 兩片式蛤殼 (沿 CF35 側口對開)，200°C 烘烤前 30 秒快拆 (齊平 OD 152.4)",
+        "2.0 mm 退火 μ-Metal 兩片式蛤殼 (含 +Y GA 側口避讓孔)，200°C 烘烤前 30 秒快拆 (齊平 OD 152.4)",
         explode_vec=(0, 65, 0),
     )
     add_part(
@@ -581,10 +694,10 @@ def build_assembly():
         explode_vec=(0, -65, 0),
     )
 
-    # E6 & E7. Lower Removable Split-Clamshell Flush 2.0 mm Mu-Metal Shield (r=74.2..76.2 -> EXACT OD 152.4 mm!)
-    mu_lo_full = make_cyl(76.2, 74.2, 277.2, 351.0).cut(Part.makeCylinder(21.5, 180.0, App.Vector(0, -90.0, 320.0), App.Vector(0, 1, 0)))
-    mu_split_px = Part.makeBox(90.0, 170.0, 400.0, App.Vector(0.15, -85.0, 0.0))
-    mu_split_nx = Part.makeBox(90.0, 170.0, 400.0, App.Vector(-90.15, -85.0, 0.0))
+    # E6 & E7. Lower Removable Split-Clamshell Flush 2.0 mm Mu-Metal Shield (z = 289.2..363.0 mm)
+    mu_lo_full = make_cyl(76.2, 74.2, 289.2, 363.0).cut(Part.makeCylinder(21.5, 180.0, App.Vector(0, -90.0, 332.0), App.Vector(0, 1, 0)))
+    mu_split_px = Part.makeBox(90.0, 170.0, 410.0, App.Vector(0.15, -85.0, 0.0))
+    mu_split_nx = Part.makeBox(90.0, 170.0, 410.0, App.Vector(-90.15, -85.0, 0.0))
     add_part(
         "Lower_MuMetal_Clamshell_Right",
         mu_lo_full.common(mu_split_px),
@@ -613,9 +726,13 @@ def build_assembly():
     doc_cut = App.newDocument("Schottky_30kV_CF150_Gun_Cutaway")
     cut_box = Part.makeBox(160.0, 160.0, 480.0, App.Vector(0.0, -160.0, -55.0))
     cut_objs = []
+    # Keep the 5 HV leads, internal fasteners & 7-hole GA strip/pushrod uncut in Cutaway so all mechanisms are crystal clear!
     for p in parts_meta:
-        # Keep the 5 HV leads & internal fasteners uncut so the user sees the full electrical routing clearly!
-        if p["name"] in ("HVFT_5Pin_Internal_Leads_and_Contacts", "HVFT_Lead_Al2O3_Insulator_Sleeves", "DENKA_174C_Suppressor_and_Tip"):
+        if p["name"] in (
+            "HVFT_5Pin_Internal_Leads_and_Contacts", "HVFT_Lead_Al2O3_Insulator_Sleeves",
+            "DENKA_174C_Suppressor_and_Tip", "GA_Mo_7Hole_Aperture_Strip_Carriage",
+            "GA_Mo_LowCTE_Pushrod_and_Flexure",
+        ):
             cs = p["shape"]
         else:
             try:
