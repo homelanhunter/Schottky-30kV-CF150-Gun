@@ -1,0 +1,176 @@
+{
+  "project": "Schottky_30kV_CF150_Gun_v21_Viton75_Vacuum_Audit",
+  "baseline_cad_version": "v2.1.0 (6-inch CF100 Flush OD 152.4 mm x H 397.0 mm, 37-Part Assembly)",
+  "description": "Chamber sealing audit and multi-gas 4-node UHV equilibrium + E-7 iterative pumping speed + 3D TPMC spatial cross-section simulation for Schottky_30kV_CF150_Gun v2.1 equipped with Agilent 25L Diode (upper), Agilent 20L StarCell (lower), and AS568-117 Viton 75 Duro O-ring sealing the bottom Ø16.0 mm center exit bore.",
+  "temperature_K": 295.15,
+  "initial_iteration_pressure_torr": 1.0e-7,
+  "ambient": {
+    "pressure_torr": 760.0,
+    "temperature_C": 22.0,
+    "relative_humidity_pct": 50.0,
+    "p_sat_h2o_22C_torr": 19.83,
+    "dry_air_mole_fractions": {
+      "N2": 0.78084,
+      "O2": 0.20946,
+      "Ar": 0.00934,
+      "He": 5.24e-6,
+      "H2": 5.5e-7
+    }
+  },
+  "geometry_v21_mm": {
+    "total_height_mm": 397.0,
+    "flush_od_mm": 152.4,
+    "chamber_id_mm": 140.0,
+    "upper_chamber": {
+      "z_start": 19.8,
+      "z_end": 215.2,
+      "length_mm": 195.4,
+      "id_mm": 140.0,
+      "net_volume_L": 2.62,
+      "tip_cavity_area_cm2": 220.0,
+      "plenum_and_ga_area_cm2": 1375.0,
+      "notes": "Includes SS316L EP wall, top CF100 lid, 45-deg chevron louver, anode, and +95 cm2 from GA CF35 welded bellows & Ti guideway"
+    },
+    "cl_liner_and_aperture": {
+      "z_start": 215.2,
+      "z_end": 293.2,
+      "length_mm": 78.0,
+      "liner_id_mm": 16.0,
+      "aperture_z_center": 254.2,
+      "aperture_d_mm": 0.80,
+      "aperture_thickness_mm": 1.0,
+      "thread_seal_recommendation": "Add annealed OFHC Cu or Ag-plated crush washer (ID 12.6 / OD 15.8 x 0.5 mm) at z=253.7 mm shoulder under M14x1 cartridge to eliminate thread bypass conductance"
+    },
+    "lower_chamber": {
+      "z_start": 289.2,
+      "z_end": 377.2,
+      "length_mm": 88.0,
+      "id_mm": 140.0,
+      "net_volume_L": 1.35,
+      "effective_area_cm2": 810.0
+    },
+    "bottom_flange_bore": {
+      "z_start": 377.2,
+      "z_end": 397.0,
+      "bore_d_mm": 16.0,
+      "bore_length_mm": 19.8,
+      "volume_L": 0.0040,
+      "wall_area_cm2": 10.0
+    },
+    "upper_pump_port": {
+      "standard": "CF35/CF40",
+      "z_center": 140.0,
+      "angle_deg": 0.0,
+      "id_mm": 38.0,
+      "cad_neck_length_mm": 40.0
+    },
+    "lower_pump_port": {
+      "standard": "CF35/CF40",
+      "z_center": 332.0,
+      "angle_deg": 90.0,
+      "id_mm": 38.0,
+      "cad_neck_length_mm": 40.0
+    },
+    "louver_shield": {
+      "r_in_mm": 62.5,
+      "r_out_mm": 65.0,
+      "z_slot_range_mm": [102.0, 179.0],
+      "open_slot_area_mm2": 5718.0,
+      "molecular_W_tpmc": 0.2315
+    }
+  },
+  "bottom_oring_viton75": {
+    "standard": "AS568-117",
+    "material": "Viton 75 Duro (FKM fluoroelastomer)",
+    "id_in": 0.799,
+    "csd_in": 0.103,
+    "id_mm": 20.29,
+    "csd_mm": 2.62,
+    "od_mm": 25.53,
+    "seal_type": "Static Vacuum Face Seal (Parker O-Ring Handbook)",
+    "groove_design_mm": {
+      "groove_id_mm": 20.10,
+      "groove_od_mm": 27.20,
+      "groove_width_mm": 3.55,
+      "groove_depth_mm": 1.95,
+      "inner_retaining_lip_to_16mm_bore_mm": 2.05,
+      "compression_squeeze_pct": 25.6,
+      "gland_fill_pct": 77.9,
+      "surface_finish_Ra_um": 0.4,
+      "mating_bolts": "4x M4 tapped holes on PCD 38.0 mm for blanking plate / column interface"
+    },
+    "exposed_vacuum_fraction": 0.35,
+    "compression_shape_factor_G_over_L": 0.70,
+    "max_continuous_bake_temp_C": 150.0,
+    "notes": "Fits cleanly around bottom Ø16.0 mm center exit bore with 2.05 mm SS316L inner lip and huge clearance to CF100 copper gasket (ID 101.6 mm)."
+  },
+  "seal_audit_inventory": [
+    {"id": 1, "location": "HVFT Main Al2O3 Ceramic <-> Kovar Collars", "size": "z=24..95 mm", "seal": "Ag-Cu Metal Braze", "bake_limit_C": 450, "status": "PASS_ALL_METAL"},
+    {"id": 2, "location": "HVFT Top Kovar Collar <-> Top CF100 Lid", "size": "Ø31.0 mm bore", "seal": "TIG Full Penetration Weld", "bake_limit_C": 450, "status": "PASS_ALL_METAL"},
+    {"id": 3, "location": "Top CF100 Lid <-> Upper Chamber Collar", "size": "DN100CF (OD 152.4 / ID 100)", "seal": "OFHC Copper Gasket (ID 101.6 / OD 119.9)", "bake_limit_C": 450, "status": "PASS_ALL_METAL"},
+    {"id": 4, "location": "Upper +X Port (Agilent 25L Diode)", "size": "CF35 (ID 38, L=40 mm, z=140)", "seal": "TIG Weld + CF35 OFHC Copper Gasket", "bake_limit_C": 450, "status": "PASS_ALL_METAL"},
+    {"id": 5, "location": "Upper -X Port (Bakeout Roughing Valve)", "size": "CF35 (ID 38, L=40 mm, z=140)", "seal": "TIG Weld + CF35 Copper + All-Metal Valve", "bake_limit_C": 300, "status": "PASS_ALL_METAL"},
+    {"id": 6, "location": "Upper +Y Port (7-Hole GA Actuator)", "size": "CF35 (ID 38, L=40 mm, z=197)", "seal": "TIG Weld + CF35 Copper + SS316L Welded Bellows", "bake_limit_C": 200, "status": "PASS_ALL_METAL"},
+    {"id": 7, "location": "Upper <-> CL Liner <-> Lower Shell", "size": "ID 16 / OD 20 mm (z=215.2..293.2)", "seal": "Monolithic TIG Welded SS316L", "bake_limit_C": 450, "status": "PASS_ALL_METAL"},
+    {"id": 8, "location": "Mid CL Differential Aperture Cartridge", "size": "M14x1 @ z=254.2 mm (Ø0.80x1.0)", "seal": "Internal Metal Seat (ADD OFHC Cu Crush Washer!)", "bake_limit_C": 450, "status": "ACTION_ADD_CU_WASHER"},
+    {"id": 9, "location": "Lower +Y Port (Agilent 20L StarCell)", "size": "CF35 (ID 38, L=40 mm, z=332)", "seal": "TIG Weld + CF35 OFHC Copper Gasket", "bake_limit_C": 450, "status": "PASS_ALL_METAL"},
+    {"id": 10, "location": "Lower -Y Aux Port", "size": "CF35 (ID 38, L=40 mm, z=332)", "seal": "TIG Weld + CF35 Copper + Blank", "bake_limit_C": 450, "status": "PASS_ALL_METAL"},
+    {"id": 11, "location": "Lower Chamber <-> Bottom CF100 Flange", "size": "DN100CF (OD 152.4 / ID 100)", "seal": "OFHC Copper Gasket (ID 101.6 / OD 119.9)", "bake_limit_C": 450, "status": "PASS_ALL_METAL"},
+    {"id": 12, "location": "Bottom Flange Center Exit Bore", "size": "Ø16.0 mm (z=377.2..397.0)", "seal": "AS568-117 Viton 75 Duro O-ring Face Seal", "bake_limit_C": 150, "status": "CONFIRMED_VITON75_LIMIT_150C"}
+  ],
+  "bakeout_and_outgassing": {
+    "recommended_bake_temp_C": 150.0,
+    "bake_duration_days": 5.0,
+    "ss316l_ep_outgassing_torr_L_s_cm2": 1.5e-12,
+    "ss316l_species_fractions": { "H2": 0.87, "N2": 0.08, "H2O": 0.03, "O2": 0.01, "Ar": 0.005, "He": 0.005 },
+    "viton75_baked_outgassing_torr_L_s_cm2": 3.0e-10,
+    "viton75_species_fractions": { "H2O": 0.60, "N2": 0.25, "H2": 0.14, "O2": 0.01, "Ar": 0.0, "He": 0.0 },
+    "extractor_esd": {
+      "bombardment_current_uA": 180.0,
+      "esd_yield_mol_per_e": 3.0e-5,
+      "species_fractions": { "H2": 0.55, "N2": 0.30, "H2O": 0.10, "O2": 0.05, "Ar": 0.0, "He": 0.0 }
+    }
+  },
+  "viton_permeation_22C": {
+    "units": "cm3(STP)*cm / (cm2*s*atm)",
+    "source": "O'Hanlon Table A.13 / Parker O-Ring Handbook (FKM 75 Duro @ 22C)",
+    "Kp": {
+      "H2O": 4.0e-7,
+      "He": 9.5e-8,
+      "H2": 1.5e-8,
+      "O2": 1.1e-9,
+      "N2": 3.5e-10,
+      "Ar": 4.0e-10
+    },
+    "diffusivity_cm2_s": {
+      "H2O": 3.0e-8,
+      "He": 2.0e-6,
+      "H2": 1.0e-6,
+      "O2": 1.5e-7,
+      "N2": 8.0e-8,
+      "Ar": 6.0e-8
+    }
+  },
+  "guard_vacuum_default": {
+    "pressure_torr": 1.0e-7,
+    "species_fractions": { "H2O": 0.75, "H2": 0.15, "N2": 0.08, "O2": 0.015, "Ar": 0.004, "He": 0.001 }
+  },
+  "pumps": {
+    "upper_diode_25": {
+      "model": "Agilent VacIon Plus 25 L/s SEM Diode",
+      "nominal_N2_Ls": 25.0,
+      "relative_speed": { "H2": 2.00, "H2O": 1.00, "N2": 1.00, "O2": 0.60, "Ar": 0.05, "He": 0.15 },
+      "uhv_rolloff_ref_torr": 1.0e-8,
+      "uhv_rolloff_min_factor": 0.50,
+      "uhv_rolloff_decay": 0.42
+    },
+    "lower_starcell_20": {
+      "model": "Agilent VacIon Plus 20 L/s StarCell",
+      "nominal_N2_Ls": 20.0,
+      "relative_speed": { "H2": 1.80, "H2O": 1.00, "N2": 1.00, "O2": 0.60, "Ar": 0.28, "He": 0.25 },
+      "uhv_rolloff_ref_torr": 1.0e-8,
+      "uhv_rolloff_min_factor": 0.50,
+      "uhv_rolloff_decay": 0.42
+    }
+  }
+}
